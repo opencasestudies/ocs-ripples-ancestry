@@ -1,5 +1,6 @@
 ---
 title: "Open Case Studies: The Biology of Ancestry"
+lightbox: true
 output:
   html_document
 ---
