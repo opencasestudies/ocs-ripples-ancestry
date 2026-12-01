@@ -1,7 +1,3 @@
-project:
-  type: website
-  output-dir: docs
-
 website:
   title: "Open Case Studies in the Classroom: The Biology of Ancestry"
   navbar:
@@ -11,10 +7,10 @@ website:
         href: https://github.com/opencasestudies/ocs-ripples-ancestry
   sidebar:
     logo-href: "https://www.opencasestudies.org/"
-    logo: "assets/Bio-OCS_Logo.png"
+    logo: "img/in_the_classroom_logo.png"
     foreground: "#1B365D"
   google-analytics:
-    tracking-id: "G-XXXXXXXXXX"
+    tracking-id: "G-XXXXXXX"
   page-footer:
     left: |
       This book was built with <a href="https://quarto.org/" style="color: #0000FF;">Quarto</a> using
