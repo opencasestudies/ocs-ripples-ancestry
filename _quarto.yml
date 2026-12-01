@@ -1,3 +1,7 @@
+project:
+  type: website
+  output-dir: docs
+
 website:
   title: "Open Case Studies in the Classroom: The Biology of Ancestry"
   navbar:
