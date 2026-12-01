@@ -1,10 +1,10 @@
 website:
-  title: "Open Case Studies: The Biology of Ancestry"
+  title: "Open Case Studies in the Classroom: The Biology of Ancestry"
   navbar:
     search: true
     right:
       - icon: github
-        href: https://github.com/opencasestudies/ocs-template-quarto
+        href: https://github.com/opencasestudies/ocs-ripples-ancestry
   sidebar:
     logo-href: "https://www.opencasestudies.org/"
     logo: "img/in_the_classroom_logo.png"
@@ -21,7 +21,7 @@ website:
       All other materials <a href= "https://creativecommons.org/licenses/by-nc/4.0/us/" style="color: #0000FF;"> CC BY-NC 4.0 </a> unless noted otherwise.
     right:
       - icon: github
-        href: https://github.com/opencasestudies/ocs-template-quarto
+        href: https://github.com/opencasestudies/ocs-ripples-ancestry
 
 glossary:
   path: glossary.yml
@@ -41,8 +41,14 @@ format:
     toc: true
     toc-location: left
     license: "CC BY-NC 4.0"
+    include-in-header:
+      text: |
+        <script src="assets/ai-disclaimer-sync.js"></script>
+    include-after-body: assets/img-hovertext.html
 
 filters:
+  - assets/auto-add-ai-disclaimer.lua
   - multibib
+  - assets/expandable-boxes.lua
 validate-yaml: false
 citeproc: false
