@@ -14,7 +14,7 @@ website:
     logo: "img/in_the_classroom_logo.png"
     foreground: "#1B365D"
   google-analytics:
-    tracking-id: "G-XXXXXXX"
+    tracking-id: "GTM-WPPFXSPS"
   page-footer:
     left: |
       This book was built with <a href="https://quarto.org/" style="color: #0000FF;">Quarto</a> using
