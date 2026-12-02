@@ -1,6 +1,9 @@
 ---
 title: "Open Case Studies: The Biology of Ancestry"
 lightbox: true
+bibliography: 
+  main: resources/references.bib
+  motivational: resources/motivational_refs.bib
 output:
   html_document
 ---
