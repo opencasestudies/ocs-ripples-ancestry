@@ -8,6 +8,16 @@ output:
   html_document
 ---
 
+```{css, echo = FALSE}
+.panel-tabset .tab-content{
+  background-color: lightyellow;
+```
+
+```{css, echo = FALSE}
+.panel-tabset.white .tab-content{
+  background-color: white;
+```
+
 ####  {.outline}
 
 ![](img/mainplot.png){.lightbox fig-alt="" width="800"}
@@ -47,7 +57,7 @@ To access the GitHub repository to see the source materials and data that went i
 This case study explores the topic of human {{< glossary "genomic variation" >}}, especially with respect to {{< glossary ancestry >}}.
 
 :::::::: definition_box
-::::::: panel-tabset
+::::::: panel-tabset .white
 ### **Definition**: Genomic Variation
 
 ::: definition_box_header
@@ -183,7 +193,6 @@ Much of the human genome contains non-coding DNA instead of genes. This isn't to
 
 See the expandable section below for further resources to review the Central Dogma.
 
-::: emphasis_block
 <details>
 
 <summary>Further Resources for the Central Dogma</summary>
@@ -193,7 +202,6 @@ This [Khan Academy lesson](https://www.khanacademy.org/science/ap-biology/gene-e
 {{< video https://www.youtube.com/watch?v=TatNfCyQ52Q >}}
 
 </details>
-:::
 
 ## What is genomic variation?
 
@@ -261,7 +269,6 @@ Human genomes are large (over 3 billion nucleotide base pairs)! And most of the 
 ottrpal::include_slide("https://docs.google.com/presentation/d/1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8/edit?slide=id.g3e81f594328_0_32#slide=id.g3e81f594328_0_32")
 ```
 
-::: emphasis_block
 <details>
 
 <summary>More details about dotplots</summary>
@@ -275,7 +282,6 @@ ottrpal::include_slide("https://docs.google.com/presentation/d/1fmPgoGk8KCZvRQx9
 ```
 
 </details>
-:::
 
 ## Why should we care about human genomic variation?
 
@@ -291,14 +297,13 @@ For other diseases, a protein may not be expressed at the correct levels or the 
 -->
 ```
 
-:::: emphasis_block
 <details>
 
 <summary>Different types of (single-nucleotide) mutations</summary>
 
 As mentioned earlier, there are a few different types of mutations. Single-nucleotide polymorphisms are single-base pair differences, while larger structural mutations change more than one nucleotide. Within the group of single-nucleotide mutations, there are different types that are defined based on the effect of the mutation.
 
-::: panel-tabset
+::: panel-tabset .white
 ### Summary
 
 **Single-nucleotide changes**
@@ -357,7 +362,6 @@ Here you can see a video about what happens with an insertion at the DNA, mRNA, 
 :::
 
 </details>
-::::
 
 ## Why do genetic changes sometimes persist in populations?
 
@@ -506,8 +510,6 @@ ancestry_props <- readr::read_table(here("data/raw/ancestry_props.Q"))
 
 ```
 
-:::{.emphasis_block}
-
 <details><summary>Typical Q-matrix files</summary>
 
 `.Q` files typically use a space as a delimiter separating different columns of data from each other.
@@ -529,8 +531,6 @@ ancestry_props <-
 This code specifies that the column names should be "pop" for column 1, "id" for column 2, and "k1", "k2", "k3", "k4", ..., "k7" for the remaining columns.
 
 </details>
-
-:::
 
 Let's take a look at a few rows now. We can use the `slice` function to get the data for a single row. Say we want the 500th row, we can do so like this:
 
