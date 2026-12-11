@@ -21,6 +21,7 @@ params:
   background-color: white;
 ```
 
+
 :::  {.outline}
 
 ![](img/mainplot.png){.lightbox fig-alt="" width="800"}
