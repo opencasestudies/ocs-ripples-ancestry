@@ -8,22 +8,13 @@ params:
     {{< time-estimate >}}
 ---
 
-####  {.outline}
+:::  {.outline}
 
 ![](img/mainplot.png){.lightbox fig-alt="" width="800"}
 
-#### 
+::: 
 
-<!--
-The disclaimer block, license block, and funding info generally will not need updated
 
-Please update the access information (e.g., github link and data access)
-as well as any system or server requirements to work with the data
--->
-
-<!-- this is how we add a tabset section that is not yellow -->
-
-:::{.disclaimer_box}
 ::: {.panel-tabset .white .frontmatter-tabs}
 
 #### Disclaimer
@@ -73,13 +64,6 @@ Isaac, Kathryn J. and Osuga, Hanako and Chowning, Jeanne and Wright, Carrie (202
 
 #### GitHub  
 
-<!--
-UPDATE: ACCESS Information (github source and data)
-In this space, provide an open access link to the case study source files.
-This is necessary for users to get access to case study data, at a minimum.
-See the following example from a previous case study (prior to Motivation section): https://www.opencasestudies.org/ocs-bp-co2-emissions/
--->
-
 :::{.github_repo_box}
 ::::{.github_repo_box_header}
 GitHub repository
@@ -88,10 +72,6 @@ GitHub repository
 To access the GitHub repository for this case study see here: [https://github.com/opencasestudies/ocs-ripples-ancestry/](https://github.com/opencasestudies/ocs-ripples-ancestry/)
 ::::
 :::
-
-<!--
-If the data isn't in the main github repository, be sure to describe and link to the open source location of the data and how to access it
--->
 
 #### Keywords
 
@@ -107,8 +87,6 @@ Keywords
 * R
 * Programming
 * Coding
-
-<!-- Note that keywords should be the types of words that you'd use for a conference abstract or grant submission; focus on the emerging tech or best practice that is being covered as well as the specific part of the task/analysis/visualization that is being shown. Just a quick way to overview what skills/topics are part of the case study -->
 
 ::::
 :::
