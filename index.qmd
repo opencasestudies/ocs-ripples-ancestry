@@ -157,7 +157,7 @@ You will need a Google account/Gmail. Use [these instructions](https://support.g
 ### R
 
 
-* You will need R and we suggest a completmentary development application called R Studio to work with the R version of the case study. 
+* You will need R and we suggest a complementary development application called R Studio to work with the R version of the case study. 
 See [here](https://daseh.org/docs/module_details/day0.html) for installation information. 
 
 
