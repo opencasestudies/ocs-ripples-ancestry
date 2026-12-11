@@ -3,6 +3,9 @@ title: "Open Case Studies: The Biology of Ancestry"
 lightbox: true
 output:
   html_document
+params:
+  wordcount: |
+    {{< time-estimate >}}
 ---
 
 ####  {.outline}
@@ -58,7 +61,15 @@ This work is funded through the National Institutes of Health, specifically the 
 
 #### Cite
 
-{{< include _cite.qmd >}}
+:::: reference_box
+::: reference_box_header
+To cite this case study, please use:
+:::
+
+::: inner_block
+Isaac, Kathryn J. and Osuga, Hanako and Chowning, Jeanne and Wright, Carrie (2026). <https://github.com/opencasestudies/ocs-ripples-ancestry>. The Biology of Ancestry (Version v1.0.0).
+:::
+::::
 
 #### GitHub  
 
@@ -174,9 +185,6 @@ See [here](https://daseh.org/docs/module_details/day0.html) for installation inf
 ::::
 :::
 
-<!--
-To Do: Need to create a cheatsheet on installation and verification instructions for Docker
--->
 
 ## How to Use This Case Study 
 
@@ -294,12 +302,6 @@ This work is published under CC By-NC, you can reuse it for free with attributio
 :::: reference_box
 ::: reference_box_header
 To cite this case study, please use:
-:::
-
-::: inner_block
-Kate Isaac, Hanako Osuga, Jeanne Chowning, Wright, Carrie (2026). <https://github.com/opencasestudies/ocs-ripples-ancestry>. The Biology of Ancestry (Version v1.0.0).
-:::
-::::
 
 
 
