@@ -263,25 +263,6 @@ Describe what is unique about this case study, or remove this paragraph!*
 
 :::
 
-:::: disclaimer_block
-::: license_box_header
-The contents of this case study are solely the responsibility of the authors and do not represent the official views of the Fred Hutch or NIH.
-:::
-::::
-
-:::: license_block
-::: license_box_header
-License
-:::
-
-This work is published under CC By-NC, you can reuse it for free with attribution, but you can not use the materials for commercial purposes.
-::::
-
-:::: reference_box
-::: reference_box_header
-To cite this case study, please use:
-
-
 
 # **Motivation**
 
