@@ -33,8 +33,15 @@ glossary:
   show: true
 
 brand: _brand.yml
+validate-yaml: false
+citeproc: false
 format:
   html:
+    filters:
+      - at: pre-quarto
+        path: _extensions/pandoc-ext/multibib/multibib.lua
+      - at: pre-quarto
+        path: _extensions/andrewheiss/wordcount/wordcount.lua
     code-copy: true
     code-block-bg: true
     grid:
@@ -52,7 +59,5 @@ format:
 
 filters:
   - assets/auto-add-ai-disclaimer.lua
-  - multibib
   - assets/expandable-boxes.lua
-validate-yaml: false
-citeproc: false
+
