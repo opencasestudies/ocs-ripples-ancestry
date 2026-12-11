@@ -56,27 +56,28 @@ To access the GitHub repository to see the source materials and data that went i
 
 This case study explores the topic of human {{< glossary "genomic variation" >}}, especially with respect to {{< glossary ancestry >}}.
 
-:::::::: definition_box
-::::::: panel-tabset .white
+:::::::: {.definition_box}
+::::::: {.panel-tabset .white}
+
 ### **Definition**: Genomic Variation
 
-::: definition_box_header
+:::: definition_box_header
 Human Genomic Variation
-:::
+::::
 
-::: inner_block
+:::: inner_block
 Genomics variation refers to DNA sequence differences among individuals within a population or when comparing different populations. Human genomic variation focuses specifically on variation within the human species. Some variants influence biological function (potentially causing disease), while others have no biological effects [@GenomicVariationNIH].
-:::
+::::
 
 ### **Definition**: Ancestry
 
-::: definition_box_header
+:::: definition_box_header
 Ancestry
-:::
+::::
 
-::: inner_block
+:::: inner_block
 Ancestry is a personal understanding of one's genomic heritage - a statement about a person's relationship to other individuals in their genealogical history. Ancestry is often self-reported by an individual and is a personal concept focusing on the how or the process of their family history rather than a societal pattern [@Yudell2016].
-:::
+::::
 :::::::
 ::::::::
 
