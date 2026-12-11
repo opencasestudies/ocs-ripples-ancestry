@@ -1,12 +1,26 @@
 ---
 title: "Open Case Studies: The Biology of Ancestry"
 lightbox: true
+bibliography: 
+  main: resources/references.bib
+  motivational: resources/motivational_refs.bib
 output:
   html_document
 params:
   wordcount: |
     {{< time-estimate >}}
 ---
+
+```{css, echo = FALSE}
+.panel-tabset .tab-content{
+  background-color: lightyellow;
+```
+
+```{css, echo = FALSE}
+.panel-tabset.white .tab-content{
+  background-color: white;
+```
+
 
 :::  {.outline}
 
@@ -270,283 +284,40 @@ Describe what is unique about this case study, or remove this paragraph!*
 
 This case study explores the topic of human {{< glossary "genomic variation" >}}, especially with respect to {{< glossary ancestry >}}.
 
-We will use this [article](https://www-nature-com.fhcrc.idm.oclc.org/articles/d41586-022-03252-z) to motivate the case study. We will show how to reproduce a major figure shown below from this article and learners/instructors have the option of using either Google Sheets or R to perform the analysis and data visualization. 
+:::::::: {.definition_box}
+::::::: {.panel-tabset .white}
 
-<img src="resources/images/nat_com_fig.png" alt="Nat Comm image to replicate">
-
-:::::::: definition_box
-::::::: panel-tabset
 ### **Definition**: Genomic Variation
 
-::: definition_box_header
+:::: definition_box_header
 Human Genomic Variation
-:::
+::::
 
-::: inner_block
+:::: inner_block
 Genomics variation refers to DNA sequence differences among individuals within a population or when comparing different populations. Human genomic variation focuses specifically on variation within the human species. Some variants influence biological function (potentially causing disease), while others have no biological effects [@GenomicVariationNIH].
-:::
+::::
 
 ### **Definition**: Ancestry
 
-::: definition_box_header
+:::: definition_box_header
 Ancestry
-:::
+::::
 
-::: inner_block
+:::: inner_block
 Ancestry is a personal understanding of one's genomic heritage - a statement about a person's relationship to other individuals in their genealogical history. Ancestry is often self-reported by an individual and is a personal concept focusing on the how or the process of their family history rather than a societal pattern [@Yudell2016].
-:::
+::::
 :::::::
 ::::::::
 
-To explore these topics, we'll first ask questions such as "What is the human genome?", "What is genomic variation?", and "Why should we care about human genomic variation?". Data representing genomic variation and ancestry will be discussed and ways to represent or visualize this data will be highlighted. In addition, ways to work with data will be compared and contrasted, examining the pros and cons of techniques that either utilize more manual approaches or more  processing through computational work. Since the data we will be working with is not large, we can use these techniques in any case.
+A [commentary published in the journal Nature](https://www.nature.com/articles/d41586-022-03252-z) addressed the incorrect myth that humans within a group based on physical characteristics like skin and hair color are more genetically similar than humans of a continental population [@Carlson_Henn_Al-Hindi_Ramachandran_2022]. [An earlier paper](https://www.science.org/doi/10.1126/science.1153717) from one of the commentary authors showed that genetic ancestry seemed to correspond to the major 7 continental groups [@Li_etal_2008]. Specifically, based on the samples they had used, the paper appeared to show that the African continental group was one cohesive group with relatively little variation within it. The authors of the more recent commentary wanted to point out that the earlier categorization of groups was related to the limited dataset they had used and a result of the sampling and representation within that specific dataset [@Carlson_Henn_Al-Hindi_Ramachandran_2022]. Using a dataset with a greater number of samples and with more representation within the African continent led to a very different looking plot if everything else in the analysis was done similarly [@Carlson_Henn_Al-Hindi_Ramachandran_2022].
 
-## What is the human genome?
+We will use this [commentary article](https://www.nature.com/articles/d41586-022-03252-z) to motivate the case study. We will show how to reproduce a major figure shown below from this article and learners/instructors have the option of using either Google Sheets or R to perform the analysis and data visualization. 
 
-The human {{< glossary genome >}} (all of an individual's {{< glossary DNA >}}) is made of stretches of {{< glossary nucleotides display = "nucleotides (with bases A,C,G,T)" >}}. The nucleotides ultimately encode for {{< glossary protein >}} products that function in the body in important ways. Proteins include enzymes like amylase to break down food, peptide hormones such as insulin to regulate blood sugar, and structural proteins such as keratin in skin and nails. An individual's genome encodes all the proteins they need for their body to function normally.
+<img src="resources/images/nat_com_fig.png" alt="Nat Comm image to replicate">
 
-```{r, echo = FALSE, message=FALSE, warning=FALSE, out.width="100%"}
-ottrpal::include_slide("https://docs.google.com/presentation/d/1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8/edit?slide=id.p#slide=id.p")
-```
+To explore the topics of human genetic variation and ancestry within the scope of this commentary article, we'll first ask questions such as "What is the human genome?", "What is genomic variation?", and "Why should we care about human genomic variation?". Data representing genomic variation and ancestry will be discussed and ways to represent or visualize this data will be highlighted. In addition, ways to work with data will be compared and contrasted, examining the pros and cons of techniques that either utilize more manual approaches or more automated processing through computational work. Since the specific data we will be working with is not large, we can use either of these techniques in any case.
 
-The Central Dogma is a theory describing how genetic information is stored and how it flows. DNA stores genetic information within the genome. DNA produces {{< glossary RNA >}} through a process called {{< glossary transcription >}}. Specific regions of the genome called {{< glossary genes >}} are transcribed into RNA molecules. RNA produces proteins through a process called {{< glossary translation >}}.
-
-```{r, echo = FALSE, message= FALSE, warning = FALSE, out.width="100%"}
-ottrpal::include_slide("https://docs.google.com/presentation/d/1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8/edit?slide=id.g3e81f594328_0_10#slide=id.g3e81f594328_0_10")
-```
-
-The human genome is diploid meaning that it has two copies of each of the 23 distinct {{< glossary chromosome display = "chromosomes" >}} (1, 2, 3, ..., 21, 22, sex chromosome / X or Y) for a total of 46 chromosomes. The copies are not identical because they are inherited from different parents -- one from each. These chromosomes are housed in the nucleus of the cell. Chromosomes have DNA wound around specialized proteins called histones forming dense coils to compactly store the genomic information. Some regions of the chromosome are more tightly wound than others. DNA replication and transcription occur in the loosely wound/more accessible regions [@Pathak_Bordoni_2026].
-
-Recent work from the T2T project [@Nurk_etal_2022] completely sequenced the Human Genome and reported that
-
-::: notice
-Note that the terms "nucleotide" and "base" are often used interchangeably since the base is a part of the nucleotide.
-:::
-
-- it is 3.055 billion–base pairs or nucleotides in length.
-- there are 63,494 genes in the human genome (only 19,969 of which code for proteins).
-- 53.94% of the genome is made up of repetitive DNA.
-
-Much of the human genome contains non-coding DNA instead of genes. This isn't to say that the DNA in these non-coding regions is doing nothing. Structural elements such as telomeres (which protect the end of chromosomes) are part of the non-coding regions. Regulatory elements are part of these non-coding regions as well. While they are not included in eventual protein products, they regulate when and how much RNA is produced in transcription.
-
-See the expandable section below for further resources to review the Central Dogma.
-
-::: emphasis_block
-<details>
-
-<summary>Further Resources for the Central Dogma</summary>
-
-This [Khan Academy lesson](https://www.khanacademy.org/science/ap-biology/gene-expression-and-regulation/translation/a/intro-to-gene-expression-central-dogma) provides an overview of the Central Dogma as well as the transcription and translation processes [@khanacademy_centraldogma].
-
-{{< video https://www.youtube.com/watch?v=TatNfCyQ52Q >}}
-
-</details>
-:::
-
-## What is genomic variation?
-
-Most of a person's genome is the same as another person's. All humans need the same proteins to function. But very small parts of our genome, especially in the areas that do not code for proteins, can vary across individuals. This genomic variation is caused by changes in the nucleotide sequences that can cause differences in how a protein functions or the amount of protein created. Some variations can change the function of a protein so severely that it stops doing its intended function, while others can increase or decrease the amount of protein that is produced.
-
-These variations in a genome are caused by mutations. Mutations are any changes in the DNA or nucleotides that make up the genome.
-
-::: notice
-Mutation is just a term for any change to the DNA. Not all mutations are deleterious or bad. Many have no impact at all and some can be beneficial.
-:::
-
-These variations can be caused by a change of a single nucleotide ("point mutations") or changes involving more than one nucleotide. An example of a single nucleotide change would be changing a base from C → T or adding or removing a single nucleotide (pronounced "snip").
-
-```{r, echo = FALSE, message=FALSE, warning=FALSE, out.width="100%"}
-ottrpal::include_slide("https://docs.google.com/presentation/d/1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8/edit?slide=id.g3c938ed4e06_0_9#slide=id.g3c938ed4e06_0_9")
-```
-
-If a point mutation occurs fairly often within a population and is observed with a common frequency, it is termed a single-nucleotide polymorphism or SNP (pronounced "snip").
-
-Sometimes mutations involve more than one nucleotide. An example of a mutation involving more than one nucleotide would be if a chunk of DNA, like ACCGT, were to be repeated and become ACCGTACCGT (such changes with more than 50 nucleotides are called **structural variants**). Some large structural changes (like the Translocation shown in the figure below) may even occur across multiple chromosomes (inter-chromosomal) rather than being within a single chromosome (intra-chromosomal).
-
-```{r, echo = FALSE, message=FALSE, warning=FALSE, out.width="100%"}
-ottrpal::include_slide("https://docs.google.com/presentation/d/1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8/edit?slide=id.g3c938ed4e06_0_28#slide=id.g3c938ed4e06_0_28")
-```
-
-## How do nucleotide changes happen?
-
-Variation can be introduced into the genome through *mutation* or *recombination* during *meiosis*. Mutations may occur due to errors during the *replication* of genomic material during cell division, imperfect repair mechanisms not catching mistakes, environmental factors or *mutagens* that damage genomic material (e.g., high-energy radiation or certain chemicals or viruses), or spontaneous/random changes.
-
-::::: definition_box
-::: definition_box_header
-Mutations
-:::
-
-::: inner_block
-Changes to the DNA that can either be a single nucleotide change, larger changes involving segments of nucleotides, or in some cases changes to other chemical modifications of the DNA that change how tightly it is wound. See this [article](https://www.nature.com/scitable/topicpage/dna-is-constantly-changing-through-the-process-6524898/) for more information. 
-:::
-:::::
-
-No matter the cause of mutation, not all variations will be passed on to offspring/children. Mutations may be somatic (occurring in cells that are not part of the reproductive system) or germline (occurring in cells that are part of the reproductive system). Germline mutations and meiotic recombination are examples of *heritable* variation that will be passed on to future generations.
-
-{{< video https://youtu.be/vl6Vlf2thvI?si=gAvQY0jJFMu1yCNt >}}
-
-```{=html}
-<!--
-Add Berkeley resource: https://evolution.berkeley.edu/dna-and-mutations/types-of-mutations/
--->
-```
-
-```{=html}
-<!--
-  Add definition box with tabs for recombination, meiosis, replication, mutagens, and heritable
--->
-```
-
-Human genomes are large (over 3 billion nucleotide base pairs)! And most of the genome is identical when comparing two individuals or an individual to a *reference genome*. On average, if you compared the genomes of two individuals, there would be \>99% matching between the two. This is often visualized with a *dotplot* where highly identical genomes will have a dense, diagonal line with some off-diagonal dots (or lines for larger variants like an insertion or duplication).
-
-```{=html}
-<!--
-  Add definition box with tabs for reference genome and dotplot
--->
-```
-
-```{r, echo = FALSE, message = FALSE, warning = FALSE, out.width="100%"}
-ottrpal::include_slide("https://docs.google.com/presentation/d/1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8/edit?slide=id.g3e81f594328_0_32#slide=id.g3e81f594328_0_32")
-```
-
-::: emphasis_block
-<details>
-
-<summary>More details about dotplots</summary>
-
-Besides comparing two human samples to each other, dotplots are also used to compare a human sample to a reference genome, reference genomes to each other, human samples or reference genomes to other species, or really any other species/sample comparison.
-
-Comparisons for less related samples produce more complex dotplots that represent larger structural variants like the inversions in the following example.
-
-```{r, echo = FALSE, message = FALSE, warning = FALSE, out.width="100%"}
-ottrpal::include_slide("https://docs.google.com/presentation/d/1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8/edit?slide=id.g3e81f594328_0_44#slide=id.g3e81f594328_0_44")
-```
-
-</details>
-:::
-
-## Why should we care about human genomic variation?
-
-Especially if there's so much similarity, why should we care about human genomic variation? Not all variations or mutations have an impact. Some variations can be “functional” and lead to changes not just in the genome, but also in the *proteins* that are *translated* from the genetic material. However, not all variation is “functional”; some changes don't impact the proteins that are translated from the genetic material. (See silent mutations below).
-
-Functional changes, on the other hand, may impact how much of a protein is made, the protein structure, and therefore its eventual role in the *cell*, or where and when the protein is expressed due to changes in parts of the genome that help regulate gene transcription. Certain diseases may be caused or worsened by genetic variation. Cancer is a common example of this, where genes that control cell growth, division, or scheduled cell death are mutated, and their proteins do not function properly to control the cell cycle, leading to uncontrolled cell growth that develops into tumors.
-
-For other diseases, a protein may not be expressed at the correct levels or the protein may be folded incorrectly because of its mutated structure, leading to inefficiencies in or the inability of the protein to perform its function(s). This is the case in the mutation that leads to sickle-cell anemia and changes in the hemoglobin protein. To protect against this, there are biological redundancies that act as a safety net. These create backup systems that can mitigate issues by compensating for or taking the place of nonfunctional components. But even with redundancies and safety nets, mutations can lead to small changes with major consequences.
-
-```{=html}
-<!--
-  Add definition box with tabs for functional, proteins, translated, cell
--->
-```
-
-:::: emphasis_block
-<details>
-
-<summary>Different types of (single-nucleotide) mutations</summary>
-
-As mentioned earlier, there are a few different types of mutations. Single-nucleotide polymorphisms are single-base pair differences, while larger structural mutations change more than one nucleotide. Within the group of single-nucleotide mutations, there are different types that are defined based on the effect of the mutation.
-
-::: panel-tabset
-### Summary
-
-**Single-nucleotide changes**
-
-Different types of single-nucleotide mutations are defined based on the effect of the mutation.
-
-- **Silent mutations** have an underlying nucleotide change, but the *amino acid* building blocks of the protein remain unchanged. Not only does the protein remain unchanged, but for a true "silent" mutation, there is no effect on the cell.
-- **Synonymous mutations**: Synonymous mutations have an underlying nucleotide change, and the amino acid building blocks of the protein remain unchanged. They differ from silent mutations, however, because these have an impact on the cell.
-- **Missense mutations** result in an amino acid substitution, which can impact protein structure and function.
-  - Some missense mutations are **“conservative”** where the amino acid substitution is switching one amino acid for another similar one with similar biochemical properties (e.g., size, charge, etc.).
-  - A **“non-conservative”** missense mutation switches an amino acid to one with dissimilar biochemical properties – this is likely to have a greater impact on protein structure and function than a conservative missense mutation.
-- **Nonsense mutations** introduce an early *stop codon*, halting translation and producing a truncated, likely nonfunctional protein.
-
-**Single-nucleotide insertions or deletions (indels)**
-
-A single nucleotide insertion or deletion (AKA an "indel") may introduce a **frameshift mutation**. Frameshift mutations often impact the structure and function of proteins because of the shifting of the reading frame during translation for all subsequent codons after the insertion or deletion.
-
-{{< video https://www.youtube.com/watch?v=xYOK-yzUWSI&t=162s >}}
-
-### Comparison
-
-| Mutation Type | Single Nucleotide Change | Amino Acid Change | Possible impact on cell due to change in protein abundance or structure |
-|:-------------|:------------:|:------------:|:------------------------------:|
-| Silent | Substitution |  | No Impact |
-| Synonymous | Substitution |  | ✅ |
-| Missense | Substitution | ✅ | ✅ |
-| Nonsense | Substitution | Truncation | Probably large impact due to likely non-functional protein |
-| Frameshift | Addition or Loss | All following shift are changed | Likely large impact |
-
-: Single Nucleotide Mutations Summary Table
-
-### Silent
-
-Silent mutations have an underlying base pair change (i.e., a C to an A), but the amino acid building blocks of the protein remain unchanged. Since these mutations do not change the encoded amino acid, they are called silent. However, these silent mutations may still impact how often a protein is produced because certain tRNA anticodons are less available or may take longer to process in translation; so while they code for the same amino acid, they may not be truly "silent" and may have an effect in the cell. Such mutations are called synonymous mutations.
-
-### Missense
-
-Missense mutations result in an amino acid substitution, which can impact protein structure and function. The single nucleotide change altered the amino acid that was encoded by that segment of DNA. This causes a substitution in the amino acid encoded for in that part of the protein. Some missense mutations are "conservative" where the amino acid substitution is switching one amino acid for another similar one with similar biochemical properties (e.g., size, charge, etc.). A "non-conservative" missense mutation switches an amino acid to one with dissimilar biochemical properties - this is likely to have a greater impact on protein structure and function than a conservative missense mutation.
-
-{{< video https://www.youtube.com/watch?v=LoxOmFoQOQk >}}
-
-### Nonsense
-
-Nonsense mutations introduce an early stop codon - halting translation prematurely. A stop codon typically signals the end of a segment of RNA that encodes a protein, signaling the end of translation. An early stop codon will prematurely stop the production of the protein and result in a shorter (or truncated), often non-functional protein.
-
-{{< video https://www.youtube.com/watch?v=Qe05MxqNlJk >}}
-
-### Frameshift
-
-A single nucleotide insertion or deletion (also known as an "indel"), or an insertion or deletion that is a length not a multiple of three (which is the length of a codon), may introduce a frameshift mutation. Frameshift mutations often impact structure and function to a higher degree than missense mutations because these cause downstream impacts, shifting the reading frame during translation for all subsequent RNA codons. When genetic material is read to create a protein, it is read in three-nucleotide chunks -- the reading frame. A shift in the reading frame can greatly impact how a protein is made.
-
-
-
-Here you can see a video about what happens with an insertion at the DNA, mRNA, and amino acid level:
-{{< video https://www.youtube.com/watch?v=yv_vnMKdJzY >}}
-:::
-
-</details>
-::::
-
-## Why do genetic changes sometimes persist in populations?
-
-Genetic variation is considered necessary for survival. Scientists hypothesize that species are under various selective pressures to adapt and retain genetic changes that allow them to survive and reproduce, especially when competing with other species (e.g., predators vs prey, virus-host interactions, etc.) Given this, heritable variation (e.g., recombination during meiosis or germline mutations that are passed from generation to generation) can be beneficial by allowing for the selection of advantageous traits for adaptation leading to better survival. In other words, evolution depends upon the random accidents and mistakes that are mutations being maintained within a population because the changes can be advantageous.
-
-Every person alive inherited genomic material from two individuals, and each of those individuals inherited genomic material from two other individuals, continuing backwards through their family history. Each generation of people pass down genomic materials to the next. Since genomic material is what is passed down from ancestors, genomic material is what is compared when considering ancestry and studying how individuals are related. Individuals who are more closely related will share more genomic material in common than those who are more distantly related.
-
-Additionally, the length of time is important because time is needed for genetic variation to accumulate. The longer the amount of time or number of generations between two individuals, the more genetic variation there will be. With more time and more generations between two individuals, the more opportunities there are for genetic variations to occur and accumulate. **Ancestry** is something that is determined and formed over time and through a process -- the process of genetic material being passed down. Therefore ancestry is defined as a "process-based concept" of how someone is related to other individuals in their genealogical history. Ancestry is a biological concept that captures the process of genomic material being passed down from generation to generation. But ancestry can mean many different things. It can capture the closer relationships between individuals and their ancestors, as well as the deeper history of people or species over thousands and tens of thousands of years, as they migrated, mixed, and moved.
-
-
-
-## How can we describe or quantify ancestry?
-
-Ancestry captures a process that occurs over time and generations. When talking about ancestry, it can be complicated to quantify it. One way to do this is to compare the genomic material shared between individuals.
-
-When comparing genomic material between individuals, how similar or identical a sequence is between the two is a quantitative measure describing how much overlap or matching there is between the genomic material. Homology is a qualitative description constructed from the amount of similarity and suggests that the sequences or genomic material share a common ancestor. The idea is that if two sequences look similar, they must have come from the same ancestor and diverged relatively recently, since there are few genetic variations that have accumulated. Models used to compare sequences take into account the different kinds of mutations and how commonly they occur.
-
-When thinking about ancestry, we often think about ancestral groups or populations instead of individuals (ex, what group or community an individual is related to or whether one group is related to another group or community). This also applies to studying similarities and differences in current groups based on their ancestry. For example, evaluating every human's blood pressure on earth would be nearly impossible. It would be much more feasible to study a representative sample of the general population. To create this representative sample, we would need to have individuals who represent different subpopulations within the greater population in our sample or we risk missing important information. Making a representative reference sample is important to make sure the results apply to the general population, and not just the subpopulation that was studied.
-
-To do this, individuals are often grouped based on their ancestry into populations. A population is defined as a group of randomly mating (diploid).Diploid individuals are those with two complete sets of chromosomes (one from each parent) – for example humans. Defining a population is rather subjective. Historically, a lack of migration due to physical boundaries (such as mountains or oceans) influenced population definitions. However, over time, with society overcoming such boundaries, populations that used to be separated have mixed, leading to admixture.
-
-::: definition_box
-:::: definition_box_header
-Admixture
-::::
-:::: inner_block
-Definition of Admixture
-::::
-:::
-
-
-## How do you group humans?
-
-Because of the admixture that has been going on for multiple generations, how populations are partitioned into separate groups is subjective, with no definitive dividing line. An individual's view of their own ancestry will determine what population they identify as. This adds a cultural, religions, and sometimes geographical element to what used to be a strictly biological concept. People can identify with a culture that is more dominant in their life (this can be around race, ethnicity, religion, etc.) as well as where they grew up, as opposed to where their ancestors are from.
-
-**NOTE: Reviewed/Edited background material has only been brought over through here so far**
-
-Additionally, the definition of populations may also differ in scale. As mentioned earlier, ancestry can mean relationships across a couple of generations or tens of thousands of years. The 1000 Genome Project was an international research effort that aimed to create the most detailed reference of human genetic variation available at that time. Populations and superpopulations used by the 1000 Genomes Project that are both examples of creating population-esque categorizations. Superpopulations combine populations together, creating fewer overall categories. These categorizations don't have a single genetic or biological characteristic driving them, but rather are subjectively and arbitrarily defined groups. There are 26 ethnically or geographically defined groups in the 1000 Genomes Project. There are 5 superpopulations that are composite groups focusing on a broader continental definition - not based on an individual's current location, but instead their genetic ancestry. Given the mixing of populations throughout time, there may not be a single clear categorization for an individual into one of these populations or superpopulations.
-
-## Can we use ancestry as a proxy in medical care?
-
-## What does this all mean?
+{{< include _motivational_refs.qmd >}}
 
 # **Main Questions**
 
@@ -621,7 +392,284 @@ The first time we use a function, we will use the `::` to indicate which package
 
 ------------------------------------------------------------------------
 
-Provide some more details and background on the case study topic and its relation to public health/the world.
+## What is the human genome?
+
+The human {{< glossary genome >}} (all of an individual's {{< glossary DNA >}}) is made of stretches of {{< glossary nucleotides display = "nucleotides (with bases A,C,G,T)" >}}. The nucleotides ultimately encode for {{< glossary protein >}} products that function in the body in important ways. Proteins include enzymes like amylase to break down food, peptide hormones such as insulin to regulate blood sugar, and structural proteins such as keratin in skin and nails. An individual's genome encodes all the proteins they need for their body to function normally.
+
+```{r, echo = FALSE, message=FALSE, warning=FALSE, out.width="100%"}
+ottrpal::include_slide("https://docs.google.com/presentation/d/1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8/edit?slide=id.p#slide=id.p")
+```
+
+The Central Dogma is a theory describing how genetic information is stored and how it flows. DNA stores genetic information within the genome. DNA produces {{< glossary RNA >}} through a process called {{< glossary transcription >}}. Specific regions of the genome called {{< glossary genes >}} are transcribed into RNA molecules. RNA produces proteins through a process called {{< glossary translation >}}.
+
+```{r, echo = FALSE, message= FALSE, warning = FALSE, out.width="100%"}
+ottrpal::include_slide("https://docs.google.com/presentation/d/1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8/edit?slide=id.g3e81f594328_0_10#slide=id.g3e81f594328_0_10")
+```
+
+The human genome is diploid meaning that it has two copies of each of the 23 distinct {{< glossary chromosome display = "chromosomes" >}} (1, 2, 3, ..., 21, 22, sex chromosome / X or Y) for a total of 46 chromosomes. The copies are not identical because they are inherited from different parents -- one from each. These chromosomes are housed in the nucleus of the cell. Chromosomes have DNA wound around specialized proteins called histones forming dense coils to compactly store the genomic information. Some regions of the chromosome are more tightly wound than others. DNA replication and transcription occur in the loosely wound/more accessible regions [@Pathak_Bordoni_2026].
+
+Recent work from the T2T project [@Nurk_etal_2022] completely sequenced the Human Genome and reported that
+
+::: notice
+Note that the terms "nucleotide" and "base" are often used interchangeably since the base is a part of the nucleotide.
+:::
+
+- it is 3.055 billion–base pairs or nucleotides in length.
+- there are 63,494 genes in the human genome (only 19,969 of which code for proteins).
+- 53.94% of the genome is made up of repetitive DNA.
+
+Much of the human genome contains non-coding DNA instead of genes. This isn't to say that the DNA in these non-coding regions is doing nothing. Structural elements such as telomeres (which protect the end of chromosomes) are part of the non-coding regions. Regulatory elements are part of these non-coding regions as well. While they are not included in eventual protein products, they regulate when and how much RNA is produced in transcription.
+
+See the expandable section below for further resources to review the Central Dogma.
+
+<details>
+
+<summary>Further Resources for the Central Dogma</summary>
+
+This [Khan Academy lesson](https://www.khanacademy.org/science/ap-biology/gene-expression-and-regulation/translation/a/intro-to-gene-expression-central-dogma) provides an overview of the Central Dogma as well as the transcription and translation processes [@khanacademy_centraldogma].
+
+{{< video https://www.youtube.com/watch?v=TatNfCyQ52Q >}}
+
+</details>
+
+## What is genomic variation?
+
+Most of a person's genome is the same as another person's. All humans need the same proteins to function. But very small parts of our genome, especially in the areas that do not code for proteins, can vary across individuals. This genomic variation is caused by changes in the nucleotide sequences that can cause differences in how a protein functions or the amount of protein created. Some variations can change the function of a protein so severely that it stops doing its intended function, while others can increase or decrease the amount of protein that is produced.
+
+These variations in a genome are caused by mutations. Mutations are any changes in the DNA or nucleotides that make up the genome.
+
+::: notice
+Mutation is just a term for any change to the DNA. Not all mutations are deleterious or bad. Many have no impact at all and some can be beneficial.
+:::
+
+These variations can be caused by a change of a single nucleotide ("point mutations") or changes involving more than one nucleotide. An example of a single nucleotide change would be changing a base from C → T or adding or removing a single nucleotide (pronounced "snip").
+
+```{r, echo = FALSE, message=FALSE, warning=FALSE, out.width="100%"}
+ottrpal::include_slide("https://docs.google.com/presentation/d/1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8/edit?slide=id.g3c938ed4e06_0_9#slide=id.g3c938ed4e06_0_9")
+```
+
+If a point mutation occurs fairly often within a population and is observed with a common frequency, it is termed a single-nucleotide polymorphism or SNP (pronounced "snip").
+
+Sometimes mutations involve more than one nucleotide. An example of a mutation involving more than one nucleotide would be if a chunk of DNA, like ACCGT, were to be repeated and become ACCGTACCGT (such changes with more than 50 nucleotides are called **structural variants**). Some large structural changes (like the Translocation shown in the figure below) may even occur across multiple chromosomes (inter-chromosomal) rather than being within a single chromosome (intra-chromosomal).
+
+```{r, echo = FALSE, message=FALSE, warning=FALSE, out.width="100%"}
+ottrpal::include_slide("https://docs.google.com/presentation/d/1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8/edit?slide=id.g3c938ed4e06_0_28#slide=id.g3c938ed4e06_0_28")
+```
+
+## How do nucleotide changes happen?
+
+Variation can be introduced into the genome through *mutation* or *recombination* during *meiosis*. Mutations may occur due to errors during the *replication* of genomic material during cell division, imperfect repair mechanisms not catching mistakes, environmental factors or *mutagens* that damage genomic material (e.g., high-energy radiation or certain chemicals or viruses), or spontaneous/random changes.
+
+::::: definition_box
+::: definition_box_header
+Mutations
+:::
+
+::: inner_block
+Changes to the DNA that can either be a single nucleotide change, larger changes involving segments of nucleotides, or in some cases changes to other chemical modifications of the DNA that change how tightly it is wound. See this [article](https://www.nature.com/scitable/topicpage/dna-is-constantly-changing-through-the-process-6524898/) for more information. 
+:::
+:::::
+
+No matter the cause of mutation, not all variations will be passed on to offspring/children. Mutations may be somatic (occurring in cells that are not part of the reproductive system) or germline (occurring in cells that are part of the reproductive system). Germline mutations and meiotic recombination are examples of *heritable* variation that will be passed on to future generations.
+
+{{< video https://youtu.be/vl6Vlf2thvI?si=gAvQY0jJFMu1yCNt >}}
+
+```{=html}
+<!--
+Add Berkeley resource: https://evolution.berkeley.edu/dna-and-mutations/types-of-mutations/
+-->
+```
+
+```{=html}
+<!--
+  Add definition box with tabs for recombination, meiosis, replication, mutagens, and heritable
+-->
+```
+
+Human genomes are large (over 3 billion nucleotide base pairs)! And most of the genome is identical when comparing two individuals or an individual to a *reference genome*. On average, if you compared the genomes of two individuals, there would be \>99% matching between the two. This is often visualized with a *dotplot* where highly identical genomes will have a dense, diagonal line with some off-diagonal dots (or lines for larger variants like an insertion or duplication).
+
+```{=html}
+<!--
+  Add definition box with tabs for reference genome and dotplot
+-->
+```
+
+```{r, echo = FALSE, message = FALSE, warning = FALSE, out.width="100%"}
+ottrpal::include_slide("https://docs.google.com/presentation/d/1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8/edit?slide=id.g3e81f594328_0_32#slide=id.g3e81f594328_0_32")
+```
+
+<details>
+
+<summary>More details about dotplots</summary>
+
+Besides comparing two human samples to each other, dotplots are also used to compare a human sample to a reference genome, reference genomes to each other, human samples or reference genomes to other species, or really any other species/sample comparison.
+
+Comparisons for less related samples produce more complex dotplots that represent larger structural variants like the inversions in the following example.
+
+```{r, echo = FALSE, message = FALSE, warning = FALSE, out.width="100%"}
+ottrpal::include_slide("https://docs.google.com/presentation/d/1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8/edit?slide=id.g3e81f594328_0_44#slide=id.g3e81f594328_0_44")
+```
+
+</details>
+
+## Why should we care about human genomic variation?
+
+Especially if there's so much similarity, why should we care about human genomic variation? Not all variations or mutations have an impact. Some variations can be “functional” and lead to changes not just in the genome, but also in the *proteins* that are *translated* from the genetic material. However, not all variation is “functional”; some changes don't impact the proteins that are translated from the genetic material. (See silent mutations below).
+
+Functional changes, on the other hand, may impact how much of a protein is made, the protein structure, and therefore its eventual role in the *cell*, or where and when the protein is expressed due to changes in parts of the genome that help regulate gene transcription. Certain diseases may be caused or worsened by genetic variation. Cancer is a common example of this, where genes that control cell growth, division, or scheduled cell death are mutated, and their proteins do not function properly to control the cell cycle, leading to uncontrolled cell growth that develops into tumors.
+
+For other diseases, a protein may not be expressed at the correct levels or the protein may be folded incorrectly because of its mutated structure, leading to inefficiencies in or the inability of the protein to perform its function(s). This is the case in the mutation that leads to sickle-cell anemia and changes in the hemoglobin protein. To protect against this, there are biological redundancies that act as a safety net. These create backup systems that can mitigate issues by compensating for or taking the place of nonfunctional components. But even with redundancies and safety nets, mutations can lead to small changes with major consequences.
+
+```{=html}
+<!--
+  Add definition box with tabs for functional, proteins, translated, cell
+-->
+```
+
+<details>
+
+<summary>Different types of (single-nucleotide) mutations</summary>
+
+As mentioned earlier, there are a few different types of mutations. Single-nucleotide polymorphisms are single-base pair differences, while larger structural mutations change more than one nucleotide. Within the group of single-nucleotide mutations, there are different types that are defined based on the effect of the mutation.
+
+::: panel-tabset .white
+### Summary
+
+**Single-nucleotide changes**
+
+Different types of single-nucleotide mutations are defined based on the effect of the mutation.
+
+- **Silent mutations** have an underlying nucleotide change, but the *amino acid* building blocks of the protein remain unchanged. Not only does the protein remain unchanged, but for a true "silent" mutation, there is no effect on the cell.
+- **Synonymous mutations**: Synonymous mutations have an underlying nucleotide change, and the amino acid building blocks of the protein remain unchanged. They differ from silent mutations, however, because these have an impact on the cell.
+- **Missense mutations** result in an amino acid substitution, which can impact protein structure and function.
+  - Some missense mutations are **“conservative”** where the amino acid substitution is switching one amino acid for another similar one with similar biochemical properties (e.g., size, charge, etc.).
+  - A **“non-conservative”** missense mutation switches an amino acid to one with dissimilar biochemical properties – this is likely to have a greater impact on protein structure and function than a conservative missense mutation.
+- **Nonsense mutations** introduce an early *stop codon*, halting translation and producing a truncated, likely nonfunctional protein.
+
+**Single-nucleotide insertions or deletions (indels)**
+
+A single nucleotide insertion or deletion (AKA an "indel") may introduce a **frameshift mutation**. Frameshift mutations often impact the structure and function of proteins because of the shifting of the reading frame during translation for all subsequent codons after the insertion or deletion.
+
+{{< video https://www.youtube.com/watch?v=xYOK-yzUWSI&t=162s >}}
+
+### Comparison
+
+| Mutation Type | Single Nucleotide Change | Amino Acid Change | Possible impact on cell due to change in protein abundance or structure |
+|:-------------|:------------:|:------------:|:------------------------------:|
+| Silent | Substitution |  | No Impact |
+| Synonymous | Substitution |  | ✅ |
+| Missense | Substitution | ✅ | ✅ |
+| Nonsense | Substitution | Truncation | Probably large impact due to likely non-functional protein |
+| Frameshift | Addition or Loss | All following shift are changed | Likely large impact |
+
+: Single Nucleotide Mutations Summary Table
+
+### Silent
+
+Silent mutations have an underlying base pair change (i.e., a C to an A), but the amino acid building blocks of the protein remain unchanged. Since these mutations do not change the encoded amino acid, they are called silent. However, these silent mutations may still impact how often a protein is produced because certain tRNA anticodons are less available or may take longer to process in translation; so while they code for the same amino acid, they may not be truly "silent" and may have an effect in the cell. Such mutations are called synonymous mutations.
+
+### Missense
+
+Missense mutations result in an amino acid substitution, which can impact protein structure and function. The single nucleotide change altered the amino acid that was encoded by that segment of DNA. This causes a substitution in the amino acid encoded for in that part of the protein. Some missense mutations are "conservative" where the amino acid substitution is switching one amino acid for another similar one with similar biochemical properties (e.g., size, charge, etc.). A "non-conservative" missense mutation switches an amino acid to one with dissimilar biochemical properties - this is likely to have a greater impact on protein structure and function than a conservative missense mutation.
+
+{{< video https://www.youtube.com/watch?v=LoxOmFoQOQk >}}
+
+### Nonsense
+
+Nonsense mutations introduce an early stop codon - halting translation prematurely. A stop codon typically signals the end of a segment of RNA that encodes a protein, signaling the end of translation. An early stop codon will prematurely stop the production of the protein and result in a shorter (or truncated), often non-functional protein.
+
+{{< video https://www.youtube.com/watch?v=Qe05MxqNlJk >}}
+
+### Frameshift
+
+A single nucleotide insertion or deletion (also known as an "indel"), or an insertion or deletion that is a length not a multiple of three (which is the length of a codon), may introduce a frameshift mutation. Frameshift mutations often impact structure and function to a higher degree than missense mutations because these cause downstream impacts, shifting the reading frame during translation for all subsequent RNA codons. When genetic material is read to create a protein, it is read in three-nucleotide chunks -- the reading frame. A shift in the reading frame can greatly impact how a protein is made.
+
+
+
+Here you can see a video about what happens with an insertion at the DNA, mRNA, and amino acid level:
+{{< video https://www.youtube.com/watch?v=yv_vnMKdJzY >}}
+:::
+
+</details>
+
+## Why do genetic changes sometimes persist in populations?
+
+Genetic variation is considered necessary for survival. Scientists hypothesize that species are under various selective pressures to adapt and retain genetic changes that allow them to survive and reproduce, especially when competing with other species (e.g., predators vs prey, virus-host interactions, etc.) Given this, heritable variation (e.g., recombination during meiosis or germline mutations that are passed from generation to generation) can be beneficial by allowing for the selection of advantageous traits for adaptation leading to better survival. In other words, evolution depends upon the random accidents and mistakes that are mutations being maintained within a population because the changes can be advantageous (advantageous because they confer a survival advantage).
+
+## How can we describe or quantify ancestry?
+
+Every human inherited genomic material from two individuals, and each of those individuals inherited genomic material from two other individuals, continuing backwards through their family history. If we go back far enough, we also find shared or common ancestors with other species. If we consider two humans, we won't have to go very far back to find a common ancestor, but comparing a human with an organism from another species, we will have to go further back in time to find a common ancestor. 
+
+:::{.definition_box}
+::::{.definition_box_header}
+Ancestry
+::::
+::::{.inner_block}
+Ancestry is a personal understanding of one's genomic heritage - a statement about a person's relationship to other individuals in their genealogical history. Ancestry is often self-reported by an individual and is a personal concept focusing on the how or the process of their family history rather than a societal pattern [@Yudell2016].
+::::
+:::
+
+Ancestry captures a process that occurs over time and generations. When talking about ancestry, it can be complicated to quantify it. One way to do this is to compare the genomic material shared between individuals. Since genomic material is passed down from ancestors, genomic material is what is compared when considering ancestry and studying how individuals and species are related. Individuals that are more closely related will share more genomic material in common than those who are more distantly related. When comparing genomic material between individuals, how similar or identical a DNA sequence is between the two is a quantitative measure describing how much overlap or matching there is between the genomic material. The term "homology" refers to a qualitative description inferred from the amount of similarity and suggests that the sequences or genomic material share a common ancestor. Models used to compare sequences take into account the different kinds of mutations and how commonly they occur.
+
+Additionally, the length of time is important because time is needed for genetic variation to accumulate. The longer the amount of time or number of generations between two individuals, the more genetic variation there will be. With more time and more generations between two individuals, the more opportunities there are for genetic variations to occur and accumulate. **Ancestry** is something that is determined and formed over time and through a process -- the process of genetic material being passed down. Therefore ancestry is defined as a "process-based concept" of how someone is related to other individuals in their genealogical history. Ancestry is a biological concept that captures the process of genomic material being passed down from generation to generation. But ancestry can mean many different things. It can capture the closer relationships between individuals and their ancestors, as well as the deeper history of people or species over thousands and tens of thousands of years, as they migrated, mixed, and moved.
+
+## How ancestry is used in research
+
+When thinking about ancestry, we often think about ancestral groups or populations instead of individuals (ex, what group or community an individual is related to or whether one group is related to another group or community). This also applies to studying similarities and differences in current groups based on their ancestry. For example, evaluating every human's blood pressure on earth would be nearly impossible. It would be much more feasible to study a representative sample of the general population. To create this representative sample, we would need to have individuals who represent different subpopulations within the greater population in our sample or we risk missing important information. Making a representative reference sample is important to make sure the results apply to the general population, and not just the subpopulation that was studied.
+
+To do this, individuals are often grouped into populations based on their ancestry. A population is defined as a group of randomly mating (diploid).Diploid individuals are those with two complete sets of chromosomes (one from each parent) – for example humans. Defining a population is rather subjective. Historically, a lack of migration due to physical boundaries (such as mountains or oceans) influenced population definitions. However, over time, with society overcoming such boundaries, populations that used to be separated have mixed, leading to admixture.
+
+::: definition_box
+:::: definition_box_header
+Admixture
+::::
+:::: inner_block
+Definition of Admixture
+::::
+:::
+
+
+## How do you group humans?
+
+Because of the admixture that has been going on for multiple generations, how populations are partitioned into separate groups is subjective, with no definitive dividing line. An individual's view of their own ancestry will determine what population they identify as. This adds cultural, religious, and sometimes geographical elements to the biological concepts. People can identify with a culture that is more dominant in their life (this can be around race, ethnicity, religion, etc.) as well as where they grew up, as opposed to where their ancestors are from.
+
+Additionally, the definition of populations may also differ in scale. As mentioned earlier, ancestry can mean relationships across a couple of generations or tens of thousands of years. The 1000 Genome Project is an international research effort that previously aimed to create the most detailed reference of human genetic variation available at that time. Populations and superpopulations used by the 1000 Genomes Project that are both examples of creating population-esque categorizations. Superpopulations combine populations together, creating fewer overall categories. These categorizations don't have a single genetic or biological characteristic driving them, but rather are subjectively and arbitrarily defined groups. There are 26 ethnically or geographically defined groups in the 1000 Genomes Project. However, there are only 5 superpopulations -- each a composite grouping of the populations focusing on a broader continental definition - not based on an individual's current location, but instead their genetic ancestry. Given the mixing of populations throughout time, there may not be a single clear categorization for an individual into one of these populations or superpopulations.
+
+In a similar way, genetic variation of many traits is *clinal* or *biologically continuous* where both variation and the appearances of that variation occur on a spectrum with no clear points of separation into finite groups.
+
+<!--
+Add examples of clinal variation using resources from Hanako.
+-->
+
+Given the subjective nature of population definitions, as well as the ability to group populations on different scales and the biologically continuous nature of genetic variation, many categorizations would be possible for populations within the human species. There are a large number of ways to divide humans into populations, depending on what metric or category you use to make these groups. Grouping is very subjective.
+
+If you asked on person to make a grouping of people based on census categories, it's very likely their groups will look different from those of the next person. It would be like taking a spectrum of colors and making someone decide where red ends and orange begins.
+
+## What is the human population structure?
+
+
+
+## Can we use ancestry as a proxy in medical care?
+
+## Clustering
+
+Clustering is a formalized approach at grouping things based on their similarities.
+
+Explain strict / rigid assignment vs soft assignment?
+
+Users of these tools have to specify a number of clusters or ancestral populations (this number is known as "K") by which the data could be represented. The tools then consider the observed genetic variation and tries to find the most likely combinations of variation at different sites in the genome from source populations given the data (though the tool doesn't know what those source populations are in a strict sense, just how many there are). Therefore the ADMIXTURE tool, rather than returning a single assignment for ancestry, returns estimates for the proportions of different ancestries (related to how much genetic variation can be attributed to a source population). 
+
+The number of clusters (K) that ADMIXTURE is told to expect, together with the samples that are being considered will greatly impact the results of the clustering. It may push to overemphasize similarities in an unexpected way to get that many groups. Additionally, the user may have expected certain ancestries to align with those groups prior to using the tool, but the actual groups from the result may not match that expectation. Perhaps we would suggest 7 groups for 7 continents, but unless we provide data from all 7 continents at similar proportions, certain continents may have more than one group associated with it and some continents would have no groups. The number of clusters requested and the representativeness of the data can greatly impact the associations or grouping that is found.
+
+## What does this all mean?
+
+To summarize, each individual's genetic material contains a history of their ancestry. Ancestry is a combination of the individual's direct ancestors and the thousands of generations that came before them. It is an important concept, especially in medicine, but cannot be captured completely by self-reported ancestry. Self-reported ancestry often differs from genetic ancestry because it intersects with social, religious, and political identities. 
+
+When studying human genetic variation, two individuals who are biologically related will share more genetic material than two individuals who are not closely related. However, even those who are not closely related share genetic material. In fact, within human populations there is a great amount of genetic variation, occurring on a spectrum with large amounts of variation observed within local populations. To properly study the effect of genetic variation on human health, self-reported ancestry is an important consideration, though it may be misunderstood, and often acts as a crude proxy for genetic ancestry. 
+
+Clustering and sampling.
+
+Tools exist to estimate and control for the relatedness of genomes within samples that look at associations between genetic variation and disease. However, ....
 
 # **Limitations**
 
@@ -668,7 +716,13 @@ In order to group people by ancestry, we can group them by their SNPs. As discus
 We can try to group people by evaluating which SNP variants co-occur or seem to distinguish different groups. Going back to our candy example, we might find that a cherry flavor often co-occurs with chewy textures. These two features could help us to group our candy. We may have some candy that has a cherry flavor that are not chewy, but the two features together may help to create the optimal number of groups that we are trying to achieve for our candy sharing and pacing problems. We can use math to help us identify a more optimal number of population groups based on our SNPs. Clustering algorithms help us to reduce the mathematical distances of individuals within our groups or in other words, find clusters that have more similar individuals, without the clusters overlapping too much. So the data that we have in this case study has been used to identify that 7 clusters generally distinguishes the individuals into groups quite well.  Since humans are quite genetically similar, allowing for individuals to overlap across the clusters is helpful. Therefore, as we will see an individual could have a portion of its SNPs overlap more closely with more than one cluster. 
 
 
+# **Clustering activities**
 
+Add candy example
+
+Add hands-on activity possibilities
+
+Add Machine learning clothing classification example
 
 # **Data Import**
 
@@ -684,8 +738,6 @@ Estimated ancestry proportions from programs like ADMIXTURE are stored in a Q-ma
 ancestry_props <- readr::read_table(here("data/raw/ancestry_props.Q"))
 
 ```
-
-:::{.emphasis_block}
 
 <details><summary>Typical Q-matrix files</summary>
 
@@ -708,8 +760,6 @@ ancestry_props <-
 This code specifies that the column names should be "pop" for column 1, "id" for column 2, and "k1", "k2", "k3", "k4", ..., "k7" for the remaining columns.
 
 </details>
-
-:::
 
 Let's take a look at a few rows now. We can use the `slice` function to get the data for a single row. Say we want the 500th row, we can do so like this:
 
