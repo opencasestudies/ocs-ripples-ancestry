@@ -15,9 +15,11 @@ Chowning
 clinal
 Collado
 Coriell
+coursera
 css
 custimization
 cwrigh
+DaSEH
 Dockerfile
 Dockerhub
 dotplot
