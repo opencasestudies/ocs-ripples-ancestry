@@ -184,7 +184,7 @@ See [here](https://daseh.org/docs/module_details/day0.html) for installation inf
 
 ::: {style="border: 4px solid black; padding: 1em;"}
 
-The purpose of this collection of case studies is to provide experiential guides that demonstrate the process and decision-making involved in working with real data (or use of a data science best practice). 
+The purpose of this collection of case studies is to provide experiential guides that demonstrate the process and decision-making involved in working with real data (or use of a data science best practice).  
 
 **Estimated Reading Time: ** {{< time-estimate >}} minutes (Allow additional time to follow along and perform the activities.)
 
