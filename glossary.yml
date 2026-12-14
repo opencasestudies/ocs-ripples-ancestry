@@ -16,6 +16,8 @@ dotplot: |
   Filler
 Duplication: |
   Filler.
+Formulas: |
+  Filler.
 Frameshift: |
   Filler.
 functional: |
@@ -53,6 +55,8 @@ protein: |
 reference genome: |
   Filler.
 replication: |
+  Filler.
+Reproducibility: |
   Filler.
 RNA: |
   Single stranded ... RNA is the result of transcription (DNA --> RNA)

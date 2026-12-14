@@ -327,9 +327,9 @@ To explore the topics of human genetic variation and ancestry within the scope o
 
 <b><u> Our main question: </u></b>
 
-1)  How can genomic data be used to explore the ancestry of an individual or population?
-2)  How does the genetic makeup of different world populations compare?
-3)  How can coding and computational biology/data science principles and tools help us investigate our questions?
+1.  How can genomic data be used to explore the ancestry of an individual or population?
+1.  How does the genetic makeup of different world populations compare?
+1.  How can coding and computational biology/data science principles and tools help us investigate our questions?
 
 #### 
 
@@ -340,24 +340,24 @@ To explore the topics of human genetic variation and ancestry within the scope o
 <u>**Data Science Learning Objectives:**</u>
 
 1.  Explain the differences and benefits of using R vs Google Sheets to work with data
-2.  Recode data to change original values, using programming to reduce accidents and to document changes, rather than changing values manually
-3.  Create an ancestry plot (a special heatmap-like column plot that shows differences)
-4.  Describe what different elements of the ancestry plot represent
-5.  Combine two plots together
-6.  Investigate how to customize data visualization aesthetics 
-7.  Describe how data can take different shapes: long and wide
+1.  Recode data to change original values, using programming to reduce accidents and to document changes, rather than changing values manually
+1.  Create an ancestry plot (a special heatmap-like column plot that shows differences)
+1.  Describe what different elements of the ancestry plot represent
+1.  Combine two plots together
+1.  Investigate how to customize data visualization aesthetics 
+1.  Describe how data can take different shapes: long and wide
 
 <u>**Statistical Learning Objectives:**</u>
 
 1.  Explain how clustering can help identify groups
-2.  Summarize means within a dataset
+1.  Summarize means within a dataset
 
 <u>**Topical Learning Objectives:**</u>
 
 1.  Describe how genomic data shows what human variation looks like
-2.  Explain genetic similarities and differences between people
-3.  Describe how racial and ancestry groups might differ
-4.  Recognize the patterns of genetic variation across continents
+1.  Explain genetic similarities and differences between people
+1.  Describe how racial and ancestry groups might differ
+1.  Recognize the patterns of genetic variation across continents
 
 ------------------------------------------------------------------------
 
@@ -505,7 +505,7 @@ Changes to the DNA that can either be a single nucleotide change, larger changes
 :::
 :::::
 
-::: {.emphasis_block}
+::: notice
 
 This [resource on the "Types of mutations" from the University of California, Berkeley](https://evolution.berkeley.edu/dna-and-mutations/types-of-mutations/) provides more information and helpful visuals for different types of mutations (e.g., insertions, deletions, substitutions, and frameshifts).
 
@@ -545,7 +545,7 @@ Functional changes, on the other hand, may impact how much of a protein is made,
 
 For other diseases, a protein may not be expressed at the correct levels or the protein may be folded incorrectly because of its mutated structure, leading to inefficiencies in or the inability of the protein to perform its function(s). This is the case in the mutation that leads to sickle-cell anemia and changes in the hemoglobin protein. To protect against this, there are biological redundancies that act as a safety net. These create backup systems that can mitigate issues by compensating for or taking the place of nonfunctional components. But even with redundancies and safety nets, mutations can lead to small changes with major consequences.
 
-:::{.emphasis_block}
+::: notice
 Check out this [article, "The Role of Evolution in Lactase Persistence" from LabXchange](https://www.labxchange.org/library/items/lb:LabXchange:1ff3437a:html:1) to see another example of functional changes due to genetic diversity: being able to drink milk and digest "lactose".
 :::
 
@@ -636,7 +636,7 @@ Ancestry captures a process that occurs over time and generations. When talking 
 
 Additionally, the length of time is important because time is needed for genetic variation to accumulate. The longer the amount of time or number of generations between two individuals, the more genetic variation there will be. With more time and more generations between two individuals, the more opportunities there are for genetic variations to occur and accumulate. **Ancestry** is something that is determined and formed over time and through a process -- the process of genetic material being passed down. Therefore ancestry is defined as a "process-based concept" of how someone is related to other individuals in their genealogical history. Ancestry is a biological concept that captures the process of genomic material being passed down from generation to generation. But ancestry can mean many different things. It can capture the closer relationships between individuals and their ancestors, as well as the deeper history of people or species over thousands and tens of thousands of years, as they migrated, mixed, and moved.
 
-:::{.emphasis_block}
+::: notice
 Check out this [interactive resource, "Why is Human Genetic Diversity So Small", from LabXchange](https://www.labxchange.org/library/items/lb:LabXchange:39ab225b:lx_simulation:1) to explore the relationship between genetic variation and time.
 :::
 
@@ -664,7 +664,7 @@ Additionally, the definition of populations may also differ in scale. As mention
 
 In a similar way, genetic variation of many traits is *clinal* or *biologically continuous* where both variation and the appearances of that variation occur on a spectrum with no clear points of separation into finite groups.
 
-:::{.emphasis_block}
+::: notice
 Check out this [resource, "Human Genetic Diversity is Biologically Continuous", from LabXchange](https://www.labxchange.org/library/items/lb:LabXchange:98971e26:html:1) to learn more about biologically continuous traits.
 :::
 
