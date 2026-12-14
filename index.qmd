@@ -115,7 +115,7 @@ Case study reviewers
 
 
 * Ethicist [Jodyn Platt] provided their expert review of the ethical considerations and limitations of the case study.
-* [Leonardo Collado-Torres] provided their expert review on the data science educational strategies used throughout this case study.
+
 
 <!--
 Author information
@@ -139,11 +139,13 @@ Prerequisites
 ::::
 ::::{.inner_block}
 
-This case study provides instructions for following along using either **Google Sheets** or **R**. If you are comfortable working with programming, or want to learn or teach about, consider the **R** version. 
+This case study provides instructions for following along using either **Google Sheets** or **R**. If you are comfortable working with programming, or want to learn about it or teach it, consider the **R** version. 
 
-Additional resources:
+It may be helpful to check out other resources about basic R skills, such as:
 
-* basic R skills (many introductory courses can be found online, including [this one](https://hutchdatascience.org/Intro_to_R/))
+* [Quick guide](https://datacarpentry.github.io/R-genomics/index.html) from Data Carepentry
+* Free [online book](https://jhudatascience.org/tidyversecourse/)from Johns Hopkins (also on Coursera as a course)
+* Course materials from the [DaSEH program](https://daseh.org/materials_schedule.html) and accompanying [videos](https://youtube.com/playlist?list=PLwRw8A-xn6QzQYdxVHHBE0CXxwMWcwqAs&si=wVVh_eodzP_ISVhf)  
 
 
 Throughout the case study, a tab structure will be used. By default instructions for using Google Sheets will be shown. Click the "R" tabs if you would prefer to use R. Installation instructions are provided using this tab structure as well.
@@ -160,13 +162,13 @@ You will need a Google account/Gmail. Use [these instructions](https://support.g
 * You will need R and we suggest a complementary development application called R Studio to work with the R version of the case study. 
 See [here](https://daseh.org/docs/module_details/day0.html) for installation information. 
 
-
+* It may be helfpul to review this guide on [navigating file systems](https://swcarpentry.github.io/shell-novice/02-filedir.html) to help you find the downloaded data file and ultimately load it into R.
 
 :::
 
 <u>It will also be helpful to be have the following skills:</u>
 
-* ability to navigate file systems. Please use or review the [Software Carpentry "Navigating Files and Directories" tutorial](https://swcarpentry.github.io/shell-novice/02-filedir.html) if needed.
+
 
 
 
@@ -192,9 +194,9 @@ The total reading time is based on an average adult reading speed of 200 words p
 
 </details>
 
-This case study is modular, which means that you can work through the full case study, or choose sections that focus on the desired skills that you would like to learn and practice. The [learning objective map](https://www.opencasestudies.org/ocs-bio-containers/#objectives-map) can be used to determine which sections of the case study correspond with each learning objective. 
+This case study is modular, which means that you can work through the full case study, or choose sections that focus on the desired skills that you would like to learn and practice. The [learning objective map](https://www.opencasestudies.org/ocs-ripples-ancestry/#objectives-map) can be used to determine which sections of the case study correspond with each learning objective. 
 
-The [continued learning section](https://www.opencasestudies.org/ocs-bio-containers/#continued-learning) at the end of the case study will provide suggestions to practice the skills learned in the case study and to continue learning. 
+The [continued learning section](https://www.opencasestudies.org/ocs-ripples-ancestry/#continued-learning) at the end of the case study will provide suggestions to practice the skills learned in the case study and to continue learning. 
 
 All images:
 
@@ -238,7 +240,7 @@ Reproducibility boxes will highlight specific reproducibility guidelines or best
 
 ::::{.decision-point}
 
-Decision point boxes can be expanded to describe considerations around a decision that must be made in a specific step of the case study. The full set of decision points will be summarized in the [decision point map](https://www.opencasestudies.org/ocs-bio-containers/#decision-point-map).
+Decision point boxes can be expanded to describe considerations around a decision that must be made in a specific step of the case study. The full set of decision points will be summarized in the [decision point map](https://www.opencasestudies.org/ocs-ripples-ancestry/#decision-point-map).
 
 ::::
 
@@ -315,7 +317,7 @@ We will use this [commentary article](https://www.nature.com/articles/d41586-022
 
 <img src="resources/images/nat_com_fig.png" alt="Nat Comm image to replicate">
 
-To explore the topics of human genetic variation and ancestry within the scope of this commentary article, we'll first ask questions such as "What is the human genome?", "What is genomic variation?", and "Why should we care about human genomic variation?". Data representing genomic variation and ancestry will be discussed and ways to represent or visualize this data will be highlighted. In addition, ways to work with data will be compared and contrasted, examining the pros and cons of techniques that either utilize more manual approaches or more automated processing through computational work. Since the specific data we will be working with is not large, we can use either of these techniques in any case.
+To explore the topics of human genetic variation and ancestry within the scope of this commentary article, we'll first ask questions such as "What is the human genome?", "What is genomic variation?", and "Why should we care about human genomic variation?". Data representing genomic variation and ancestry will be introduced, methods to group or "cluster" this data will be discussed [@Dhaeseleer_2005], and ways to represent or visualize this data will be highlighted. In addition, ways to work with data will be compared and contrasted, examining the pros and cons of techniques that either utilize more manual approaches or more automated processing through computational work. Since the specific data we will be working with is not large, we can use either of these techniques in any case.
 
 {{< include _motivational_refs.qmd >}}
 
