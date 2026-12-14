@@ -139,7 +139,7 @@ Prerequisites
 ::::
 ::::{.inner_block}
 
-This case study provides instructions for following along using either **Google Sheets** or **R**. If you are comfortable working with programming, or want to learn or teach about, consider the **R** version. 
+This case study provides instructions for following along using either **Google Sheets** or **R**. If you are comfortable working with programming, or want to learn about or teach it, consider the **R** version. 
 
 Additional resources:
 
