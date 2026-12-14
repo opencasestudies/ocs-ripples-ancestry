@@ -794,6 +794,36 @@ Add Machine learning clothing classification example
 
 :::{.panel-tabset}
 
+## Google Sheets
+
+First, navigate to [your Google Drive home](https://drive.google.com/drive/u/0/home) and create a new Google Sheet.
+
+  * Click the `+ New` button in the top left.
+  * Select `Google Sheets` from the dropdown list.
+  * This will open a blank, "Untitled spreadsheet".
+  * Rename the Google sheet something relevant like `Ancestry data` by clicking the "Untitled spreadsheet" name in the top left, selecting the words, and replacing them with your new title.
+
+Next, download the data file with estimated ancestry proportions for each sample with this link: [https://github.com/opencasestudies/ocs-ripples-ancestry/raw/refs/heads/main/data/wrangled/ADMIXTURE_ancestry_props.txt](https://github.com/opencasestudies/ocs-ripples-ancestry/raw/refs/heads/main/data/wrangled/ADMIXTURE_ancestry_props.txt)
+
+  * Note that this file is named `ADMIXTURE_ancestry_props.txt`.
+  * Note where this file downloaded on your computer. (Is it in your `Downloads` folder?) You will need to know in order to import it into Google Sheets
+
+Import the data file that you've just downloaded to Google Sheets.
+
+  * Click the `File` option from the Google Sheets menu bar and select `Import` from the dropdown menu.
+  * In the `Import file` window that pops open, select the `Upload` tab.
+  * Click the blue "Browse" button.
+  * Find the `ADMIXTURE_ancestry_props.txt` file that you downloaded in the previous step, and select that to upload.
+  * Leave the "Import location" as the "Replace spreadsheet" option.
+  * Switch the "Separator type" from "Detect automatically" to **"Tab"**.
+  * Ensure that the "Convert text to numbers, dates, and formulas" option is checked.
+  * Click the green "Import data" button on the bottom right of the window.
+
+
+```{r, echo = FALSE}
+ottrpal::include_slide("https://docs.google.com/presentation/d/1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8/edit?slide=id.g3fa5dc926b3_0_91#slide=id.g3fa5dc926b3_0_91")
+```
+
 ## R
 
 Estimated ancestry proportions from programs like ADMIXTURE are stored in a Q-matrix or `.Q` file. The number of rows corresponds to the number of samples, while the number of columns represents the number of ancestry groups that the samples were clustered among. We can read in these estimated ancestry proportions using the `read_table` function from `readr`.
@@ -840,37 +870,7 @@ Let's take a look at another row; let's look at the 20th row.
 slice(ancestry_props, 20) 
 ```
 
-Now this individual groups more with 2 clusters, with .38 for k3, and .62 for K6. In this case this person doesn't fit as well within an individual cluster, however, the proportion for each of these clusters, still allows us to identify their genetic variation relative to the other individuals. You can see that we could identify more ancestral groups than just 7 based on how much variation each individual has within these groups. 
-
-## Google Sheets
-
-First, navigate to [your Google Drive home](https://drive.google.com/drive/u/0/home) and create a new Google Sheet.
-
-  * Click the `+ New` button in the top left.
-  * Select `Google Sheets` from the dropdown list.
-  * This will open a blank, "Untitled spreadsheet".
-  * Rename the Google sheet something relevant like `Ancestry data` by clicking the "Untitled spreadsheet" name in the top left, selecting the words, and replacing them with your new title.
-
-Next, download the data file with estimated ancestry proportions for each sample with this link: [https://github.com/opencasestudies/ocs-ripples-ancestry/raw/refs/heads/main/data/wrangled/ADMIXTURE_ancestry_props.txt](https://github.com/opencasestudies/ocs-ripples-ancestry/raw/refs/heads/main/data/wrangled/ADMIXTURE_ancestry_props.txt)
-
-  * Note that this file is named `ADMIXTURE_ancestry_props.txt`.
-  * Note where this file downloaded on your computer. (Is it in your `Downloads` folder?) You will need to know in order to import it into Google Sheets
-
-Import the data file that you've just downloaded to Google Sheets.
-
-  * Click the `File` option from the Google Sheets menu bar and select `Import` from the dropdown menu.
-  * In the `Import file` window that pops open, select the `Upload` tab.
-  * Click the blue "Browse" button.
-  * Find the `ADMIXTURE_ancestry_props.txt` file that you downloaded in the previous step, and select that to upload.
-  * Leave the "Import location" as the "Replace spreadsheet" option.
-  * Switch the "Separator type" from "Detect automatically" to **"Tab"**.
-  * Ensure that the "Convert text to numbers, dates, and formulas" option is checked.
-  * Click the green "Import data" button on the bottom right of the window.
-
-
-```{r, echo = FALSE}
-ottrpal::include_slide("https://docs.google.com/presentation/d/1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8/edit?slide=id.g3fa5dc926b3_0_91#slide=id.g3fa5dc926b3_0_91")
-```
+Now this individual groups more with 2 clusters, with .38 for k3, and .62 for K6. In this case this person doesn't fit as well within an individual cluster, however, the proportion for each of these clusters, still allows us to identify their genetic variation relative to the other individuals. You can see that we could identify more ancestral groups than just 7 based on how much variation each individual has within these groups.
 
 :::
 
@@ -885,86 +885,6 @@ As a reminder our goal is to recreate the following figure:
 We therefore, need to see if the data matches what we need to make this figure.
 
 :::{.panel-tabset}
-
-## R
-
-First let's take a look at our data. In R we can do that by using the `head` function which shows us the top 6 lines of the data. Or we can click on the data from the Environment pane of R Studio if we are using R Studio. 
-
-```{r}
-head(ancestry_props)
-```
-
-Let's use the `distinct` function to check that we have all the distinct populations we expect. 
-
-```{r}
-distinct(ancestry_props, pop) 
-```
-
-We want the names of our populations to match that of the paper, we know from the authors what some of these abbreviations stand for and we can tell that some are just slightly different like `Egyptians` vs `Egyptian`. Here we will modify the pop column (also known as variable) to reflect the full name. To do this we need to use the `mutate` function to change the variable and we need the `case_when` function to help us recode those abbreviated values to the full name. We will also include a .default = pop statement so that anything we don't specify stays as it was. 
-
-This is really powerful because instead of going in and replacing every value where these occurred by hand, we can do it very quickly in R and we have a record of how we changed the data.
-
-
-
-```{r}
-ancestry_props <- ancestry_props %>%
-         dplyr::mutate(pop = case_when(
-                         pop == "ACB" ~ "African Caribbean",
-                         pop == "ASW" ~ "African American",
-                         pop == "CHB" ~ "Han Chinese",
-                         pop == "Egyptians" ~ "Egyptian",
-                         pop == "ESN" ~ "Esan",
-                         pop == "GBR" ~ "British",
-                         pop == "GIH" ~ "Gujarati",
-                         pop == "GWD" ~ "Mandinka",
-                         pop == "LWK" ~ "Luhya",
-                         pop == "MSL" ~ "Mende",
-                         pop == "MXL" ~ "Mexican",
-                         pop == "Nama/Khoe-San" ~ "Nama",
-                         pop == "RwandeseUgandan" ~ "Rwandese",
-                         pop == "uganda_gwas_unknown" ~ NA_character_,
-                         pop == "Batooro" ~ NA_character_,
-                         pop == "Nyanjiro(Tanzania)" ~ NA_character_,
-                         pop == "TSI" ~ "Italian",
-                         pop == "YRI" ~ "Yoruba",
-                         .default = pop))
-
-
-```
-
-We can check our work by using the `distinct` function again to see how many and what unique values for `pop` we have now:
-
-```{r}
-distinct(ancestry_props, pop)
-```
-
-Next, we want to make our data a class called factor because this allows us to order our data in a specific way. We can do so using the `factor` function and we can specify the order of our levels for the populations. 
-
-```{r}
-
-ancestry_props <- ancestry_props %>%
-         dplyr::mutate(pop = factor(pop,
-                      levels = c("Nama", "Zulu", "Mende", "Esan", "Yoruba", "Mandinka", "African Caribbean", "African American", "Banyarwanda", "Banyankole", "Bakiga", "Barundi", "Rwandese", "Baganda", "Luhya", "Gumuz", "Somali", "Wolayta", "Oromo", "Amhara", "Egyptian", "Gujarati", "Mexican", "British", "Italian", "Han Chinese"))
-            ) 
-
-```
-
-Next we want to remove rows where we had NA values. We always want to be careful about what these mean and if we should remove them. In our case we can't use them to recreate the plot, so we will drop them. Again this step could take quite a bit of time in Excel or Google Sheets (depending on how manually we did it) and we could accidentally remove rows that we don't want to remove!
-
-```{r}
-
-ancestry_props <- ancestry_props %>%
-  tidyr::drop_na() # dropping a few samples that had no data
-```
-
-Now let's save our clean data using the write.table function. 
-
-```{r}
-write.table(ancestry_props, file = here("data/wrangled/ADMIXTURE_ancestry_props.Q"),
-            row.names = FALSE,
-            quote = FALSE,
-            sep = "\t")
-```
 
 ## Google Sheets
 
@@ -1366,6 +1286,86 @@ The column names were not brought over. If you wanted to add them:
 
 </details>
 
+## R
+
+First let's take a look at our data. In R we can do that by using the `head` function which shows us the top 6 lines of the data. Or we can click on the data from the Environment pane of R Studio if we are using R Studio. 
+
+```{r}
+head(ancestry_props)
+```
+
+Let's use the `distinct` function to check that we have all the distinct populations we expect. 
+
+```{r}
+distinct(ancestry_props, pop) 
+```
+
+We want the names of our populations to match that of the paper, we know from the authors what some of these abbreviations stand for and we can tell that some are just slightly different like `Egyptians` vs `Egyptian`. Here we will modify the pop column (also known as variable) to reflect the full name. To do this we need to use the `mutate` function to change the variable and we need the `case_when` function to help us recode those abbreviated values to the full name. We will also include a .default = pop statement so that anything we don't specify stays as it was. 
+
+This is really powerful because instead of going in and replacing every value where these occurred by hand, we can do it very quickly in R and we have a record of how we changed the data.
+
+
+
+```{r}
+ancestry_props <- ancestry_props %>%
+         dplyr::mutate(pop = case_when(
+                         pop == "ACB" ~ "African Caribbean",
+                         pop == "ASW" ~ "African American",
+                         pop == "CHB" ~ "Han Chinese",
+                         pop == "Egyptians" ~ "Egyptian",
+                         pop == "ESN" ~ "Esan",
+                         pop == "GBR" ~ "British",
+                         pop == "GIH" ~ "Gujarati",
+                         pop == "GWD" ~ "Mandinka",
+                         pop == "LWK" ~ "Luhya",
+                         pop == "MSL" ~ "Mende",
+                         pop == "MXL" ~ "Mexican",
+                         pop == "Nama/Khoe-San" ~ "Nama",
+                         pop == "RwandeseUgandan" ~ "Rwandese",
+                         pop == "uganda_gwas_unknown" ~ NA_character_,
+                         pop == "Batooro" ~ NA_character_,
+                         pop == "Nyanjiro(Tanzania)" ~ NA_character_,
+                         pop == "TSI" ~ "Italian",
+                         pop == "YRI" ~ "Yoruba",
+                         .default = pop))
+
+
+```
+
+We can check our work by using the `distinct` function again to see how many and what unique values for `pop` we have now:
+
+```{r}
+distinct(ancestry_props, pop)
+```
+
+Next, we want to make our data a class called factor because this allows us to order our data in a specific way. We can do so using the `factor` function and we can specify the order of our levels for the populations. 
+
+```{r}
+
+ancestry_props <- ancestry_props %>%
+         dplyr::mutate(pop = factor(pop,
+                      levels = c("Nama", "Zulu", "Mende", "Esan", "Yoruba", "Mandinka", "African Caribbean", "African American", "Banyarwanda", "Banyankole", "Bakiga", "Barundi", "Rwandese", "Baganda", "Luhya", "Gumuz", "Somali", "Wolayta", "Oromo", "Amhara", "Egyptian", "Gujarati", "Mexican", "British", "Italian", "Han Chinese"))
+            ) 
+
+```
+
+Next we want to remove rows where we had NA values. We always want to be careful about what these mean and if we should remove them. In our case we can't use them to recreate the plot, so we will drop them. Again this step could take quite a bit of time in Excel or Google Sheets (depending on how manually we did it) and we could accidentally remove rows that we don't want to remove!
+
+```{r}
+
+ancestry_props <- ancestry_props %>%
+  tidyr::drop_na() # dropping a few samples that had no data
+```
+
+Now let's save our clean data using the write.table function. 
+
+```{r}
+write.table(ancestry_props, file = here("data/wrangled/ADMIXTURE_ancestry_props.Q"),
+            row.names = FALSE,
+            quote = FALSE,
+            sep = "\t")
+```
+
 :::
 
 # **Data Visualization**
@@ -1377,48 +1377,6 @@ As a reminder our goal is to recreate the following figure:
 <img src="resources/images/nat_com_fig.png" alt="Nat Comm image to replicate">
 
 :::{.panel-tabset}
-
-## R
-
-If you have been following along but stopped, we could load our wrangled data like so:
-
-```{r, eval = FALSE}
-load(here::here("data", "wrangled", "ADMIXTURE_ancestry_props.Q"))
-```
-To visualize our data, we can use an R package called `xadmix` that is meant specifically for plotting these admixture bar graphs. We will use the `admix_barplot` function to create the graph. To do so, we will need to specify: 
-
-* Our data to plot.
-* The columns where the proportions of each k are represented (`K`).
-   * The function expects indices or numbers here. In our data these columns start in the third column and go until the end of the data or `ncol(ancestry_props)`
-* Which column should be used to group individuals together in the visualization (`grouping`).
-   * The function expects a column name here, so we specify "pop".
-* Where the IDs for the individuals (for the X-axis) are (`individuals`).
-    * The function expects and index or a number here, not a name, so we specify the second column.
-* Whether we want to show the names or IDs of the individuals (`names`).
-    * We will specify `FALSE` so that these are **not** shown in the plot. 
-* The color palette that we would like to use to represent each k (`palette`).
-
-```{r}
-xadmix::admix_barplot(ancestry_props, 
-                      K = 3:ncol(ancestry_props), 
-                      grouping = "pop", 
-                      individuals = 2, 
-                      names = FALSE, 
-                      palette = rev(c("#30A9E1",
-                                  "#A41252",
-                                  "#EC5D25", 
-                                  "#056EB5", 
-                                  "#2BA06A", 
-                                  "#2B284B", 
-                                  "#FFE6AD"))
-                    )
-```
-
-avocado: 
-* Show that `sortkey` argument will sort within the facets for that one column. 
-* Show that setting `noclip = TRUE` would make it so population labels are not cut-off, however they overlap.
-  * Because this means it no longer returns an object, there's nothing we can do about it.
-  * However, we can instead use that the function is [splitting out and labeling these groups with `facet_grid`](https://github.com/lschoenm/xadmix/blob/3a59aac05a919208e21a2392d0a9076128d57bee/R/plots.R#L151-L154) and we can edit how those facet labels look by adding: `theme(strip.text.x = element_text(angle=90, hjust=1))` to the end, so they will be angled, but visible.
 
 ## Google Sheets
 
@@ -1494,6 +1452,48 @@ If you repeated this process for all 26 populations, you could combine the plots
 
 :::
 
+## R
+
+If you have been following along but stopped, we could load our wrangled data like so:
+
+```{r, eval = FALSE}
+load(here::here("data", "wrangled", "ADMIXTURE_ancestry_props.Q"))
+```
+To visualize our data, we can use an R package called `xadmix` that is meant specifically for plotting these admixture bar graphs. We will use the `admix_barplot` function to create the graph. To do so, we will need to specify: 
+
+* Our data to plot.
+* The columns where the proportions of each k are represented (`K`).
+   * The function expects indices or numbers here. In our data these columns start in the third column and go until the end of the data or `ncol(ancestry_props)`
+* Which column should be used to group individuals together in the visualization (`grouping`).
+   * The function expects a column name here, so we specify "pop".
+* Where the IDs for the individuals (for the X-axis) are (`individuals`).
+    * The function expects and index or a number here, not a name, so we specify the second column.
+* Whether we want to show the names or IDs of the individuals (`names`).
+    * We will specify `FALSE` so that these are **not** shown in the plot. 
+* The color palette that we would like to use to represent each k (`palette`).
+
+```{r}
+xadmix::admix_barplot(ancestry_props, 
+                      K = 3:ncol(ancestry_props), 
+                      grouping = "pop", 
+                      individuals = 2, 
+                      names = FALSE, 
+                      palette = rev(c("#30A9E1",
+                                  "#A41252",
+                                  "#EC5D25", 
+                                  "#056EB5", 
+                                  "#2BA06A", 
+                                  "#2B284B", 
+                                  "#FFE6AD"))
+                    )
+```
+
+avocado: 
+* Show that `sortkey` argument will sort within the facets for that one column. 
+* Show that setting `noclip = TRUE` would make it so population labels are not cut-off, however they overlap.
+  * Because this means it no longer returns an object, there's nothing we can do about it.
+  * However, we can instead use that the function is [splitting out and labeling these groups with `facet_grid`](https://github.com/lschoenm/xadmix/blob/3a59aac05a919208e21a2392d0a9076128d57bee/R/plots.R#L151-L154) and we can edit how those facet labels look by adding: `theme(strip.text.x = element_text(angle=90, hjust=1))` to the end, so they will be angled, but visible.
+
 :::
 
 # **Data Analysis**
@@ -1503,23 +1503,6 @@ If you repeated this process for all 26 populations, you could combine the plots
 We want to find the average proportion of ancestry for each of the clusters for individuals within each population. Once we've done this, we can find which cluster represents the greatest proportion of ancestry for individuals within each population.
 
 ::: {.panel-tabset}
-
-## R
-
-avocado Explain use of anonymous functions and link to the style guide: https://style.tidyverse.org/functions.html#anonymous-functions
-
-```{r}
-avg_props <- ancestry_props %>% 
-  group_by(pop) %>% 
-  summarize(across(starts_with("k"), \(x) mean(x))) %>% 
-  rowwise() %>%
-  mutate(max_k_for_pop = which.max(c_across(starts_with("k")))) %>%
-  mutate(max_k_for_pop = paste0("k", max_k_for_pop)) %>%
-  mutate(sumProps = rowSums(pick(starts_with("k"))))
-
-avg_props %>% 
-  print(n=nrow(avg_props), width = Inf)
-```
 
 ## Google Sheets
 
@@ -1551,6 +1534,22 @@ avg_props %>%
 
 * Propagate this formula to the other 25 rows in the column.
 
+## R
+
+avocado Explain use of anonymous functions and link to the style guide: https://style.tidyverse.org/functions.html#anonymous-functions
+
+```{r}
+avg_props <- ancestry_props %>% 
+  group_by(pop) %>% 
+  summarize(across(starts_with("k"), \(x) mean(x))) %>% 
+  rowwise() %>%
+  mutate(max_k_for_pop = which.max(c_across(starts_with("k")))) %>%
+  mutate(max_k_for_pop = paste0("k", max_k_for_pop)) %>%
+  mutate(sumProps = rowSums(pick(starts_with("k"))))
+
+avg_props %>% 
+  print(n=nrow(avg_props), width = Inf)
+```
 
 :::
 
@@ -1564,9 +1563,26 @@ avg_props %>%
 
 ## **Reinforcement Exercise**
 
+:::{.notice}
+::::{.notice_header}
+Note
+::::
+::::{.inner_block}
+This reinforcement exercise corresponds to the **R** activities within this case study
+::::
+:::
+
 While we have created an admixture bar graph in the Data Visualization section of this case study that resembles the original plot from the commentary, there are a couple of differences. We want to create an admixture bar graph that more closely matches the original plot from the commentary.
 
-To visualize our data in a way that more closely resembles the plot from the commentary, we will use `ggplot` to create the stacked bar graph from our data. This way, we'll have more control over the aesthetics of the plot. However, for `ggplot` to work well with the data, we will first need to make it into a form called long form. 
+To visualize our data in a way that more closely resembles the plot from the commentary, we will use `ggplot` to create the stacked bar graph from our data. This way, we'll have more control over the aesthetics of the plot. 
+
+:::{.column-margin}
+Add question opportunity box describing use of ggplot and steps.
+:::
+
+<details><summary>Steps for solution</summary>
+
+However, for `ggplot` to work well with the data, we will first need to make it into a form called long form. 
 
 ```{r, echo = FALSE}
 ottrpal::include_slide("https://docs.google.com/presentation/d/1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8/edit?slide=id.g3fa5dc926b3_0_36#slide=id.g3fa5dc926b3_0_36")
@@ -1798,6 +1814,10 @@ ancestry_long %>%
 ```
 Finally, it looks like our clusters are in reverse order. We can fix that with the `group` argument of `ggplot` and group our plot by population.
 
+</details>
+
+<details><summary>Solution</summary>
+
 ```{r fig.width = 5, fig.height = 10}
 ancestry_long %>% 
   ggplot(aes(y=id,
@@ -1820,6 +1840,8 @@ ancestry_long %>%
                     values = c("#2B284B", "#FFE6AD", "#30A9E1", "#056EB5", "#2BA06A", "#EC5D25", "#A41252"))
 
 ```
+
+</details>
 
 :::{.column-margin}
 Use the output from Data Analysis section instead now.
