@@ -534,7 +534,8 @@ For other diseases, a protein may not be expressed at the correct levels or the 
 
 As mentioned earlier, there are a few different types of mutations. Single-nucleotide polymorphisms are single-base pair differences, while larger structural mutations change more than one nucleotide. Within the group of single-nucleotide mutations, there are different types that are defined based on the effect of the mutation.
 
-::: panel-tabset .white
+:::{.panel-tabset .white}
+
 ### Summary
 
 **Single-nucleotide changes**
