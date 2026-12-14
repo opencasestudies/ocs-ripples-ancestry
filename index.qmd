@@ -436,8 +436,13 @@ The human genome is diploid meaning that it has two copies of each of the 23 dis
 
 Recent work from the T2T project [@Nurk_etal_2022] completely sequenced the Human Genome and reported that
 
-::: notice
-Note that the terms "nucleotide" and "base" are often used interchangeably since the base is a part of the nucleotide.
+::: {.notice}
+::::{.notice_header}
+Note
+::::
+::::{.inner_block}
+The terms "nucleotide" and "base" are often used interchangeably since the base is a part of the nucleotide.
+::::
 :::
 
 - it is 3.055 billion–base pairs or nucleotides in length.
@@ -452,9 +457,18 @@ See the expandable section below for further resources to review the Central Dog
 
 <summary>Further Resources for the Central Dogma</summary>
 
+:::{.notice}
+::::{.notice_header}
+Helpful Resource
+::::
+::::{.inner_block}
 This [Khan Academy lesson](https://www.khanacademy.org/science/ap-biology/gene-expression-and-regulation/translation/a/intro-to-gene-expression-central-dogma) provides an overview of the Central Dogma as well as the transcription and translation processes [@khanacademy_centraldogma].
 
 {{< video https://www.youtube.com/watch?v=TatNfCyQ52Q >}}
+
+::::
+:::
+
 
 </details>
 
@@ -464,8 +478,13 @@ Most of a person's genome is the same as another person's. All humans need the s
 
 These variations in a genome are caused by mutations. Mutations are any changes in the DNA or nucleotides that make up the genome.
 
-::: notice
+::: {.notice}
+::::{.notice_header}
+Note
+::::
+::::{.inner_block}
 Mutation is just a term for any change to the DNA. Not all mutations are deleterious or bad. Many have no impact at all and some can be beneficial.
+::::
 :::
 
 These variations can be caused by a change of a single nucleotide ("point mutations") or changes involving more than one nucleotide. An example of a single nucleotide change would be changing a base from C → T or adding or removing a single nucleotide (pronounced "snip").
@@ -505,10 +524,13 @@ Changes to the DNA that can either be a single nucleotide change, larger changes
 :::
 :::::
 
-::: notice
-
+::: {.notice}
+:::: {.notice_header}
+Helpful Resource
+::::
+:::: {.inner_block}
 This [resource on the "Types of mutations" from the University of California, Berkeley](https://evolution.berkeley.edu/dna-and-mutations/types-of-mutations/) provides more information and helpful visuals for different types of mutations (e.g., insertions, deletions, substitutions, and frameshifts).
-
+::::
 :::
 
 No matter the cause of mutation, not all variations will be passed on to offspring/children. Mutations may be somatic (occurring in cells that are not part of the reproductive system) or germline (occurring in cells that are part of the reproductive system). Germline mutations and meiotic recombination are examples of *heritable* variation that will be passed on to future generations.
@@ -545,8 +567,13 @@ Functional changes, on the other hand, may impact how much of a protein is made,
 
 For other diseases, a protein may not be expressed at the correct levels or the protein may be folded incorrectly because of its mutated structure, leading to inefficiencies in or the inability of the protein to perform its function(s). This is the case in the mutation that leads to sickle-cell anemia and changes in the hemoglobin protein. To protect against this, there are biological redundancies that act as a safety net. These create backup systems that can mitigate issues by compensating for or taking the place of nonfunctional components. But even with redundancies and safety nets, mutations can lead to small changes with major consequences.
 
-::: notice
-Check out this [article, "The Role of Evolution in Lactase Persistence" from LabXchange](https://www.labxchange.org/library/items/lb:LabXchange:1ff3437a:html:1) to see another example of functional changes due to genetic diversity: being able to drink milk and digest "lactose".
+::: {.notice}
+:::: {.notice_header}
+Helpful Resource
+::::
+:::: {.inner_block}
+Check out this [article, "The Role of Evolution in Lactase Persistence" from LabXchange](https://www.labxchange.org/library/items/lb:LabXchange:1ff3437a:html:1) to see another example of functional changes due to genetic diversity: being able to drink milk and digest a sugar in the milk -- "lactose".
+::::
 :::
 
 <details>
@@ -636,8 +663,13 @@ Ancestry captures a process that occurs over time and generations. When talking 
 
 Additionally, the length of time is important because time is needed for genetic variation to accumulate. The longer the amount of time or number of generations between two individuals, the more genetic variation there will be. With more time and more generations between two individuals, the more opportunities there are for genetic variations to occur and accumulate. **Ancestry** is something that is determined and formed over time and through a process -- the process of genetic material being passed down. Therefore ancestry is defined as a "process-based concept" of how someone is related to other individuals in their genealogical history. Ancestry is a biological concept that captures the process of genomic material being passed down from generation to generation. But ancestry can mean many different things. It can capture the closer relationships between individuals and their ancestors, as well as the deeper history of people or species over thousands and tens of thousands of years, as they migrated, mixed, and moved.
 
-::: notice
+::: {.notice}
+:::: {.notice_header}
+Helpful Resource
+::::
+:::: {.inner_block}
 Check out this [interactive resource, "Why is Human Genetic Diversity So Small", from LabXchange](https://www.labxchange.org/library/items/lb:LabXchange:39ab225b:lx_simulation:1) to explore the relationship between genetic variation and time.
+::::
 :::
 
 ## How ancestry is used in research
@@ -664,8 +696,13 @@ Additionally, the definition of populations may also differ in scale. As mention
 
 In a similar way, genetic variation of many traits is *clinal* or *biologically continuous* where both variation and the appearances of that variation occur on a spectrum with no clear points of separation into finite groups.
 
-::: notice
+::: {.notice}
+:::: {.notice_header}
+Helpful Resource
+::::
+:::: {.inner_block}
 Check out this [resource, "Human Genetic Diversity is Biologically Continuous", from LabXchange](https://www.labxchange.org/library/items/lb:LabXchange:98971e26:html:1) to learn more about biologically continuous traits.
+::::
 :::
 
 Given the subjective nature of population definitions, as well as the ability to group populations on different scales and the biologically continuous nature of genetic variation, many categorizations would be possible for populations within the human species. There are a large number of ways to divide humans into populations, depending on what metric or category you use to make these groups. Grouping is very subjective.
