@@ -576,6 +576,8 @@ Check out this [article, "The Role of Evolution in Lactase Persistence" from Lab
 ::::
 :::
 
+\
+
 <details>
 
 <summary>Different types of (single-nucleotide) mutations</summary>
@@ -907,6 +909,8 @@ ottrpal::include_slide("https://docs.google.com/presentation/d/1fmPgoGk8KCZvRQx9
 Using Google Sheets, to work with data instead of just visually inspecting it requires the use of menu tools or using formulas. Formulas may be more difficult to actually implement and read / understand what they are doing, but formulas are more reproducible for others and yourself who are reviewing your work. Reproducibility is the idea that someone can recreate our work and tell exactly what we did. Using menu tools is not reproducible given there is no record of what was done and when it was done. `=COUNTA(A:A)` is an example of a Google Sheets formula.
 
 :::
+
+\
 
 <details><summary>How to build a formula for Google Sheets</summary>
 
