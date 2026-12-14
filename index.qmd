@@ -238,7 +238,7 @@ Reproducibility boxes will highlight specific reproducibility guidelines or best
 
 ::::{.decision-point}
 
-Decision point boxes can be expanded to describe considerations around a decision that must be made in a specific step of the case study. The full set of decision points will be summarized in the [decision point map](https://www.opencasestudies.org/ocs-bio-containers/#decision-point-map).
+Decision point boxes can be expanded to describe considerations around a decision that must be made in a specific step of the case study. The full set of decision points will be summarized in the [decision point map](https://www.opencasestudies.org/ocs-ripples-ancestry/#decision-point-map).
 
 ::::
 
