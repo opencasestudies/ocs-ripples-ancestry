@@ -87,6 +87,7 @@ Reproducibility
 Rmd
 RStudio
 Rwandese
+SEPA
 subdir
 subpopulation
 superpopulations
