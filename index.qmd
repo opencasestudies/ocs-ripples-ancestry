@@ -61,7 +61,7 @@ This work is licensed under the Creative Commons Attribution-NonCommercial 4.0 [
 Funding information
 ::::
 ::::{.inner_block}
-This work was funded through an Education Partnership Award (SEPA) grant (R25 GM154358) as part of the [RIPPLES project](https://www.fredhutch.org/en/education-training/teachers/science-education-partnership/RIPPLES.html) and private donations to the Fred Hutch Cancer Center.
+This work was funded through an Education Partnership Award (SEPA) grant (R25 GM154358) as part of the [RIPPLES project](https://www.fredhutch.org/en/education-training/teachers/science-education-partnership/RIPPLES.html), as well as through private donations to the Fred Hutch Cancer Center.
 ::::
 :::
 
