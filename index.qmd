@@ -115,7 +115,7 @@ Case study reviewers
 
 
 * Ethicist [Jodyn Platt] provided their expert review of the ethical considerations and limitations of the case study.
-* [Leonardo Collado-Torres] provided their expert review on the data science educational strategies used throughout this case study.
+
 
 <!--
 Author information
@@ -139,11 +139,13 @@ Prerequisites
 ::::
 ::::{.inner_block}
 
-This case study provides instructions for following along using either **Google Sheets** or **R**. If you are comfortable working with programming, or want to learn about or teach it, consider the **R** version. 
+This case study provides instructions for following along using either **Google Sheets** or **R**. If you are comfortable working with programming, or want to learn about it or teach it, consider the **R** version. 
 
-Additional resources:
+It may be helpful to check out other resources about basic R skills, such as:
 
-* basic R skills (many introductory courses can be found online, including [this one](https://hutchdatascience.org/Intro_to_R/))
+* [Quick guide](https://datacarpentry.github.io/R-genomics/index.html) from Data Carepentry
+* Free [online book](https://jhudatascience.org/tidyversecourse/)from Johns Hopkins (also on Coursera as a course)
+* Course materials from the [DaSEH program](https://daseh.org/materials_schedule.html) and accompanying [videos](https://youtube.com/playlist?list=PLwRw8A-xn6QzQYdxVHHBE0CXxwMWcwqAs&si=wVVh_eodzP_ISVhf)  
 
 
 Throughout the case study, a tab structure will be used. By default instructions for using Google Sheets will be shown. Click the "R" tabs if you would prefer to use R. Installation instructions are provided using this tab structure as well.
@@ -160,13 +162,13 @@ You will need a Google account/Gmail. Use [these instructions](https://support.g
 * You will need R and we suggest a complementary development application called R Studio to work with the R version of the case study. 
 See [here](https://daseh.org/docs/module_details/day0.html) for installation information. 
 
-
+* It may be helfpul to review this guide on [navigating file systems](https://swcarpentry.github.io/shell-novice/02-filedir.html) to help you find the downloaded data file and ultimately load it into R.
 
 :::
 
 <u>It will also be helpful to be have the following skills:</u>
 
-* ability to navigate file systems. Please use or review the [Software Carpentry "Navigating Files and Directories" tutorial](https://swcarpentry.github.io/shell-novice/02-filedir.html) if needed.
+
 
 
 
