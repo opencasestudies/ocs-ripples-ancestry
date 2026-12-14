@@ -371,19 +371,19 @@ To explore the topics of human genetic variation and ancestry within the scope o
 
 | Learning Goal          | Applications / Practice                            | Location                |
 | :----------------------------------- | :-------------------------------------------------------------|:-----------------------|
-| Explain the differences and benefits of using R vs Google Sheets to work with data | Description of action or activity that will reinforce that LO |  |
-| Recode data                         | Description of its activity                                   | [Data Wrangling](https://www.opencasestudies.org/ocs-ripples-ancestry/#data-wrangling) |
-| Create an ancestry plot   | Another description of this one's activity                    | [Data Visualization](https://www.opencasestudies.org/ocs-ripples-ancestry/#data-visualization) |
-| Describe what different elements of the ancestry plot represent | | |
-| Combine two plots together | | |
-| Investigate how to customize data visualization aesthetics | | |
-| Describe how data can take different shapes: long and wide | | |
-| Explain how clustering can help identify groups | | |
-| Summarize means within a dataset | | |
-| Describe how genomic data shows what human variation looks like | | |
-| Explain genetic similarities and differences between people | | |
-| Describe how racial and ancestry groups might differ | | |
-| Recognize the patterns of genetic variation across continents | | |
+| Explain the differences and benefits of using R vs Google Sheets to work with data | Working with data using R or Google Sheets | [Data Import](https://www.opencasestudies.org/ocs-ripples-ancestry/#data-import), [Data Wrangling](https://www.opencasestudies.org/ocs-ripples-ancestry/#data-wrangling), [Data Visualization](https://www.opencasestudies.org/ocs-ripples-ancestry/#data-visualization), [Data Analysis](https://www.opencasestudies.org/ocs-ripples-ancestry/#data-analysis), [Summary](https://www.opencasestudies.org/ocs-ripples-ancestry/#summary) |
+| Recode data                         | Updating original data values for consistency and clarity                                   | [Data Wrangling](https://www.opencasestudies.org/ocs-ripples-ancestry/#data-wrangling) |
+| Create an ancestry plot   | Using a package or built-in method to create a stacked bar chart | [Data Visualization](https://www.opencasestudies.org/ocs-ripples-ancestry/#data-visualization) |
+| Describe what different elements of the ancestry plot represent | Explore the ancestry stacked bar graph | [Data Exploration](https://www.opencasestudies.org/ocs-ripples-ancestry/#data-exploration), [Data Visualization](https://www.opencasestudies.org/ocs-ripples-ancestry/#data-visualization) |
+| Combine two plots together  | Make two separate plots but use programming to ensure they are displayed together | R specific activity, [Reinforcement Exercise](https://www.opencasestudies.org/ocs-ripples-ancestry/#reinforcement-exercise) |
+| Investigate how to customize data visualization aesthetics | Using `ggplot` to have more control over how the stacked bar chart appears | R specific activity, [Reinforcement Exercise](https://www.opencasestudies.org/ocs-ripples-ancestry/#reinforcement-exercise) |
+| Describe how data can take different shapes: long and wide | Relate how the same data can be represented in either a long or wide format and discuss when each is needed. | [Data Wrangling](https://www.opencasestudies.org/ocs-ripples-ancestry/#data-wrangling), [Reinforcement Exercise](https://www.opencasestudies.org/ocs-ripples-ancestry/#reinforcement-exercise) |
+| Explain how clustering can help identify groups | Explore what is clustering is and then cluster some objects together into groups | [Context](https://www.opencasestudies.org/ocs-ripples-ancestry/#clustering), [Clustering activities](https://www.opencasestudies.org/ocs-ripples-ancestry/#clustering-activities) |
+| Summarize means within a dataset | Finding the average proportion of ancestry for each ancestry cluster for each population group of individuals | [Data Analysis](https://www.opencasestudies.org/ocs-ripples-ancestry/#data-analysis) |
+| Describe how genomic data shows what human variation looks like | Connecting the underlying biology with the genomic data that is generated from individuals and how that is visualized | [Context](https://www.opencasestudies.org/ocs-ripples-ancestry/#context), [Data Visualization](https://www.opencasestudies.org/ocs-ripples-ancestry/#data-visualization) |
+| Explain genetic similarities and differences between people | | [Context](https://www.opencasestudies.org/ocs-ripples-ancestry/#context) |
+| Describe how racial and ancestry groups might differ | | [Context](https://www.opencasestudies.org/ocs-ripples-ancestry/#context) |
+| Recognize the patterns of genetic variation across continents | | [Context](https://www.opencasestudies.org/ocs-ripples-ancestry/#context) |
 
 :::
 
