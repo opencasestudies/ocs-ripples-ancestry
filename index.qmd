@@ -1,5 +1,5 @@
 ---
-title: "Open Case Studies: The Biology of Ancestry"
+title: "Open Case Studies: The Biology of Ancestry" 
 lightbox: true
 bibliography: 
   main: resources/references.bib
@@ -60,7 +60,7 @@ This work is licensed under the Creative Commons Attribution-NonCommercial 4.0 [
 Funding information
 ::::
 ::::{.inner_block}
-This work is funded through the National Institutes of Health, specifically the National Institute of General Medical Sciences: Grant Number 1R25GM160622.
+This work was funded through an Education Partnership Award (SEPA) grant (R25 GM154358) as part of the [RIPPLES project](https://www.fredhutch.org/en/education-training/teachers/science-education-partnership/RIPPLES.html) and private donations to the Fred Hutch Cancer Center.
 ::::
 :::
 
