@@ -280,6 +280,7 @@ Describe what is unique about this case study, or remove this paragraph!*
 
 :::
 
+***
 
 # **Motivation**
 
@@ -322,6 +323,8 @@ To explore the topics of human genetic variation and ancestry within the scope o
 
 {{< include _motivational_refs.qmd >}}
 
+***
+
 # **Main Questions**
 
 ------------------------------------------------------------------------
@@ -336,6 +339,8 @@ Our main question(s)
 1.  How can coding and computational biology/data science principles and tools help us investigate our questions?
 ::::
 ::: 
+
+***
 
 # **Learning Objectives**
 
@@ -417,6 +422,8 @@ library(ggforce) #for facet_col
 | [ggforce](https://ggforce.data-imaginist.com/){target="_blank"} | to extend the plotting capabilities of ggplot2 |
 
 The first time we use a function, we will use the `::` to indicate which package we are using. Unless we have overlapping function names, this is not necessary, but we will include it here to be informative about where the functions we will use come from.
+
+***
 
 # **Context**
 
@@ -649,6 +656,12 @@ Here you can see a video about what happens with an insertion at the DNA, mRNA, 
 
 </details>
 
+<details><summary>How is a person's genetic variation found and recorded?</summary>
+
+Mention sequencing and VCF files here.
+
+</details>
+
 ## Why do genetic changes sometimes persist in populations?
 
 Genetic variation is considered necessary for survival. Scientists hypothesize that species are under various selective pressures to adapt and retain genetic changes that allow them to survive and reproduce, especially when competing with other species (e.g., predators vs prey, virus-host interactions, etc.) Given this, heritable variation (e.g., recombination during meiosis or germline mutations that are passed from generation to generation) can be beneficial by allowing for the selection of advantageous traits for adaptation leading to better survival. In other words, evolution depends upon the random accidents and mistakes that are mutations being maintained within a population because the changes can be advantageous (advantageous because they confer a survival advantage).
@@ -716,21 +729,25 @@ Given the subjective nature of population definitions, as well as the ability to
 
 If you asked on person to make a grouping of people based on census categories, it's very likely their groups will look different from those of the next person. It would be like taking a spectrum of colors and making someone decide where red ends and orange begins.
 
-## What is the human population structure?
-
-
-
-## Can we use ancestry as a proxy in medical care?
-
 ## Clustering
 
 Clustering is a formalized approach at grouping things based on their similarities.
+
+Consider that you have a bag of Halloween candy. Perhaps you want to figure out a way to divide that candy into groups so that you vary the kind of candy you eat until you are out of candy. There are actually many ways you could divide the candy by different features. For example, you could divide it based on if it contains chocolate or has a fruit flavor, or you could divide it by texture, if it is crunchy or chewy, or perhaps you want to share with your Aunt who only likes candy that isn't too sweet or with your cousin who really likes sour candy. As you can see there are many ways in which we could group the candy. 
+
+In order to group people by ancestry, we can group them by their SNPs. As discussed SNP variants may have been introduced through mutation and then may have continued to persist in a specific population or may have largely disappeared because of migration patterns. For example, if a population of a small number of people migrated to an isolated geographical location, any rarer SNPs may become more numerous among later generations that are descendants from these original settlers (this is called the "founder's effect").  
+
+We can try to group people by evaluating which SNP variants co-occur or seem to distinguish different groups. Going back to our candy example, we might find that a cherry flavor often co-occurs with chewy textures. These two features could help us to group our candy. We may have some candy that has a cherry flavor that are not chewy, but the two features together may help to create the optimal number of groups that we are trying to achieve for our candy sharing and pacing problems. We can use math to help us identify a more optimal number of population groups based on our SNPs. Clustering algorithms help us to reduce the mathematical distances of individuals within our groups or in other words, find clusters that have more similar individuals, without the clusters overlapping too much. So the data that we have in this case study has been used to identify that 7 clusters generally distinguishes the individuals into groups quite well.  Since humans are quite genetically similar, allowing for individuals to overlap across the clusters is helpful. Therefore, as we will see an individual could have a portion of its SNPs overlap more closely with more than one cluster. 
 
 Explain strict / rigid assignment vs soft assignment?
 
 Users of these tools have to specify a number of clusters or ancestral populations (this number is known as "K") by which the data could be represented. The tools then consider the observed genetic variation and tries to find the most likely combinations of variation at different sites in the genome from source populations given the data (though the tool doesn't know what those source populations are in a strict sense, just how many there are). Therefore the ADMIXTURE tool, rather than returning a single assignment for ancestry, returns estimates for the proportions of different ancestries (related to how much genetic variation can be attributed to a source population). 
 
 The number of clusters (K) that ADMIXTURE is told to expect, together with the samples that are being considered will greatly impact the results of the clustering. It may push to overemphasize similarities in an unexpected way to get that many groups. Additionally, the user may have expected certain ancestries to align with those groups prior to using the tool, but the actual groups from the result may not match that expectation. Perhaps we would suggest 7 groups for 7 continents, but unless we provide data from all 7 continents at similar proportions, certain continents may have more than one group associated with it and some continents would have no groups. The number of clusters requested and the representativeness of the data can greatly impact the associations or grouping that is found.
+
+## What is the human population structure?
+
+## Can we use ancestry as a proxy in medical care?
 
 ## What does this all mean?
 
@@ -745,6 +762,14 @@ Tools exist to estimate and control for the relatedness of genomes within sample
 # **Limitations**
 
 ------------------------------------------------------------------------
+
+***
+
+# **Ethical Considerations**
+
+------------------------------------------------------------------------
+
+***
 
 # **What are the data?**
 
@@ -773,27 +798,25 @@ The data includes 1913 rows and 9 columns with the following information:
 3) **columns labeled k1-k7:** These columns show the proportion of each person's genetic ancestry attributed to 7 divisions or groups of genomic variation. 
 
 
-If we take a look at a few individual rows of the table, which we will do in a moment, we will see that the proportions in the k columns add up to roughly 1 (there is some rounding in how the data is presented).
+Refer back to the [Clustering portion of the Context section](https://www.opencasestudies.org/ocs-ripples-ancestry/#clustering) to review what these K columns/groups mean.
 
+If we take a look at a few individual rows of the table, which we will do shortly, we will see that the proportions in the k columns add up to roughly 1 (there is some rounding in how the data is presented).
 
-## Clustering
+First, let's explore some clustering activities to better understand what clustering is and considerations you might have while trying to group objects.
 
-Let's take a minute to dive deeper into what these K columns mean. 
-
-Consider that you have a bag of Halloween candy. Perhaps you want to figure out a way to divide that candy into groups so that you vary the kind of candy you eat until you are out of candy. There are actually many ways you could divide the candy by different features. For example, you could divide it based on if it contains chocolate or has a fruit flavor, or you could divide it by texture, if it is crunchy or chewy, or perhaps you want to share with your Aunt who only likes candy that isn't too sweet or with your cousin who really likes sour candy. As you can see there are many ways in which we could group the candy. 
-
-In order to group people by ancestry, we can group them by their SNPs. As discussed SNP variants may have been introduced through mutation and then may have continued to persist in a specific population or may have largely disappeared because of migration patterns. For example, if a population of a small number of people migrated to an isolated geographical location, any rarer SNPs may become more numerous among later generations that are descendants from these original settlers (this is called the "founder's effect").  
-
-We can try to group people by evaluating which SNP variants co-occur or seem to distinguish different groups. Going back to our candy example, we might find that a cherry flavor often co-occurs with chewy textures. These two features could help us to group our candy. We may have some candy that has a cherry flavor that are not chewy, but the two features together may help to create the optimal number of groups that we are trying to achieve for our candy sharing and pacing problems. We can use math to help us identify a more optimal number of population groups based on our SNPs. Clustering algorithms help us to reduce the mathematical distances of individuals within our groups or in other words, find clusters that have more similar individuals, without the clusters overlapping too much. So the data that we have in this case study has been used to identify that 7 clusters generally distinguishes the individuals into groups quite well.  Since humans are quite genetically similar, allowing for individuals to overlap across the clusters is helpful. Therefore, as we will see an individual could have a portion of its SNPs overlap more closely with more than one cluster. 
-
+***
 
 # **Clustering activities**
+
+------------------------------------------------------------------------
 
 Add candy example
 
 Add hands-on activity possibilities
 
 Add Machine learning clothing classification example
+
+***
 
 # **Data Import**
 
@@ -880,6 +903,8 @@ slice(ancestry_props, 20)
 Now this individual groups more with 2 clusters, with .38 for k3, and .62 for K6. In this case this person doesn't fit as well within an individual cluster, however, the proportion for each of these clusters, still allows us to identify their genetic variation relative to the other individuals. You can see that we could identify more ancestral groups than just 7 based on how much variation each individual has within these groups.
 
 :::
+
+***
 
 # **Data Wrangling**
 
@@ -1384,6 +1409,8 @@ write.table(ancestry_props, file = here("data/wrangled/ADMIXTURE_ancestry_props.
 
 :::
 
+***
+
 # **Data Visualization**
 
 ------------------------------------------------------------------------
@@ -1512,6 +1539,8 @@ avocado:
 
 :::
 
+***
+
 # **Data Analysis**
 
 ------------------------------------------------------------------------
@@ -1569,15 +1598,36 @@ avg_props %>%
 
 :::
 
+***
+
 # **Summary**
 
 ------------------------------------------------------------------------
+
+## **Synopsis**
+
+------------------------------------------------------------------------
+
+Synopsis of what we've done
+
+***
+
+## **Summary Plot**
+
+------------------------------------------------------------------------
+
+Repeat Main Image
+
+***
+
 
 # **Continued Learning**
 
 ------------------------------------------------------------------------
 
 ## **Reinforcement Exercise**
+
+------------------------------------------------------------------------
 
 :::{.notice}
 ::::{.notice_header}
@@ -1946,7 +1996,11 @@ plot1
 ```
 </details>
 
+***
+
 # **Additional Information**
+
+------------------------------------------------------------------------
 
 ## **Glossary**
 
@@ -1988,16 +2042,20 @@ glossary_table("glossary.yml")
 
 ------------------------------------------------------------------------
 
-::: {#refs}
+::: {#refs-main}
 :::
+
+***
 
 ## **Helpful Links**
 
 ------------------------------------------------------------------------
 
-* [LabXxhange article "Why Humans Do Not Have Biological Races"](https://www.labxchange.org/library/items/lb:LabXchange:6fb7b7fd:html:1)
+* [LabXchange article "Why Humans Do Not Have Biological Races"](https://www.labxchange.org/library/items/lb:LabXchange:6fb7b7fd:html:1)
 * [LabXchange flyer "How Can We Begin to Understand Human Genetic Diversity"](https://www.labxchange.org/library/items/lb:LabXchange:1a7d1d2f:lx_image:1) that summarizes some facts about genetic diversity and ancestry.
 * [LabXchange interactive resource "The Geographical Distribution of Human Genetic Variation"](https://www.labxchange.org/library/items/lb:LabXchange:aa4e8b3e:lx_simulation:1) to explore an alternative way to visualize human genetic variation (geographically).
 * Some resources on ancestry testing:
   * ["How does Ancestry Testing work? Exploring Admixture Testing" Lesson plan from Personal Genetics Education & Dialogue](https://pged.org/resources/how-does-ancestry-testing-work-exploring-admixture-testing/)
   * ["What Genetic Ancestry Tests Mean (and What They Don't)" Video from Personal Genetics Education & Dialogue](https://pged.org/resources/what-genetic-ancestry-tests-mean-and-what-they-dont/)
+
+  ***
