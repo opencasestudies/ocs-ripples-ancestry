@@ -1665,3 +1665,12 @@ glossary_table("glossary.yml")
 ------------------------------------------------------------------------
 
 Add additional resource links here
+
+## Session Info
+
+:::{.rcode}
+```{r}
+options(width = 120)
+sessioninfo::session_info()
+```
+:::
