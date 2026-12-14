@@ -294,7 +294,7 @@ Human Genomic Variation
 ::::
 
 :::: inner_block
-Genomics variation refers to DNA sequence differences among individuals within a population or when comparing different populations. Human genomic variation focuses specifically on variation within the human species. Some variants influence biological function (potentially causing disease), while others have no biological effects [@GenomicVariationNIH].
+Genomics variation refers to DNA sequence differences among individuals within a population (group of people) or when comparing different populations (groups of people). Human genomic variation focuses specifically on variation within the human species. Some variants influence biological function (potentially causing disease), while others have no biological effects [@GenomicVariationNIH].
 ::::
 
 ### **Definition**: Ancestry
@@ -340,16 +340,17 @@ To explore the topics of human genetic variation and ancestry within the scope o
 <u>**Data Science Learning Objectives:**</u>
 
 1.  Explain the differences and benefits of using R vs Google Sheets to work with data
-2.  Describe how data can take different shapes: long and wide
-3.  Recode data to change original values, using programming to reduce accidents and to document changes, rather than changing values manually
-4.  Crease an ancestry plot (a special heatmap-like column plot that shows differences)
-5.  Describe what different elements of the ancestry plot represent
-6.  Combine two plots together
+2.  Recode data to change original values, using programming to reduce accidents and to document changes, rather than changing values manually
+3.  Create an ancestry plot (a special heatmap-like column plot that shows differences)
+4.  Describe what different elements of the ancestry plot represent
+5.  Combine two plots together
+6.  Investigate how to customize data visualization aesthetics 
+7.  Describe how data can take different shapes: long and wide
 
 <u>**Statistical Learning Objectives:**</u>
 
 1.  Explain how clustering can help identify groups
-2.  Summarizing means within a dataset
+2.  Summarize means within a dataset
 
 <u>**Topical Learning Objectives:**</u>
 
@@ -359,6 +360,31 @@ To explore the topics of human genetic variation and ancestry within the scope o
 4.  Recognize the patterns of genetic variation across continents
 
 ------------------------------------------------------------------------
+
+## **Objectives Map**
+
+::: {.callout-note collapse="true" title="Objectives Map: Where It Is Covered"}
+
+
+| Learning Goal          | Applications / Practice                            | Location                |
+| :----------------------------------- | :-------------------------------------------------------------|:-----------------------|
+| Explain the differences and benefits of using R vs Google Sheets to work with data | Description of action or activity that will reinforce that LO |  |
+| Recode data                         | Description of its activity                                   | [Data Wrangling](https://www.opencasestudies.org/ocs-ripples-ancestry/#data-wrangling) |
+| Create an ancestry plot   | Another description of this one's activity                    | [Data Visualization](https://www.opencasestudies.org/ocs-ripples-ancestry/#data-visualization) |
+| Describe what different elements of the ancestry plot represent | | |
+| Combine two plots together | | |
+| Investigate how to customize data visualization aesthetics | | |
+| Describe how data can take different shapes: long and wide | | |
+| Explain how clustering can help identify groups | | |
+| Summarize means within a dataset | | |
+| Describe how genomic data shows what human variation looks like | | |
+| Explain genetic similarities and differences between people | | |
+| Describe how racial and ancestry groups might differ | | |
+| Recognize the patterns of genetic variation across continents | | |
+
+:::
+
+***
 
 We will begin by loading the packages that we will need:
 
@@ -450,6 +476,15 @@ ottrpal::include_slide("https://docs.google.com/presentation/d/1fmPgoGk8KCZvRQx9
 
 If a point mutation occurs fairly often within a population and is observed with a common frequency, it is termed a single-nucleotide polymorphism or SNP (pronounced "snip").
 
+:::{.definition_box}
+::::{.definition_box_header}
+Population
+::::
+::::{.inner_block}
+A population is a group of people. They may live in the same place or area. In research, the term is used to describe a group of people who will be impacted by the research or who were used to collect data (e.g., sample from) for the research. 
+::::
+:::
+
 Sometimes mutations involve more than one nucleotide. An example of a mutation involving more than one nucleotide would be if a chunk of DNA, like ACCGT, were to be repeated and become ACCGTACCGT (such changes with more than 50 nucleotides are called **structural variants**). Some large structural changes (like the Translocation shown in the figure below) may even occur across multiple chromosomes (inter-chromosomal) rather than being within a single chromosome (intra-chromosomal).
 
 ```{r, echo = FALSE, message=FALSE, warning=FALSE, out.width="100%"}
@@ -470,29 +505,19 @@ Changes to the DNA that can either be a single nucleotide change, larger changes
 :::
 :::::
 
+::: {.emphasis_block}
+
+This [resource on the "Types of mutations" from the University of California, Berkeley](https://evolution.berkeley.edu/dna-and-mutations/types-of-mutations/) provides more information and helpful visuals for different types of mutations (e.g., insertions, deletions, substitutions, and frameshifts).
+
+:::
+
 No matter the cause of mutation, not all variations will be passed on to offspring/children. Mutations may be somatic (occurring in cells that are not part of the reproductive system) or germline (occurring in cells that are part of the reproductive system). Germline mutations and meiotic recombination are examples of *heritable* variation that will be passed on to future generations.
 
 {{< video https://youtu.be/vl6Vlf2thvI?si=gAvQY0jJFMu1yCNt >}}
 
-```{=html}
-<!--
-Add Berkeley resource: https://evolution.berkeley.edu/dna-and-mutations/types-of-mutations/
--->
-```
-
-```{=html}
-<!--
-  Add definition box with tabs for recombination, meiosis, replication, mutagens, and heritable
--->
-```
 
 Human genomes are large (over 3 billion nucleotide base pairs)! And most of the genome is identical when comparing two individuals or an individual to a *reference genome*. On average, if you compared the genomes of two individuals, there would be \>99% matching between the two. This is often visualized with a *dotplot* where highly identical genomes will have a dense, diagonal line with some off-diagonal dots (or lines for larger variants like an insertion or duplication).
 
-```{=html}
-<!--
-  Add definition box with tabs for reference genome and dotplot
--->
-```
 
 ```{r, echo = FALSE, message = FALSE, warning = FALSE, out.width="100%"}
 ottrpal::include_slide("https://docs.google.com/presentation/d/1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8/edit?slide=id.g3e81f594328_0_32#slide=id.g3e81f594328_0_32")
@@ -520,11 +545,9 @@ Functional changes, on the other hand, may impact how much of a protein is made,
 
 For other diseases, a protein may not be expressed at the correct levels or the protein may be folded incorrectly because of its mutated structure, leading to inefficiencies in or the inability of the protein to perform its function(s). This is the case in the mutation that leads to sickle-cell anemia and changes in the hemoglobin protein. To protect against this, there are biological redundancies that act as a safety net. These create backup systems that can mitigate issues by compensating for or taking the place of nonfunctional components. But even with redundancies and safety nets, mutations can lead to small changes with major consequences.
 
-```{=html}
-<!--
-  Add definition box with tabs for functional, proteins, translated, cell
--->
-```
+:::{.emphasis_block}
+Check out this [article, "The Role of Evolution in Lactase Persistence" from LabXchange](https://www.labxchange.org/library/items/lb:LabXchange:1ff3437a:html:1) to see another example of functional changes due to genetic diversity: being able to drink milk and digest "lactose".
+:::
 
 <details>
 
@@ -613,6 +636,10 @@ Ancestry captures a process that occurs over time and generations. When talking 
 
 Additionally, the length of time is important because time is needed for genetic variation to accumulate. The longer the amount of time or number of generations between two individuals, the more genetic variation there will be. With more time and more generations between two individuals, the more opportunities there are for genetic variations to occur and accumulate. **Ancestry** is something that is determined and formed over time and through a process -- the process of genetic material being passed down. Therefore ancestry is defined as a "process-based concept" of how someone is related to other individuals in their genealogical history. Ancestry is a biological concept that captures the process of genomic material being passed down from generation to generation. But ancestry can mean many different things. It can capture the closer relationships between individuals and their ancestors, as well as the deeper history of people or species over thousands and tens of thousands of years, as they migrated, mixed, and moved.
 
+:::{.emphasis_block}
+Check out this [interactive resource, "Why is Human Genetic Diversity So Small", from LabXchange](https://www.labxchange.org/library/items/lb:LabXchange:39ab225b:lx_simulation:1) to explore the relationship between genetic variation and time.
+:::
+
 ## How ancestry is used in research
 
 When thinking about ancestry, we often think about ancestral groups or populations instead of individuals (ex, what group or community an individual is related to or whether one group is related to another group or community). This also applies to studying similarities and differences in current groups based on their ancestry. For example, evaluating every human's blood pressure on earth would be nearly impossible. It would be much more feasible to study a representative sample of the general population. To create this representative sample, we would need to have individuals who represent different subpopulations within the greater population in our sample or we risk missing important information. Making a representative reference sample is important to make sure the results apply to the general population, and not just the subpopulation that was studied.
@@ -637,9 +664,9 @@ Additionally, the definition of populations may also differ in scale. As mention
 
 In a similar way, genetic variation of many traits is *clinal* or *biologically continuous* where both variation and the appearances of that variation occur on a spectrum with no clear points of separation into finite groups.
 
-<!--
-Add examples of clinal variation using resources from Hanako.
--->
+:::{.emphasis_block}
+Check out this [resource, "Human Genetic Diversity is Biologically Continuous", from LabXchange](https://www.labxchange.org/library/items/lb:LabXchange:98971e26:html:1) to learn more about biologically continuous traits.
+:::
 
 Given the subjective nature of population definitions, as well as the ability to group populations on different scales and the biologically continuous nature of genetic variation, many categorizations would be possible for populations within the human species. There are a large number of ways to divide humans into populations, depending on what metric or category you use to make these groups. Grouping is very subjective.
 
@@ -1860,6 +1887,7 @@ glossary_table <- function(path = "glossary.yml") {
 
   g <- yaml::read_yaml(path)
   g_sorted <- g[order(names(g))]
+  g_sorted <- g_sorted[names(g_sorted) != "Term 1"]
 
   out <- c(
     "<table class='glossary_table'>",
@@ -1892,4 +1920,9 @@ glossary_table("glossary.yml")
 
 ------------------------------------------------------------------------
 
-Add additional resource links here
+* [LabXxhange article "Why Humans Do Not Have Biological Races"](https://www.labxchange.org/library/items/lb:LabXchange:6fb7b7fd:html:1)
+* [LabXchange flyer "How Can We Begin to Understand Human Genetic Diversity"](https://www.labxchange.org/library/items/lb:LabXchange:1a7d1d2f:lx_image:1) that summarizes some facts about genetic diversity and ancestry.
+* [LabXchange interactive resource "The Geographical Distribution of Human Genetic Variation"](https://www.labxchange.org/library/items/lb:LabXchange:aa4e8b3e:lx_simulation:1) to explore an alternative way to visualize human genetic variation (geographically).
+* Some resources on ancestry testing:
+  * ["How does Ancestry Testing work? Exploring Admixture Testing" Lesson plan from Personal Genetics Education & Dialogue](https://pged.org/resources/how-does-ancestry-testing-work-exploring-admixture-testing/)
+  * ["What Genetic Ancestry Tests Mean (and What They Don't)" Video from Personal Genetics Education & Dialogue](https://pged.org/resources/what-genetic-ancestry-tests-mean-and-what-they-dont/)
