@@ -938,8 +938,11 @@ ottrpal::include_slide("https://docs.google.com/presentation/d/1fmPgoGk8KCZvRQx9
 
 * To see the unique population names in the `pop` column, in another spreadsheet cell off to side, enter `=UNIQUE(A:A)` and it will list the unique population names in that column. 
 
-::: {.question_block}
-
+::: {.think_question}
+:::: {.think_question_header}
+Question Opportunity
+::::
+:::: {.inner_block}
 How would you change the `=UNIQUE(A:A)` function to show the number of unique populations in the dataset?
 
 <details><summary>Hint</summary>
@@ -953,7 +956,7 @@ You can put a spreadsheet function inside another spreadsheet function. The func
 Use `=COUNTA(UNIQUE(A:A))` and that will return the number of unique populations within that column + 1 because it is also counting the `pop` header as a unique value in the A column.
 
 </details>
-
+::::
 :::
 
 :::{.emphasis_block}
@@ -1168,7 +1171,11 @@ If you wanted to add the column names:
 * Select "+ Insert 1 row above".
 * Enter column header names in the new row.
 
-::: {.question_block}
+::: {.think_question}
+:::: {.think_question_header}
+Question Opportunity
+::::
+:::: {.inner_block}
 
 Why wouldn't we bring the column header names over in the sort function automatically?
 
@@ -1183,7 +1190,7 @@ Google Sheets doesn't know that the column names aren't regular data.
 The "pop" column name would have been sorted along with the rest of the data and wouldn't have been the first row instead appearing in between the "Oromo" and "Rwandese" samples.
 
 </details>
-
+::::
 :::
 
 Second, using the built-in Sort functionality / menu tool:
