@@ -1668,6 +1668,8 @@ Add additional resource links here
 
 ## Session Info
 
+This section is to help others identify what version of R we used, what packages and the versions of those packages. The helps others in case they have any challenges reproducing our work. Here we use the `session_info()` function of the `sessioninfo` package to display this information. We specify a width for the output so it fits nicely.
+
 :::{.rcode}
 ```{r}
 options(width = 120)
