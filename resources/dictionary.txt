@@ -9,6 +9,7 @@ ARRAYFORMULA
 autofill
 automations
 Bootstap
+callout
 cheatsheet
 CHB
 Chowning
@@ -34,6 +35,7 @@ esque
 Ethicist
 favicon
 FFE
+flyer
 frameshift
 Frameshift
 frontmatter
@@ -54,6 +56,8 @@ indel
 indels
 intra
 Jodyn
+LabXchange
+Lactase
 lightblue
 lightbox
 lightgreen
