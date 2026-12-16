@@ -22,11 +22,15 @@ params:
 ```
 
 
-:::  {.outline}
 
-![](img/mainplot.png){.lightbox fig-alt="" width="800"}
 
-::: 
+:::{.outline }
+```{r, fig.alt="image shows that sampling 13.5% vs 85% from Africa yeilds very different clustering results for 7 populations, with 13.5% Africa appears as a distinct single population, with 85%, Africa appears richly diverse with overlap with many other populations like europe, America, and parts of India.", echo = FALSE, fig.align = "center"}
+ottrpal::include_slide("https://docs.google.com/presentation/d/18W_gsu21yp4Fl2BV9_EPrpJ-3kUuYeVXG6I6QHp23DE/edit?slide=id.h4da30fa6b6982c5_0_0#slide=id.h4da30fa6b6982c5_0_0")
+```
+:::
+
+
 
 \
 
@@ -2069,6 +2073,7 @@ glossary_table("glossary.yml")
   * ["How does Ancestry Testing work? Exploring Admixture Testing" Lesson plan from Personal Genetics Education & Dialogue](https://pged.org/resources/how-does-ancestry-testing-work-exploring-admixture-testing/)
   * ["What Genetic Ancestry Tests Mean (and What They Don't)" Video from Personal Genetics Education & Dialogue](https://pged.org/resources/what-genetic-ancestry-tests-mean-and-what-they-dont/)
 
+
 ***
 
 ## Session Info
@@ -2083,5 +2088,4 @@ This section is to help others identify what version of R we used, what packages
 options(width = 120)
 sessioninfo::session_info()
 ```
-
 
