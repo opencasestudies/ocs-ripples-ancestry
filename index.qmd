@@ -22,11 +22,15 @@ params:
 ```
 
 
-:::  {.outline}
 
-![](img/mainplot.png){.lightbox fig-alt="" width="800"}
 
-::: 
+:::{.outline }
+```{r, fig.alt="image shows that sampling 13.5% vs 85% from Africa yeilds very different clustering results for 7 populations, with 13.5% Africa appears as a distinct single population, with 85%, Africa appears richly diverse with overlap with many other populations like europe, America, and parts of India. ", echo = FALSE, fig.align = "center"}
+ottrpal::include_slide("https://docs.google.com/presentation/d/1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8/edit?slide=id.h2c538a7fe0599bc2_144_192#slide=id.h2c538a7fe0599bc2_144_192")
+```
+:::
+
+
 
 \
 
