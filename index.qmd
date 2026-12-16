@@ -2069,4 +2069,19 @@ glossary_table("glossary.yml")
   * ["How does Ancestry Testing work? Exploring Admixture Testing" Lesson plan from Personal Genetics Education & Dialogue](https://pged.org/resources/how-does-ancestry-testing-work-exploring-admixture-testing/)
   * ["What Genetic Ancestry Tests Mean (and What They Don't)" Video from Personal Genetics Education & Dialogue](https://pged.org/resources/what-genetic-ancestry-tests-mean-and-what-they-dont/)
 
-  ***
+***
+
+## Session Info
+
+This section is to help others identify what version of R we used, what packages and the versions of those packages. The helps others in case they have any challenges reproducing our work. Here we use the `session_info()` function of the `sessioninfo` package to display this information. We specify a width for the output so it fits nicely.
+
+:::{.panel-tabset}
+
+### R
+
+```{r}
+options(width = 120)
+sessioninfo::session_info()
+```
+
+
