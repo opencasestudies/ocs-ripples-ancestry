@@ -115,6 +115,7 @@ h1, h2, h3, h4, .anchored, .anchorjs-link {
 .disclaimer_box_header,
 .license_box_header,
 .reviewer_box_header,
+.notice_header,
 .funding_box_header,
 .github_repo_box_header,
 .keyword_box_header,
@@ -180,13 +181,15 @@ h1, h2, h3, h4, .anchored, .anchorjs-link {
 }
 
 .license_box,
-.reviewer_box{
+.reviewer_box,
+.notice{
   border: 3px solid #D6DCE5;
   border-left: 10px solid #D6DCE5;
 }
 
 .license_box_header,
-.reviewer_box_header{
+.reviewer_box_header,
+.notice_header{
   background-color: #D6DCE5;
 }
 
@@ -196,6 +199,10 @@ h1, h2, h3, h4, .anchored, .anchorjs-link {
 
 .reviewer_box_header{
   background-image: url("assets/box_images/thumbs_up.png");
+}
+
+.notice_header{
+  background-image: url("assets/box_images/note.png");
 }
 
 .funding_box{
