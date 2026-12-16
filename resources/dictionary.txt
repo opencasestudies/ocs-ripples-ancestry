@@ -72,6 +72,7 @@ Oromo
 Osuga
 OTTR
 ottrproject
+overrepresented
 phenome
 Platt
 polymorphism
@@ -92,6 +93,7 @@ Rmd
 RStudio
 Rwandese
 SEPA
+stochasticity
 subdir
 subpopulation
 superpopulations
