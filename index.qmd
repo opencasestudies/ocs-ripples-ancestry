@@ -841,28 +841,28 @@ Add Machine learning clothing classification example
 
 ## Google Sheets
 
-First, navigate to [your Google Drive home](https://drive.google.com/drive/u/0/home) and create a new Google Sheet.
+- [ ] First, navigate to [your Google Drive home](https://drive.google.com/drive/u/0/home) and create a new Google Sheet.
 
-  * Click the `+ New` button in the top left.
-  * Select `Google Sheets` from the dropdown list.
-  * This will open a blank, "Untitled spreadsheet".
-  * Rename the Google sheet something relevant like `Ancestry data` by clicking the "Untitled spreadsheet" name in the top left, selecting the words, and replacing them with your new title.
+- [ ] Click the `+ New` button in the top left.
+- [ ] Select `Google Sheets` from the dropdown list.
+- [ ] This will open a blank, "Untitled spreadsheet".
+- [ ] Rename the Google sheet something relevant like `Ancestry data` by clicking the "Untitled spreadsheet" name in the top left, selecting the words, and replacing them with your new title.
 
-Next, download the data file with estimated ancestry proportions for each sample with this link: [https://github.com/opencasestudies/ocs-ripples-ancestry/raw/refs/heads/main/data/wrangled/ADMIXTURE_ancestry_props.txt](https://github.com/opencasestudies/ocs-ripples-ancestry/raw/refs/heads/main/data/wrangled/ADMIXTURE_ancestry_props.txt)
+- [ ] Next, download the data file with estimated ancestry proportions for each sample with this link: [https://github.com/opencasestudies/ocs-ripples-ancestry/raw/refs/heads/main/data/wrangled/ADMIXTURE_ancestry_props.txt](https://github.com/opencasestudies/ocs-ripples-ancestry/raw/refs/heads/main/data/wrangled/ADMIXTURE_ancestry_props.txt)
 
   * Note that this file is named `ADMIXTURE_ancestry_props.txt`.
   * Note where this file downloaded on your computer. (Is it in your `Downloads` folder?) You will need to know in order to import it into Google Sheets
 
 Import the data file that you've just downloaded to Google Sheets.
 
-  * Click the `File` option from the Google Sheets menu bar and select `Import` from the dropdown menu.
-  * In the `Import file` window that pops open, select the `Upload` tab.
-  * Click the blue "Browse" button.
-  * Find the `ADMIXTURE_ancestry_props.txt` file that you downloaded in the previous step, and select that to upload.
-  * Leave the "Import location" as the "Replace spreadsheet" option.
-  * Switch the "Separator type" from "Detect automatically" to **"Tab"**.
-  * Ensure that the "Convert text to numbers, dates, and formulas" option is checked.
-  * Click the green "Import data" button on the bottom right of the window.
+  - [ ] Click the `File` option from the Google Sheets menu bar and select `Import` from the dropdown menu.
+  - [ ] In the `Import file` window that pops open, select the `Upload` tab.
+  - [ ] Click the blue "Browse" button.
+  - [ ] Find the `ADMIXTURE_ancestry_props.txt` file that you downloaded in the previous step, and select that to upload.
+  - [ ] Leave the "Import location" as the "Replace spreadsheet" option.
+  - [ ] Switch the "Separator type" from "Detect automatically" to **"Tab"**.
+  - [ ] Ensure that the "Convert text to numbers, dates, and formulas" option is checked.
+  - [ ] Click the green "Import data" button on the bottom right of the window.
 
 
 ```{r, echo = FALSE}
@@ -958,7 +958,7 @@ Using Google Sheets, to work with data instead of just visually inspecting it re
 
 <details><summary>How to build a formula for Google Sheets</summary>
 
-Add some basic tips about writing Google Sheets Formulas
+avocado Add some basic tips about writing Google Sheets Formulas
 
 * Uses functions
 * Starts with `=`
@@ -985,7 +985,7 @@ ottrpal::include_slide("https://docs.google.com/presentation/d/1fmPgoGk8KCZvRQx9
 </details>
 
 
-* To see the unique population names in the `pop` column, in another spreadsheet cell off to side, enter `=UNIQUE(A:A)` and it will list the unique population names in that column. 
+- [ ] To see the unique population names in the `pop` column, in another spreadsheet cell off to side, enter `=UNIQUE(A:A)` and it will list the unique population names in that column. 
 
 ::: {.think_question}
 :::: {.think_question_header}
@@ -1040,23 +1040,23 @@ First, the method using the [`substitute` function](https://support.google.com/d
 
 Instructions for trying `SUBSTITUTE` for a single substitution:
 
-* In the `COPY of ADMIXTURE_ancestry_props` sheet, click the down arrow next to the "A" for the "A" column and select `"+ Insert 1 column right"`.
+- [ ] In the `COPY of ADMIXTURE_ancestry_props` sheet, click the down arrow next to the "A" for the "A" column and select `"+ Insert 1 column right"`.
 
 ```{r, echo = FALSE}
 ottrpal::include_slide("https://docs.google.com/presentation/d/1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8/edit?slide=id.g3fa5dc926b3_0_113#slide=id.g3fa5dc926b3_0_113")
 ```
 
-* Enter `=SUBSTITUTE(A1:A1914, "pop", "Test")` in B1 and B4. (If after entering the formula in B1, it suggests you may want to autofill the rest of the column, you can reject that suggestion.)
+- [ ] Enter `=SUBSTITUTE(A1:A1914, "pop", "Test")` in B1 and B4. (If after entering the formula in B1, it suggests you may want to autofill the rest of the column, you can reject that suggestion.)
 
 ```{r, echo = FALSE}
 ottrpal::include_slide("https://docs.google.com/presentation/d/1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8/edit?slide=id.g3fa5dc926b3_0_119#slide=id.g3fa5dc926b3_0_119")
 ```
 
-* Notice that B1 shows `"Test"` (because A1 has the value "pop"), and B4 shows `"Amhara"` (because A4 does not have the value "pop"). The rest of the cells in the B column are blank.
-* Enter `=SUBSTITUTE(A1:A1914, "Zulu", "Test")` in B5 and B50.
-* Notice that B5 shows `"Amhara"` (because A5 does not have the value "Zulu"), and B50 shows `"Test"` (because A50 has the value "Zulu"). The rest of the cells in the B column (besides B1 and B4) are blank.
-* Enter `=SUBSTITUTE(A1:A1914, "Amh", "test")` in B3.
-* Notice that B3 shows `testara` (because A3 has the value `"Amhara"`) and substitute replaces the `Amh` part with `test'.
+- [ ] Notice that B1 shows `"Test"` (because A1 has the value "pop"), and B4 shows `"Amhara"` (because A4 does not have the value "pop"). The rest of the cells in the B column are blank.
+- [ ] Enter `=SUBSTITUTE(A1:A1914, "Zulu", "Test")` in B5 and B50.
+- [ ] Notice that B5 shows `"Amhara"` (because A5 does not have the value "Zulu"), and B50 shows `"Test"` (because A50 has the value "Zulu"). The rest of the cells in the B column (besides B1 and B4) are blank.
+- [ ] Enter `=SUBSTITUTE(A1:A1914, "Amh", "test")` in B3.
+- [ ] Notice that B3 shows `testara` (because A3 has the value `"Amhara"`) and substitute replaces the `Amh` part with `test'.
 
 ```{r echo = FALSE}
 ottrpal::include_slide("https://docs.google.com/presentation/d/1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8/edit?slide=id.g3fa5dc926b3_0_125#slide=id.g3fa5dc926b3_0_125")
@@ -1066,11 +1066,11 @@ ottrpal::include_slide("https://docs.google.com/presentation/d/1fmPgoGk8KCZvRQx9
 
 Instructions for trying `ARRAYFORMULA` & `SUBSTITUTE` for a single substitution:
 
-* In the `Copy of ADMIXTURE_ancestry_props` sheet, click the down arrow next to the "A" for the "A" column and select `"+ Insert 1 column right"`. 
-* Enter `=ARRAYFORMULA(SUBSTITUTE(A1:A1914, "pop", "Test"))` in B1. 
-* Notice that column B autofills, copying column A except for the first value which changes from `"pop"` to `"Test"`. 
-* Click cell B1 and edit the formula in the formula bar, switching `"pop"` to `"Amhara"` and press enter / return.
-* Notice that the column now switches `"Test"` back to `"pop"` in the first row, and every occurrence of `"Amhara"` switches to `"Test"`. 
+- [ ] In the `Copy of ADMIXTURE_ancestry_props` sheet, click the down arrow next to the "A" for the "A" column and select `"+ Insert 1 column right"`. 
+- [ ] Enter `=ARRAYFORMULA(SUBSTITUTE(A1:A1914, "pop", "Test"))` in B1. 
+- [ ] Notice that column B autofills, copying column A except for the first value which changes from `"pop"` to `"Test"`. 
+- [ ] Click cell B1 and edit the formula in the formula bar, switching `"pop"` to `"Amhara"` and press enter / return.
+- [ ] Notice that the column now switches `"Test"` back to `"pop"` in the first row, and every occurrence of `"Amhara"` switches to `"Test"`. 
 
 ```{r, echo = FALSE}
 ottrpal::include_slide("https://docs.google.com/presentation/d/1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8/edit?slide=id.g3fa5dc926b3_0_133#slide=id.g3fa5dc926b3_0_133")
@@ -1080,29 +1080,29 @@ ottrpal::include_slide("https://docs.google.com/presentation/d/1fmPgoGk8KCZvRQx9
 
 Instructions for combining several more functions allows you to make multiple substitutions across a range of data:
 
-* Click the `+` (Add Sheet) button on the bottom left of the Google Sheet.
-* Name the new sheet "Pop Index".
-* Set up some test substitutions in the new "Pop Index" sheet.
-  * In Column A enter:
-    * "African Caribbean" in A1
-    * "Han Chinese" in A2
-    * "Egyptian" in A3
-    * "Esan" in A4
-    * "Amh" in A5
-  * In Column B enter:
-    * "ACB" in B1
-    * "CHB" in B2
-    * "Egyptians" in B3
-    * "ESN" in B4
-    * "test" in B5
+- [ ] Click the `+` (Add Sheet) button on the bottom left of the Google Sheet.
+- [ ] Name the new sheet "Pop Index".
+- [ ] Set up some test substitutions in the new "Pop Index" sheet.
+  - [ ] In Column A enter:
+    - [ ] "African Caribbean" in A1
+    - [ ] "Han Chinese" in A2
+    - [ ] "Egyptian" in A3
+    - [ ] "Esan" in A4
+    - [ ] "Amh" in A5
+  - [ ] In Column B enter:
+    - [ ] "ACB" in B1
+    - [ ] "CHB" in B2
+    - [ ] "Egyptians" in B3
+    - [ ] "ESN" in B4
+    - [ ] "test" in B5
 
 ```{r, echo = FALSE}
 ottrpal::include_slide("https://docs.google.com/presentation/d/1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8/edit?slide=id.g3fa5dc926b3_0_140#slide=id.g3fa5dc926b3_0_140")
 ```
 
-* Navigate back to the sheet "Copy of ADMIXTURE_ancestry_props".
-* Click the down arrow next to the "A" for the "A" column and select `"+ Insert 1 column right"`.
-* Copy the following nested formula, double click in B1 (so that the cursor is in the formula bar), paste the nested formula, and press enter / return.
+- [ ] Navigate back to the sheet "Copy of ADMIXTURE_ancestry_props".
+- [ ] Click the down arrow next to the "A" for the "A" column and select `"+ Insert 1 column right"`.
+- [ ] Copy the following nested formula, double click in B1 (so that the cursor is in the formula bar), paste the nested formula, and press enter / return.
 
 ```{.default}
 =ARRAYFORMULA(REDUCE(A1:A1914, 
@@ -1124,7 +1124,7 @@ This formula uses a lookup table (what we entered in the `Pop Index` Sheet) to s
 ottrpal::include_slide("https://docs.google.com/presentation/d/1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8/edit?slide=id.g3fa5dc926b3_0_146#slide=id.g3fa5dc926b3_0_146")
 ```
 
-* Scroll the "COPY of ADMIXTURE_ancestry_props" sheet comparing column A to column B and see that your substitutions (column B in Pop Index) are in column B here when the search criteria from column A in Pop Index is in column A here.
+- [ ] Scroll the "COPY of ADMIXTURE_ancestry_props" sheet comparing column A to column B and see that your substitutions (column B in Pop Index) are in column B here when the search criteria from column A in Pop Index is in column A here.
 
 :::
 
@@ -1132,7 +1132,7 @@ ottrpal::include_slide("https://docs.google.com/presentation/d/1fmPgoGk8KCZvRQx9
 
 Second, using `Find and replace` from the Edit menu:
 
-  * Try it out in your `COPY of ADMIXTURE_ancestry_props` sheet and see how the manual process is. Note that there's not a record of any changes it makes, while at least with the formulas above other people can look at the formulas after the fact. If you tried to record what you did manually, it would take time and you could easily miss writing down a step.
+  - [ ] Try it out in your `COPY of ADMIXTURE_ancestry_props` sheet and see how the manual process is. Note that there's not a record of any changes it makes, while at least with the formulas above other people can look at the formulas after the fact. If you tried to record what you did manually, it would take time and you could easily miss writing down a step.
 
 ```{r, echo = FALSE}
 ottrpal::include_slide("https://docs.google.com/presentation/d/1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8/edit?slide=id.g3fa5dc926b3_0_152#slide=id.g3fa5dc926b3_0_152")
@@ -1148,35 +1148,35 @@ Mutating or substituting values was important for changing the appearance of the
 
 If you needed to filter out rows, you can again use a formula. The [`FILTER` function](https://support.google.com/docs/answer/3093197?hl=en) takes a range of data to copy (and filter while copying). Any parameters after that specify the conditions to evaluate to decide if a row of data is included or filtered out in the copy. So specifying something like `A:A = "Value"` will copy the data for rows where the A column has the value "Value". 
 
-* Click the `+` (Add Sheet) button on the bottom left of the Google Sheet.
-* Name the new sheet "Testing Filter 1".
-* In A1 of the new sheet `Testing Filter 1`, enter the following formula that is specifying to filter the range to only include rows where the `pop` column is equal to (`=`) "Amhara":
+- [ ] Click the `+` (Add Sheet) button on the bottom left of the Google Sheet.
+- [ ] Name the new sheet "Testing Filter 1".
+- [ ] In A1 of the new sheet `Testing Filter 1`, enter the following formula that is specifying to filter the range to only include rows where the `pop` column is equal to (`=`) "Amhara":
 
 ```{.default}
 =FILTER(ADMIXTURE_ancestry_props!A1:I1914, ADMIXTURE_ancestry_props!A1:A1914 = "Amhara")
 ```
-* Note that the headers are not brought over in this example because A1 does not equal "Amhara".
+- [ ] Note that the headers are not brought over in this example because A1 does not equal "Amhara".
 
 ```{r, echo = FALSE}
 ottrpal::include_slide("https://docs.google.com/presentation/d/1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8/edit?slide=id.g3fa5dc926b3_0_159#slide=id.g3fa5dc926b3_0_159")
 ```
 
-* Click the `+` (Add Sheet) button on the bottom left of the Google Sheet.
-* Name the new sheet "Testing Filter 2".
-* In A1 of the new sheet `Testing Filter 2`, enter the following formula that is specifying to filter the range to only include rows where the `pop` column is **not equal** to (`<>`) "Amhara":
+- [ ] Click the `+` (Add Sheet) button on the bottom left of the Google Sheet.
+- [ ] Name the new sheet "Testing Filter 2".
+- [ ] In A1 of the new sheet `Testing Filter 2`, enter the following formula that is specifying to filter the range to only include rows where the `pop` column is **not equal** to (`<>`) "Amhara":
 
 ```{.default}
 =FILTER(ADMIXTURE_ancestry_props!A1:I1914, ADMIXTURE_ancestry_props!A1:A1914 <> "Amhara")
 ```
-* Note that the headers are brought over in this example because the A1 value does not equal "Amhara".
+- [ ] Note that the headers are brought over in this example because the A1 value does not equal "Amhara".
 
 ```{r, echo = FALSE}
 ottrpal::include_slide("https://docs.google.com/presentation/d/1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8/edit?slide=id.g3fa5dc926b3_0_166#slide=id.g3fa5dc926b3_0_166")
 ```
 
-* Click the `+` (Add Sheet) button on the bottom left of the Google Sheet.
-* Name the new sheet "Testing Filter 3".
-* In A1 of the new sheet `Testing Filter 3`, enter the following formula that is specifying to filter the range to only include rows where the `pop` column is not (`<>`) "Amhara" and not "Zulu". The comma between the two conditions (not Amhara and not Zulu) acts as an "and" telling the function to evaluate both conditions when grabbing the data. (We could add more conditions separating them with commas and all of them would be enforced.):
+- [ ] Click the `+` (Add Sheet) button on the bottom left of the Google Sheet.
+- [ ] Name the new sheet "Testing Filter 3".
+- [ ] In A1 of the new sheet `Testing Filter 3`, enter the following formula that is specifying to filter the range to only include rows where the `pop` column is not (`<>`) "Amhara" and not "Zulu". The comma between the two conditions (not Amhara and not Zulu) acts as an "and" telling the function to evaluate both conditions when grabbing the data. (We could add more conditions separating them with commas and all of them would be enforced.):
 
 ```{.default}
 =FILTER(ADMIXTURE_ancestry_props!A1:I1914, ADMIXTURE_ancestry_props!A1:A1914 <> "Amhara", ADMIXTURE_ancestry_props!A1:A1914 <> "Zulu")
@@ -1202,23 +1202,23 @@ First, using the [`SORT` function](https://support.google.com/docs/answer/309315
 
 This function's parameters include a range of data (which will be sorted), the column that should be used to sort the data, and whether to use Ascending (TRUE) sort or Descending (FALSE) sort.
 
-* Click the `+` (Add Sheet) button on the bottom left of the Google Sheet.
-* Name the new sheet "Testing Sort 1".
-* In A1 of the new sheet `Testing Sort 1`, enter the following formula that is specifying to grab all of the original data (minus the column names because it's starting at row 2) and sort based off of the population names with an Ascending sort (A --> Z)
+- [ ] Click the `+` (Add Sheet) button on the bottom left of the Google Sheet.
+- [ ] Name the new sheet "Testing Sort 1".
+- [ ] In A1 of the new sheet `Testing Sort 1`, enter the following formula that is specifying to grab all of the original data (minus the column names because it's starting at row 2) and sort based off of the population names with an Ascending sort (A --> Z)
 
 ```{.default}
 =SORT(ADMIXTURE_ancestry_props!A2:I1914, ADMIXTURE_ancestry_props!A2:A1914, TRUE)
 ```
 
-* Notice that "African American" sample "NA19625" is listed first.
-* Edit the formula to switch the TRUE to FALSE (descending sort Z --> A).
-* Notice that the "Zulu" sample "EGAN00001068937" is now listed first and the estimated proportions of ancestry changed too, so the whole dataset is being sorted based on the population.
+- [ ] Notice that "African American" sample "NA19625" is listed first.
+- [ ] Edit the formula to switch the TRUE to FALSE (descending sort Z --> A).
+- [ ] Notice that the "Zulu" sample "EGAN00001068937" is now listed first and the estimated proportions of ancestry changed too, so the whole dataset is being sorted based on the population.
 
 If you wanted to add the column names:
 
-* Right click the "1" for row 1.
-* Select "+ Insert 1 row above".
-* Enter column header names in the new row.
+- [ ] Right click the "1" for row 1.
+- [ ] Select "+ Insert 1 row above".
+- [ ] Enter column header names in the new row.
 
 ::: {.think_question}
 :::: {.think_question_header}
@@ -1244,18 +1244,18 @@ The "pop" column name would have been sorted along with the rest of the data and
 
 Second, using the built-in Sort functionality / menu tool:
 
-* In the `COPY of ADMIXTURE_ancestry_props` sheet, click the "View" menu option, followed by "Freeze", and "1 row".
-* Click the "A" for the A column.  This will select the whole column.
-* Click the "Data" menu option, followed by "Sort sheet", and "Sort sheet by column A (A to Z)".
-* Notice that again "African American" sample "NA19625" is listed first in row 2. Because we "froze" the column name row (row 1), those rows are not impacted by the sort.
+- [ ] In the `COPY of ADMIXTURE_ancestry_props` sheet, click the "View" menu option, followed by "Freeze", and "1 row".
+- [ ] Click the "A" for the A column.  This will select the whole column.
+- [ ] Click the "Data" menu option, followed by "Sort sheet", and "Sort sheet by column A (A to Z)".
+- [ ] Notice that again "African American" sample "NA19625" is listed first in row 2. Because we "froze" the column name row (row 1), those rows are not impacted by the sort.
 
 Note that while the built-in sort functionality is easier to use, it is not as reproducible as the formula because you and others can't review exactly what was done.
 
 What if you didn't want to sort alphabetically and instead wanted to use a specific ordering?
 
-* Click the `+` (Add Sheet) button on the bottom left of the Google Sheet.
-* Name the new sheet "Testing Sort 2".
-* In A1 of the new sheet `Testing Sort 2`, paste the following order of populations:
+- [ ] Click the `+` (Add Sheet) button on the bottom left of the Google Sheet.
+- [ ] Name the new sheet "Testing Sort 2".
+- [ ] In A1 of the new sheet `Testing Sort 2`, paste the following order of populations:
 
 ```{.default}
 Nama
@@ -1286,7 +1286,7 @@ Italian
 Han Chinese
 ```
 
-* In C2 of the new sheet `Testing Sort 2`, paste the following formula:
+- [ ] In C2 of the new sheet `Testing Sort 2`, paste the following formula:
 
 ```{.default}
 =SORT(ADMIXTURE_ancestry_props!A2:I1914, MATCH(ADMIXTURE_ancestry_props!A2:A1914, A1:A26, 0), TRUE)
@@ -1309,9 +1309,9 @@ Unlike in R, Google Sheets uses data from a wide format when making graphs, so t
 
 If you needed to rearrange or transform the data from a wide format to a long format, [this blog post explains a method to do that](https://www.benlcollins.com/spreadsheets/unpivot-in-google-sheets/).   
 
-* Click the `+` (Add Sheet) button on the bottom left of the Google Sheet.
-* Name the new sheet "Longer Data".
-* Copy the following nested formula, double click in A1 of the new sheet (so that the cursor is in the formula bar), paste the nested formula, and press enter / return.
+- [ ] Click the `+` (Add Sheet) button on the bottom left of the Google Sheet.
+- [ ] Name the new sheet "Longer Data".
+- [ ] Copy the following nested formula, double click in A1 of the new sheet (so that the cursor is in the formula bar), paste the nested formula, and press enter / return.
 
 
 ```{.default}
@@ -1336,9 +1336,9 @@ After the `SPLIT` part of the formula, for each sample, there will be 7 rows of 
 
 The column names were not brought over. If you wanted to add them:
 
-* Right click the "1" for row 1.
-* Select "+ Insert 1 row above".
-* Enter column header names in the new row.
+- [ ] Right click the "1" for row 1.
+- [ ] Select "+ Insert 1 row above".
+- [ ] Enter column header names in the new row.
 
 </details>
 
@@ -1440,9 +1440,9 @@ As a reminder our goal is to recreate the following figure:
 
 Now we will use the imported data to make a plot like the one in the paper.
 
-* Navigate to the original "ADMIXTURE_ancestry_props" sheet if you are not already there. 
-* Select Columns A-I (the original data we imported).
-* Click the "Insert" menu option, then "Chart".
+- [ ] Navigate to the original "ADMIXTURE_ancestry_props" sheet if you are not already there. 
+- [ ] Select Columns A-I (the original data we imported).
+- [ ] Click the "Insert" menu option, then "Chart".
 
 Google Sheets will guess on what kind of chart you want and add it. It's going to look like a bar graph of sorts with thin, vertical strips of color representing the estimated ancestry proportions. The different colors represent the different ancestry clusters (k1, k2, etc.). Along the x-axis each sample is represented uniquely and labeled with their population (though not every sample is labeled). And there's a white bar in the middle with the sample IDs. 
 
@@ -1450,24 +1450,24 @@ We will explore the "Setup" of this chart and "Customize" its appearance a littl
 
 Double click on the chart and the "Chart editor" panel will be opened on the right-hand side of the screen.
 
-* Notice that the "Chart type" is specified as "Column chart" which is we want. Google Sheets guessed well (mostly). However, we want stacking, and "Stacking" is set to "None" currently. Right now it appears that the white we see in the chart is because it's plotting each cluster for each sample with their own vertical line. With stacking, each bar / vertical line is split into colored segments to show how different sub-categories (the colors) contribute to the overall total. So without stacking, each bar will show some value between 0 and 1 and multiple bars (next to each other) will be needed to show the values for all of the sub-categories within one sample ID. With stacking, only one bar is needed for each sample ID and every bar will span the full 0 to 1 of the axis, with changes in color representing different proportions / values of the different sub-categories.
+- [ ] Notice that the "Chart type" is specified as "Column chart" which is we want. Google Sheets guessed well (mostly). However, we want stacking, and "Stacking" is set to "None" currently. Right now it appears that the white we see in the chart is because it's plotting each cluster for each sample with their own vertical line. With stacking, each bar / vertical line is split into colored segments to show how different sub-categories (the colors) contribute to the overall total. So without stacking, each bar will show some value between 0 and 1 and multiple bars (next to each other) will be needed to show the values for all of the sub-categories within one sample ID. With stacking, only one bar is needed for each sample ID and every bar will span the full 0 to 1 of the axis, with changes in color representing different proportions / values of the different sub-categories.
 
 ```{r echo =FALSE}
 ottrpal::include_slide('https://docs.google.com/presentation/d/1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8/edit?slide=id.g3fa5dc926b3_0_20#slide=id.g3fa5dc926b3_0_20')
 ```
 
-* Switch the "Stacking" selection from "None" to "100%". Now the vertical white stripes are not visible in the chart and the Chart type was automatically updated to "100% stacked column chart". Every sample has a single vertical line where the proportions for each of the ancestry clusters is represented in that vertical line.
-* The X-axis shows "pop" with an additional label for "id". Click the circled "x" next to the "id" label to remove it. Now the chart doesn't have that white bar in the middle with the sample IDs. 
-* If you click the "Aggregate" checkbox, instead of plotting a separate vertical line for each sample, it will aggregate the data for all samples in a given "pop" (by default summing but can switch to averaging) and plot a single bar for each population. While this is cool to see, it's not what the commentary's plot looks like, so don't leave the "Aggregate" option checked.
-* The "Series" section lists k1, k2, k3, k4, k5, k6, and k7 all as their own series.
+- [ ] Switch the "Stacking" selection from "None" to "100%". Now the vertical white stripes are not visible in the chart and the Chart type was automatically updated to "100% stacked column chart". Every sample has a single vertical line where the proportions for each of the ancestry clusters is represented in that vertical line.
+- [ ] The X-axis shows "pop" with an additional label for "id". Click the circled "x" next to the "id" label to remove it. Now the chart doesn't have that white bar in the middle with the sample IDs. 
+- [ ] If you click the "Aggregate" checkbox, instead of plotting a separate vertical line for each sample, it will aggregate the data for all samples in a given "pop" (by default summing but can switch to averaging) and plot a single bar for each population. While this is cool to see, it's not what the commentary's plot looks like, so don't leave the "Aggregate" option checked.
+- [ ] The "Series" section lists k1, k2, k3, k4, k5, k6, and k7 all as their own series.
 
 We can customize the plot to appear closer to the original plot. 
 
-* Click the "Customize" tab of the Chart editor panel.
-* Under "Series", select "k1" from the dropdown.
-* For Fill color, select the plus sign (`+` "add a custom color") and enter #30A9E1 in the "Hex" box.
-* Click the green "OK" button.
-* Using this table to find the appropriate Hex value, repeat the process for the remaining series (k2, k3, k4, k5, k6, and k7).
+- [ ] Click the "Customize" tab of the Chart editor panel.
+- [ ] Under "Series", select "k1" from the dropdown.
+- [ ] For Fill color, select the plus sign (`+` "add a custom color") and enter #30A9E1 in the "Hex" box.
+- [ ] Click the green "OK" button.
+- [ ] Using this table to find the appropriate Hex value, repeat the process for the remaining series (k2, k3, k4, k5, k6, and k7).
 
 | Cluster | Hex |
 | :----   | :-------: |
@@ -1484,25 +1484,26 @@ For the 3 remaining ways that the plot looks different than the commentary plot,
 
 1. The commentary plot has horizontal lines instead of vertical lines. 
 
-* Go back to the "Setup" tab of the "Chart editor".
-* For "Chart type", scroll down to the "Bar" section and select the furthest right option that shows stacked bars the full width of the plot.
-* Back on the Setup tab "Chart type" should say: "100% stacked bar chart".
+- [ ] Go back to the "Setup" tab of the "Chart editor".
+- [ ] For "Chart type", scroll down to the "Bar" section and select the furthest right option that shows stacked bars the full width of the plot.
+- [ ] Back on the Setup tab "Chart type" should say: "100% stacked bar chart".
 
 2. The population order does not match.
 
-* Recreate these graphing steps in the `Testing Sort 2` sheet (from the wrangling section). The population order should match at the end of it.
+- [ ] Recreate these graphing steps in the `Testing Sort 2` sheet (from the wrangling section). The population order should match at the end of it.
 
 3. Populations are named more than once 
 
-* There is nothing we can directly do for this plot to fix the issue. However, we can make a separate plot for each population and later combine them. This is a time consuming and repetitive process. For sake of the example, we will do this twice.
-* Navigate to the `Testing Filter 1` sheet (from the wrangling section). 
-* Create a chart with the data:
-  * Chart type "100% stacked bar chart"
-  * For the Y-axis "pop" within the "Setup" tab of the "Chart editor" panel, click the three dots and "Remove" to remove the population labels.
-  * Update the Series colors in the "Customize" tab
-  * Add "Amhara" under the "Title text" option of the "Chart & axis titles" section of the "Customize" tab.
+There is nothing we can directly do for this plot to fix the issue. However, we can make a separate plot for each population and later combine them. This is a time consuming and repetitive process. For sake of the example, we will do this twice.
 
-* Repeat the filtering process from the Data Wrangling section together with the building the chart process for the "Nama", "Rwandese", and "Han Chinese" populations all separately.
+- [ ] Navigate to the `Testing Filter 1` sheet (from the wrangling section). 
+- [ ] Create a chart with the data:
+  - [ ] Chart type "100% stacked bar chart"
+  - [ ] For the Y-axis "pop" within the "Setup" tab of the "Chart editor" panel, click the three dots and "Remove" to remove the population labels.
+  - [ ] Update the Series colors in the "Customize" tab
+  - [ ] Add "Amhara" under the "Title text" option of the "Chart & axis titles" section of the "Customize" tab.
+
+- [ ] Repeat the filtering process from the Data Wrangling section together with the building the chart process for the "Nama", "Rwandese", and "Han Chinese" populations all separately.
 
 :::{.emphasis_block}
 
@@ -1566,33 +1567,33 @@ We want to find the average proportion of ancestry for each of the clusters for 
 
 ## Google Sheets
 
-* Click the `+` (Add Sheet) button on the bottom left of the Google Sheet.
-* Name the new sheet "Averages".
-* In A1 of the new sheet `Averages`, paste the following formula:
+- [ ] Click the `+` (Add Sheet) button on the bottom left of the Google Sheet.
+- [ ] Name the new sheet "Averages".
+- [ ] In A1 of the new sheet `Averages`, paste the following formula:
 
 ```{.default}
 =QUERY(ADMIXTURE_ancestry_props!A2:I1914, "Select A, AVG(C), AVG(D), AVG(E), AVG(F), AVG(G), AVG(H), AVG(I) WHERE A IS NOT NULL GROUP BY A")
 ```
 
-* In I1 of the sheet "Averages", enter a column name like "Sum"
-* In I2 of the sheet "Averages", paste the following formula:
+- [ ] In I1 of the sheet "Averages", enter a column name like "Sum"
+- [ ] In I2 of the sheet "Averages", paste the following formula:
 
 ```{.default}
 =SUM(B2:H2)
 ```
 
-* Propagate this formula to the other 25 rows in the column, noticing that the row numbers in the first two parts of the formula will increase by one each time (which is good).
-  * Copy/paste or drag
-* Notice that the sums should be 1 or really close to 1 - would at least reasonably round to 1.
+- [ ] Propagate this formula to the other 25 rows in the column, noticing that the row numbers in the first two parts of the formula will increase by one each time (which is good).
+  - [ ] Copy/paste or drag
+- [ ] Notice that the sums should be 1 or really close to 1 - would at least reasonably round to 1.
 
-* In J1 of the sheet "Averages", enter a column name like "Which Max"
-* In J2 of the sheet "Averages", paste the following formula:
+- [ ] In J1 of the sheet "Averages", enter a column name like "Which Max"
+- [ ] In J2 of the sheet "Averages", paste the following formula:
 
 ```{.default}
 =XLOOKUP(MAX(B2:H2), B2:H2, ADMIXTURE_ancestry_props!C$1:I$1)
 ```
 
-* Propagate this formula to the other 25 rows in the column.
+- [ ] Propagate this formula to the other 25 rows in the column.
 
 ## R
 
