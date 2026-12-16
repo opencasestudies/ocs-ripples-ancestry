@@ -313,7 +313,7 @@ Ancestry is a personal understanding of one's genomic heritage - a statement abo
 :::::::
 ::::::::
 
-A [commentary published in the journal Nature](https://www.nature.com/articles/d41586-022-03252-z) addressed the incorrect myth that humans within a group based on physical characteristics like skin and hair color are more genetically similar than humans of a continental population [@Carlson_Henn_Al-Hindi_Ramachandran_2022]. [An earlier paper](https://www.science.org/doi/10.1126/science.1153717) from one of the commentary authors showed that genetic ancestry seemed to correspond to the major 7 continental groups [@Li_etal_2008]. Specifically, based on the samples they had used, the paper appeared to show that the African continental group was one cohesive group with relatively little variation within it. The authors of the more recent commentary wanted to point out that the earlier categorization of groups was related to the limited dataset they had used and a result of the sampling and representation within that specific dataset [@Carlson_Henn_Al-Hindi_Ramachandran_2022]. Using a dataset with a greater number of samples and with more representation within the African continent led to a very different looking plot if everything else in the analysis was done similarly [@Carlson_Henn_Al-Hindi_Ramachandran_2022].
+A [commentary published in the journal Nature](https://www.nature.com/articles/d41586-022-03252-z) addressed the incorrect myth that humans within a group based on physical characteristics like skin and hair color are more genetically similar than humans of a continental population [@Carlson_Henn_Al-Hindi_Ramachandran_2022]. [An earlier paper](https://www.science.org/doi/10.1126/science.1153717) from one of the commentary authors showed that genetic ancestry seemed to correspond to the major 7 continental groups [@Li_etal_2008]. Specifically, based on the samples they had used, the paper appeared to show that the African continental group was one cohesive group with relatively little variation within it and little to no shared variation with populations from outside of Africa. The authors of the more recent commentary wanted to point out that the earlier categorization of groups was related to the limited dataset they had used and a result of the uneven population sampling and representation within that specific dataset [@Carlson_Henn_Al-Hindi_Ramachandran_2022]. Using a dataset with a greater number of samples and with more representation within the African continent led to a very different looking plot if everything else in the analysis was done similarly [@Carlson_Henn_Al-Hindi_Ramachandran_2022].
 
 We will use this [commentary article](https://www.nature.com/articles/d41586-022-03252-z) to motivate the case study. We will show how to reproduce a major figure shown below from this article and learners/instructors have the option of using either Google Sheets or R to perform the analysis and data visualization. 
 
@@ -763,11 +763,49 @@ Tools exist to estimate and control for the relatedness of genomes within sample
 
 ------------------------------------------------------------------------
 
+**ADMIXTURE** is a tool used for ancestry analysis. Typically several separate or independent executions or runs of the tool are used for each dataset. These different runs can be compared to ensure the results are *consistent* or *robust* and the comparisons can be used to pick a representative run whose results are used for downstream analysis and visualization. The authors of the commentary have provided us with the results of a single, representative run for K = 7 clusters.
+
+<details><summary>More details on using the tool ADMIXTURE</summary>
+
+* For each run, inputs to the tool include: 
+  * the genotype/SNP data to be clustered (ancestry proportions to be estimated)
+  * parameter: the number of ancestral groups to use when clustering the data (K)
+  * parameter: a random seed (used so that the run's results are reproducible).
+* ADMIXTURE uses soft assignment rather than rigid assignment meaning that an individual can be assigned to multiple clusters / ancestral groups instead of just one.
+* The tool uses a model with randomness / stochasticity involved, meaning that unless the same random seed is used, different executions of the tool (with otherwise the same parameters) will lead to different results. These results may be similar to other results, but they are unlikely to be the exact same. 
+* Within these many separate executions that are run, at first, the number of clusters (K) may be varied to find the optimal number given the data. Typically, researchers utilize a quantitative approach to find the optimal K: minimize the cross-validation error. 
+* Once a K is chosen, the different executions only vary the random seed that is used. Results are compared to see what clustering pattern is most often observed across runs and then users pick the run with the highest log likelihood among those with that consensus clustering pattern. 
+* The number of iterations used by the model within a single run is either determined by the user who sets a maximum number of iterations to run or when the log likelihood increase between iterations no longer exceeds a specific cutoff. This is explained in [section 2.7 "Termination criteria" of the ADMIXTURE software manual](https://dalexander.github.io/admixture/admixture-manual.pdf).
+
+The Supplementary Material provided by @Li_etal_2008 describes this process (for a similar tool *frappe*) at a high level. @Taylor_Chhetri_Tassia_Biddanda_Yan_Wojcik_Battle_McCoy_2024 also provides a description of this process (using ADMIXTURE) in the Supplementary Information.
+
+</details>
+
+**Inadequate or uneven sampling**: The original study [@Li_etal_2008] (that the commentary [@Carlson_Henn_Al-Hindi_Ramachandran_2022] is referencing) overrepresented populations outside of Africa, which led to a result where African populations appeared to have minimal genetic variation unique to their population and no others (e.g., they clustered away from individuals from populations outside of Africa), while non-African populations were split into fine-grained subgroups or clusters. In this way, non-African populations appear to have greater genetic diversity. In reality, African populations have been observed to have the highest genetic diversity because scientific research suggests all modern populations migrated out of Africa and so African populations have had the greatest amount of time to accumulate genetic changes. This reality was instead obscured due to the even sampling. The commentary [@Carlson_Henn_Al-Hindi_Ramachandran_2022] still utilizes an imbalanced sampling approach, but in the opposite direction where populations outside of Africa are now underrepresented. Visualizing this data leads to the same effect of the original visualization but for the opposite population: producing an imbalanced result with certain populations outside of Africa appearing to have little variation and largely (but not completely) clustering separately. 
+
+The commentary [@Carlson_Henn_Al-Hindi_Ramachandran_2022] notes that ideally 
+
+> all populations would be represented equally.
+
+Studies such as @Taylor_Chhetri_Tassia_Biddanda_Yan_Wojcik_Battle_McCoy_2024 use a more even sampling approach, providing gene expression data as a resource for other researchers.  
+
+**How deeply you categorize groups** may influence results. Considering broad groups may obscure patterns true for distinct subgroups. Here is an [example looking at the rates of youth (ages 16 - 24) who are not working or enrolled in school ](https://www.opencasestudies.org/ocs-bp-youth-disconnection/) where if we take an average of all Asian US subgroups, we see that the result is lower than the US average, but when we divide further, we see that the [Hmong group](https://en.wikipedia.org/wiki/Hmong_people) specifically has much higher rates. This is discussed within the context of ancestry by @Rosenberg_Pritchard_Weber_Cann_Kidd_Zhivotovsky_Feldman_2002 and @Lawson_vanDorp_Falush_2018. @Rosenberg_Pritchard_Weber_Cann_Kidd_Zhivotovsky_Feldman_2002 describes it in this way:
+
+> Each increase in K split one of the clusters obtained with the previous value [of K].
+
+By using the same number of clusters/K in their commentary, @Carlson_Henn_Al-Hindi_Ramachandran_2022 is showing that uneven sampling was the driving issue for @Li_etal_2008, rather than the choice of K.
+
+Note that clusters are determined by the algorithm based on how to best describe the variability / relatedness within the dataset. You, the researcher, are then assigning identities to those clusters based on self-reported ancestry or other demographic information, metadata, or any inferred ancestry available for the data.
+
+**Self-reported ancestry** impacts how we label and interpret the clusters that ADMIXTURE or other clustering programs produce. Given that self-reported ancestry is defined socially and somewhat subjectively, this can have unexpected impacts on how we use ancestry to understand patterns related to disease and other public health topics.
+
 ***
 
 # **Ethical Considerations**
 
 ------------------------------------------------------------------------
+
+Ancestry research is complex and often misunderstood or used as evidence in substantiating myths. 
 
 ***
 
