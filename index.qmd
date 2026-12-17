@@ -902,13 +902,23 @@ First, let's explore some clustering activities to better understand what cluste
 
 ## Google Sheets
 
-avocado move instructions for creating a new Google Sheet here?
+Navigate to [your Google Drive home](https://drive.google.com/drive/u/0/home) and create a new Google Sheet.
+
+- [ ] Click the `+ New` button in the top left.
+- [ ] Select `Google Sheets` from the dropdown list.
+- [ ] Confirm that this has opened a blank, "Untitled spreadsheet".
+- [ ] Rename the Google sheet something relevant like `Ancestry data` by clicking the "Untitled spreadsheet" name in the top left, selecting the words, and replacing them with your new title.
 
 Formulas and menu options are the primary way that you work with data in Google Sheets. (Formulas will be explained more later.) We do not need to install any adds-on or extensions. We will only be using formulas or menu options that are automatically available in Google Sheets.
 
 ## R
 
-avocado Instructions for creating a new Rmd or Qmd file
+
+- [ ] Within RStudio, [create a new Quarto cocument](https://quarto.org/docs/computations/r.html#creating-documents).
+  - [ ] [Install the `rmarkdown` package first, if you need it](https://quarto.org/docs/computations/r.html#installation)
+  - [ ] Title it something like `Ancestry data`.
+  - [ ] Click the "Create" button on the bottom right.
+- [ ] Review how to work with [code blocks in a Quarto document](https://quarto.org/docs/computations/r.html#code-blocks)
 
 Functions are the primary way that you work with data in R. A group of related functions are packaged together into "packages". While R provides many core packages that are automatically available when using R (including R in RStudio), additional helpful packages are often needed or preferred by R users. These packages need to be installed (once) and loaded (every new R session). The `library()` function is used to load a specific package. For example, we would load the package `ggplot2` for plotting using `library(ggplot2)`.
 
@@ -919,7 +929,6 @@ library(here)
 library(readr)
 library(dplyr)
 library(tidyr)
-#library(DT)
 install.packages("xadmix", repos = "https://cloud.r-project.org")
 library(xadmix)
 library(ggplot2)
@@ -939,7 +948,13 @@ You may need to install several of these R packages.
 
 <details><summary>Instructions for installing these R packages</summary>
 
-Avocado add these instructions.
+You can use this command to install a package only if it's not already installed (replacing "packageName" with the package name):
+
+```{r, eval = FALSE}
+if (!requireNamespace("packageName", quietly = TRUE)) {
+  install.packages("packageName")
+}
+```
 
 </details>
 
@@ -947,10 +962,10 @@ Avocado add these instructions.
 |-------------------------------|----------------------------------------|
 | [here](https://github.com/jennybc/here_here){target="_blank"} | to easily load and save data |
 | [readr](https://readr.tidyverse.org/){target="_blank"} | to import data files |
-| [dplyr](https://dplyr.tidyverse.org/){target="_blank"} | to manipulate data |
-| [tidyr]() | to manipulate data |
+| [dplyr](https://dplyr.tidyverse.org/){target="_blank"} | to work with data (the contents); also provides the `%>%` (pipe) to string functions together |
+| [tidyr](https://tidyr.tidyverse.org/){target="_blank"} | to work with data (the shape or structure) |
 | [xadmix](https://cran.r-project.org/web/packages/xadmix/index.html){target="_blank"} | to create an admixture stacked bar chart |
-| [ggplot2]() | to visualize data |
+| [ggplot2](https://ggplot2.tidyverse.org){target="_blank"} | to visualize data |
 | [patchwork](https://patchwork.data-imaginist.com/){target="_blank"} | to combine plots |
 | [ggforce](https://ggforce.data-imaginist.com/){target="_blank"} | to extend the plotting capabilities of ggplot2 |
 
@@ -968,14 +983,7 @@ The first time we use a function, we will use the `::` to indicate which package
 
 ## Google Sheets
 
-First, navigate to [your Google Drive home](https://drive.google.com/drive/u/0/home) and create a new Google Sheet.
-
-  * Click the `+ New` button in the top left.
-  * Select `Google Sheets` from the dropdown list.
-  * This will open a blank, "Untitled spreadsheet".
-  * Rename the Google sheet something relevant like `Ancestry data` by clicking the "Untitled spreadsheet" name in the top left, selecting the words, and replacing them with your new title.
-
-Next, download the data file with estimated ancestry proportions for each sample with this link: [https://github.com/opencasestudies/ocs-ripples-ancestry/raw/refs/heads/main/data/wrangled/ADMIXTURE_ancestry_props.txt](https://github.com/opencasestudies/ocs-ripples-ancestry/raw/refs/heads/main/data/wrangled/ADMIXTURE_ancestry_props.txt)
+Download the data file with estimated ancestry proportions for each sample with this link: [https://github.com/opencasestudies/ocs-ripples-ancestry/raw/refs/heads/main/data/wrangled/ADMIXTURE_ancestry_props.txt](https://github.com/opencasestudies/ocs-ripples-ancestry/raw/refs/heads/main/data/wrangled/ADMIXTURE_ancestry_props.txt)
 
   * Note that this file is named `ADMIXTURE_ancestry_props.txt`.
   * Note where this file downloaded on your computer. (Is it in your `Downloads` folder?) You will need to know in order to import it into Google Sheets
