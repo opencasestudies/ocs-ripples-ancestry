@@ -1291,7 +1291,7 @@ ottrpal::include_slide("https://docs.google.com/presentation/d/1fmPgoGk8KCZvRQx9
 
 ::: {.emphasis_block}
 
-Mutating or substituting values was important for changing the appearance of the population labels when working with the data in R.
+Mutating or substituting values is important for changing the appearance of the population labels when working with the data in R. However, this step has been handled for learners already when working with the data in Google Sheets.
 
 :::
 
