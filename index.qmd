@@ -980,7 +980,7 @@ ancestry_props <- readr::read_table(here("data/raw/ancestry_props.Q"))
 
 Typically `.Q` files don't container headers/column names because the population genetics software doesn't expect/use column names. Therefore, if this were a typical `.Q` file, when reading in the data, we would need to ensure that we specify the names of the headers/column names so that the first row of data is included within the data itself, and not treated as a header. However, column names have been added to this file for you already.
 
-Typical import might be slightly more complicated than what you just did and would look like this:
+Usually import might be slightly more complicated than what you just did and would look like this:
 
 ```{R, eval = FALSE}
 ancestry_props <-
