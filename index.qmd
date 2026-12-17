@@ -1108,7 +1108,9 @@ Use `=COUNTA(UNIQUE(A:A))` and that will return the number of unique populations
 
 The **wrangling steps that are being performed in the R version of this case study have already been done for the dataset that was imported into Google Sheets**. However, we will discuss the options you have for performing those sorts of wrangling steps in Google Sheets. 
 
-If you want to try any of the suggestions here just to play around with the concepts, click the downward facing arrow next to the Google Sheet name `ADMIXTURE_ancestry_props` on the bottom banner and click "Duplicate". You can treat the new "Copy of ADMIXTURE_ancestry_props" like a sandbox where you can test some of the data wrangling capabilities of Google Sheets.
+- [ ] Click the downward facing arrow next to the Google Sheet name `ADMIXTURE_ancestry_props` on the bottom banner and click "Duplicate". 
+
+You can treat the new "Copy of ADMIXTURE_ancestry_props" like a sandbox where you can test or play around with some of the data wrangling capabilities of Google Sheets.
 
 ```{r, echo = FALSE}
 ottrpal::include_slide("https://docs.google.com/presentation/d/1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8/edit?slide=id.g3fa5dc926b3_0_104#slide=id.g3fa5dc926b3_0_104")
