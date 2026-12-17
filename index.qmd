@@ -1456,6 +1456,13 @@ head(ancestry_props)
 distinct(ancestry_props, pop) 
 ```
 
+- [ ] This shows only some of the names, and we can see that there are 29 values, so let's add a print statement to show more.
+
+```{r}
+distinct(ancestry_props, pop) %>% print(n = 29)
+```
+
+
 We want the names of our populations to match that of the paper, we know from the authors what some of these abbreviations stand for and we can tell that some are just slightly different like `Egyptians` vs `Egyptian`. Here we will modify the pop column (also known as variable) to reflect the full name. 
 
 This is really powerful because instead of going in and replacing every value where these occurred by hand, we can do it very quickly in R and we have a record of how we changed the data.
