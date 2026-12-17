@@ -513,7 +513,7 @@ Researchers know the order of the DNA bases in a genome thanks to a technology c
 
 Genomic data is produced from sequencing -- either sequencing of a person's DNA or a person's RNA. Genomic data records the bases (e.g., A, C, G, T) that are observed in the order that they occur.
 
-<details><summary>For deeper detail on DNA and RNA sequencing</summmary>
+<details><summary>For deeper detail on DNA and RNA sequencing</summary>
 
 {{< video https://www.youtube.com/watch?v=1jQmQBWjnuU >}}
 
