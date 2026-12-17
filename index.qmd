@@ -225,7 +225,9 @@ All images:
 
 ## Instructions
 
-Instructions will appear in yellow tabs throughout the case study.
+Instructions will appear in yellow tabs throughout the case study. 
+
+- [ ] Each instruction will have a checkbox at the beginning of the line (like this line) that you can click to check that you have completed that action. However, checkmarks won't persist across sessions (e.g., any checkmarks you've added to indicate that you've finished an instruction will no longer be there if you close the tab and reopen it later).
 ::::
 
 ::::{.definition_box}
