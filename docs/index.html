@@ -201,17 +201,25 @@ gtag('config', 'GTM-WPPFXSPS', { 'anonymize_ip': true});
   </ul></li>
   <li><a href="#context" id="toc-context" class="nav-link" data-scroll-target="#context"><strong>Context</strong></a>
   <ul class="collapse">
+  <li><a href="#understanding-human-genetic-variation" id="toc-understanding-human-genetic-variation" class="nav-link" data-scroll-target="#understanding-human-genetic-variation">Understanding human genetic variation</a>
+  <ul class="collapse">
   <li><a href="#what-is-the-human-genome" id="toc-what-is-the-human-genome" class="nav-link" data-scroll-target="#what-is-the-human-genome">What is the human genome?</a></li>
+  <li><a href="#how-do-we-know-what-dna-is-in-a-persons-genome" id="toc-how-do-we-know-what-dna-is-in-a-persons-genome" class="nav-link" data-scroll-target="#how-do-we-know-what-dna-is-in-a-persons-genome">How do we know what DNA is in a person’s genome?</a></li>
   <li><a href="#what-is-genomic-variation" id="toc-what-is-genomic-variation" class="nav-link" data-scroll-target="#what-is-genomic-variation">What is genomic variation?</a></li>
   <li><a href="#how-do-nucleotide-changes-happen" id="toc-how-do-nucleotide-changes-happen" class="nav-link" data-scroll-target="#how-do-nucleotide-changes-happen">How do nucleotide changes happen?</a></li>
   <li><a href="#why-should-we-care-about-human-genomic-variation" id="toc-why-should-we-care-about-human-genomic-variation" class="nav-link" data-scroll-target="#why-should-we-care-about-human-genomic-variation">Why should we care about human genomic variation?</a></li>
   <li><a href="#why-do-genetic-changes-sometimes-persist-in-populations" id="toc-why-do-genetic-changes-sometimes-persist-in-populations" class="nav-link" data-scroll-target="#why-do-genetic-changes-sometimes-persist-in-populations">Why do genetic changes sometimes persist in populations?</a></li>
+  <li><a href="#summary-1" id="toc-summary-1" class="nav-link" data-scroll-target="#summary-1">Summary</a></li>
+  </ul></li>
+  <li><a href="#applications-of-genomic-data-to-ancestry" id="toc-applications-of-genomic-data-to-ancestry" class="nav-link" data-scroll-target="#applications-of-genomic-data-to-ancestry">Applications of genomic data to ancestry</a>
+  <ul class="collapse">
   <li><a href="#how-can-we-describe-or-quantify-ancestry" id="toc-how-can-we-describe-or-quantify-ancestry" class="nav-link" data-scroll-target="#how-can-we-describe-or-quantify-ancestry">How can we describe or quantify ancestry?</a></li>
   <li><a href="#how-ancestry-is-used-in-research" id="toc-how-ancestry-is-used-in-research" class="nav-link" data-scroll-target="#how-ancestry-is-used-in-research">How ancestry is used in research</a></li>
   <li><a href="#how-do-you-group-humans" id="toc-how-do-you-group-humans" class="nav-link" data-scroll-target="#how-do-you-group-humans">How do you group humans?</a></li>
   <li><a href="#clustering" id="toc-clustering" class="nav-link" data-scroll-target="#clustering">Clustering</a></li>
   <li><a href="#what-is-the-human-population-structure" id="toc-what-is-the-human-population-structure" class="nav-link" data-scroll-target="#what-is-the-human-population-structure">What is the human population structure?</a></li>
   <li><a href="#can-we-use-ancestry-as-a-proxy-in-medical-care" id="toc-can-we-use-ancestry-as-a-proxy-in-medical-care" class="nav-link" data-scroll-target="#can-we-use-ancestry-as-a-proxy-in-medical-care">Can we use ancestry as a proxy in medical care?</a></li>
+  </ul></li>
   <li><a href="#what-does-this-all-mean" id="toc-what-does-this-all-mean" class="nav-link" data-scroll-target="#what-does-this-all-mean">What does this all mean?</a></li>
   </ul></li>
   <li><a href="#limitations" id="toc-limitations" class="nav-link" data-scroll-target="#limitations"><strong>Limitations</strong></a></li>
@@ -222,7 +230,7 @@ gtag('config', 'GTM-WPPFXSPS', { 'anonymize_ip': true});
   <li><a href="#data-wrangling" id="toc-data-wrangling" class="nav-link" data-scroll-target="#data-wrangling"><strong>Data Wrangling</strong></a></li>
   <li><a href="#data-visualization" id="toc-data-visualization" class="nav-link" data-scroll-target="#data-visualization"><strong>Data Visualization</strong></a></li>
   <li><a href="#data-analysis" id="toc-data-analysis" class="nav-link" data-scroll-target="#data-analysis"><strong>Data Analysis</strong></a></li>
-  <li><a href="#summary-1" id="toc-summary-1" class="nav-link" data-scroll-target="#summary-1"><strong>Summary</strong></a>
+  <li><a href="#summary-2" id="toc-summary-2" class="nav-link" data-scroll-target="#summary-2"><strong>Summary</strong></a>
   <ul class="collapse">
   <li><a href="#synopsis" id="toc-synopsis" class="nav-link" data-scroll-target="#synopsis"><strong>Synopsis</strong></a></li>
   <li><a href="#summary-plot" id="toc-summary-plot" class="nav-link" data-scroll-target="#summary-plot"><strong>Summary Plot</strong></a></li>
@@ -428,7 +436,7 @@ Author information
 <h2 class="anchored" data-anchor-id="how-to-use-this-case-study">How to Use This Case Study</h2>
 <div style="border: 4px solid black; padding: 1em;">
 <p>The purpose of this collection of case studies is to provide experiential guides that demonstrate the process and decision-making involved in working with real data (or use of a data science best practice).</p>
-<p><strong>Estimated Reading Time: </strong> 84 minutes (Allow additional time to follow along and perform the activities.)</p>
+<p><strong>Estimated Reading Time: </strong> 85 minutes (Allow additional time to follow along and perform the activities.)</p>
 <details>
 <summary>
 <strong>How is this calculated?</strong>
@@ -816,8 +824,11 @@ Objectives Map: Where It Is Covered
 <section id="context" class="level1">
 <h1><strong>Context</strong></h1>
 <hr>
-<section id="what-is-the-human-genome" class="level2">
-<h2 class="anchored" data-anchor-id="what-is-the-human-genome">What is the human genome?</h2>
+<section id="understanding-human-genetic-variation" class="level2">
+<h2 class="anchored" data-anchor-id="understanding-human-genetic-variation">Understanding human genetic variation</h2>
+<p>In these sections we will discuss what the human genome is, how people have genetic similarities and differences, and how genomic data shows what human variation (these differences) looks like.</p>
+<section id="what-is-the-human-genome" class="level3">
+<h3 class="anchored" data-anchor-id="what-is-the-human-genome">What is the human genome?</h3>
 <p>The human <button class="glossary"><span class="def">All of an individual’s DNA</span>genome</button> (all of an individual’s <button class="glossary"><span class="def">Double stranded helix …</span>DNA</button>) is made of stretches of <button class="glossary"><span class="def">The basic building blocks of DNA with 3 components: a nitrogen containing base - Adenine (A), Cytosine (C), Guanine (G), or Thymine (T) + a five-carbon sugar + and a phosphate group</span>nucleotides (with bases A,C,G,T)</button>. The nucleotides ultimately encode for <button class="glossary"><span class="def">Proteins are essential for all living organisms, performing important tasks in the cell. They are important for immune responses, structural support, information transmission, and powering movement. Proteins are complex molecules comprised of a chain of amino acids. The sequence and identity of amino acids impact how a protein folds into its 3D structure and there many different possible structures. Proteins are the result of translation (DNA –&gt; RNA –&gt; Protein).</span>protein</button> products that function in the body in important ways. Proteins include enzymes like amylase to break down food, peptide hormones such as insulin to regulate blood sugar, and structural proteins such as keratin in skin and nails. An individual’s genome encodes all the proteins they need for their body to function normally.</p>
 <div class="cell">
 <div class="cell-output-display">
@@ -826,6 +837,14 @@ Objectives Map: Where It Is Covered
 <p><a href="index_files/figure-html//1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8_p.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2"><img src="index_files/figure-html//1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8_p.png" class="img-fluid figure-img" style="width:100.0%"></a></p>
 </figure>
 </div>
+</div>
+</div>
+<div class="notice">
+<div class="notice_header">
+<p>Note</p>
+</div>
+<div class="inner_block">
+<p>The terms “nucleotide” and “base” are often used interchangeably since the base is a part of the nucleotide.</p>
 </div>
 </div>
 <p>The Central Dogma is a theory describing how genetic information is stored and how it flows. DNA stores genetic information within the genome. DNA produces <button class="glossary"><span class="def">Single stranded … RNA is the result of transcription (DNA –&gt; RNA)</span>RNA</button> through a process called <button class="glossary"><span class="def">The process by which RNA is produced from DNA.</span>transcription</button>. Specific regions of the genome called <button class="glossary"><span class="def">Elements of DNA that are transcribed into RNA. They …</span>genes</button> are transcribed into RNA molecules. RNA produces proteins through a process called <button class="glossary"><span class="def">The process by which protein is produced from RNA.</span>translation</button>.</p>
@@ -838,22 +857,6 @@ Objectives Map: Where It Is Covered
 </div>
 </div>
 </div>
-<p>The human genome is diploid meaning that it has two copies of each of the 23 distinct <button class="glossary"><span class="def">DNA that is compactly stored by being wound around histone proteins. Found in the nucleus of the cell. Humans have 23 pairs of chromosomes.</span>chromosomes</button> (1, 2, 3, …, 21, 22, sex chromosome / X or Y) for a total of 46 chromosomes. The copies are not identical because they are inherited from different parents – one from each. These chromosomes are housed in the nucleus of the cell. Chromosomes have DNA wound around specialized proteins called histones forming dense coils to compactly store the genomic information. Some regions of the chromosome are more tightly wound than others. DNA replication and transcription occur in the loosely wound/more accessible regions <span class="citation" data-cites="Pathak_Bordoni_2026">(<a href="#ref-Pathak_Bordoni_2026" role="doc-biblioref">Pathak and Bordoni 2026</a>)</span>.</p>
-<p>Recent work from the T2T project <span class="citation" data-cites="Nurk_etal_2022">(<a href="#ref-Nurk_etal_2022" role="doc-biblioref">Nurk et al. 2022</a>)</span> completely sequenced the Human Genome and reported that</p>
-<div class="notice">
-<div class="notice_header">
-<p>Note</p>
-</div>
-<div class="inner_block">
-<p>The terms “nucleotide” and “base” are often used interchangeably since the base is a part of the nucleotide.</p>
-</div>
-</div>
-<ul>
-<li>it is 3.055 billion–base pairs or nucleotides in length.</li>
-<li>there are 63,494 genes in the human genome (only 19,969 of which code for proteins).</li>
-<li>53.94% of the genome is made up of repetitive DNA.</li>
-</ul>
-<p>Much of the human genome contains non-coding DNA instead of genes. This isn’t to say that the DNA in these non-coding regions is doing nothing. Structural elements such as telomeres (which protect the end of chromosomes) are part of the non-coding regions. Regulatory elements are part of these non-coding regions as well. While they are not included in eventual protein products, they regulate when and how much RNA is produced in transcription.</p>
 <p>See the expandable section below for further resources to review the Central Dogma.</p>
 <details>
 <summary>
@@ -869,10 +872,43 @@ Further Resources for the Central Dogma
 </div>
 </div>
 </details>
+<details>
+<summary>
+More information about the genome
+</summary>
+<p>The human genome is diploid meaning that it has two copies of each of the 23 distinct <button class="glossary"><span class="def">DNA that is compactly stored by being wound around histone proteins. Found in the nucleus of the cell. Humans have 23 pairs of chromosomes.</span>chromosomes</button> (1, 2, 3, …, 21, 22, sex chromosome / X or Y) for a total of 46 chromosomes. The copies are not identical because they are inherited from different parents – one from each. These chromosomes are housed in the nucleus of the cell. Chromosomes have DNA wound around specialized proteins called histones forming dense coils to compactly store the genomic information. Some regions of the chromosome are more tightly wound than others. DNA replication and transcription occur in the loosely wound/more accessible regions <span class="citation" data-cites="Pathak_Bordoni_2026">(<a href="#ref-Pathak_Bordoni_2026" role="doc-biblioref">Pathak and Bordoni 2026</a>)</span>.</p>
+<p>Recent work from the T2T project <span class="citation" data-cites="Nurk_etal_2022">(<a href="#ref-Nurk_etal_2022" role="doc-biblioref">Nurk et al. 2022</a>)</span> completely sequenced the Human Genome and reported that</p>
+<ul>
+<li>it is 3.055 billion–base pairs or nucleotides in length.</li>
+<li>there are 63,494 genes in the human genome (only 19,969 of which code for proteins).</li>
+<li>53.94% of the genome is made up of repetitive DNA.</li>
+</ul>
+<p>Much of the human genome contains non-coding DNA instead of genes. This isn’t to say that the DNA in these non-coding regions is doing nothing. Structural elements such as telomeres (which protect the end of chromosomes) are part of the non-coding regions. Regulatory elements are part of these non-coding regions as well. While they are not included in eventual protein products, they regulate when and how much RNA is produced in transcription.</p>
+</details>
 </section>
-<section id="what-is-genomic-variation" class="level2">
-<h2 class="anchored" data-anchor-id="what-is-genomic-variation">What is genomic variation?</h2>
+<section id="how-do-we-know-what-dna-is-in-a-persons-genome" class="level3">
+<h3 class="anchored" data-anchor-id="how-do-we-know-what-dna-is-in-a-persons-genome">How do we know what DNA is in a person’s genome?</h3>
+<p>Researchers know the order of the DNA bases in a genome thanks to a technology called “sequencing.”</p>
+<div class="quarto-video ratio ratio-16x9"><iframe data-external="1" src="https://www.youtube.com/embed/MvuYATh7Y74" title="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen=""></iframe></div>
+<p>Genomic data is produced from sequencing – either sequencing of a person’s DNA or a person’s RNA. Genomic data records the bases (e.g., A, C, G, T) that are observed in the order that they occur.</p>
+<details>
+<summary>
+For deeper detail on DNA and RNA sequencing
+</summary>
+<div class="quarto-video ratio ratio-16x9"><iframe data-external="1" src="https://www.youtube.com/embed/1jQmQBWjnuU" title="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen=""></iframe></div>
+</details>
+</section>
+<section id="what-is-genomic-variation" class="level3">
+<h3 class="anchored" data-anchor-id="what-is-genomic-variation">What is genomic variation?</h3>
 <p>Most of a person’s genome is the same as another person’s. All humans need the same proteins to function. But very small parts of our genome, especially in the areas that do not code for proteins, can vary across individuals. This genomic variation is caused by changes in the nucleotide sequences that can cause differences in how a protein functions or the amount of protein created. Some variations can change the function of a protein so severely that it stops doing its intended function, while others can increase or decrease the amount of protein that is produced.</p>
+<div class="notice">
+<div class="notice_header">
+<p>Note</p>
+</div>
+<div class="inner_block">
+<p>We can identify areas of variation by comparing one genome (e.g., the genomic data from sequencing) to another.</p>
+</div>
+</div>
 <p>These variations in a genome are caused by mutations. Mutations are any changes in the DNA or nucleotides that make up the genome.</p>
 <div class="notice">
 <div class="notice_header">
@@ -882,7 +918,12 @@ Further Resources for the Central Dogma
 <p>Mutation is just a term for any change to the DNA. Not all mutations are deleterious or bad. Many have no impact at all and some can be beneficial.</p>
 </div>
 </div>
-<p>These variations can be caused by a change of a single nucleotide (“point mutations”) or changes involving more than one nucleotide. An example of a single nucleotide change would be changing a base from C → T or adding or removing a single nucleotide (pronounced “snip”).</p>
+<p>These variations can be caused by a change of a single nucleotide (“point mutations”) or changes involving more than one nucleotide. Examples of a single nucleotide change include</p>
+<ul>
+<li>changing a base from C → T</li>
+<li>adding a single nucleotide</li>
+<li>removing a single nucleotide</li>
+</ul>
 <div class="cell">
 <div class="cell-output-display">
 <div>
@@ -901,6 +942,10 @@ Further Resources for the Central Dogma
 <p>A population is a group of people. They may live in the same place or area. In research, the term is used to describe a group of people who will be impacted by the research or who were used to collect data (e.g., sample from) for the research.</p>
 </div>
 </div>
+<details>
+<summary>
+More complex mutations
+</summary>
 <p>Sometimes mutations involve more than one nucleotide. An example of a mutation involving more than one nucleotide would be if a chunk of DNA, like ACCGT, were to be repeated and become ACCGTACCGT (such changes with more than 50 nucleotides are called <strong>structural variants</strong>). Some large structural changes (like the Translocation shown in the figure below) may even occur across multiple chromosomes (inter-chromosomal) rather than being within a single chromosome (intra-chromosomal).</p>
 <div class="cell">
 <div class="cell-output-display">
@@ -911,9 +956,10 @@ Further Resources for the Central Dogma
 </div>
 </div>
 </div>
+</details>
 </section>
-<section id="how-do-nucleotide-changes-happen" class="level2">
-<h2 class="anchored" data-anchor-id="how-do-nucleotide-changes-happen">How do nucleotide changes happen?</h2>
+<section id="how-do-nucleotide-changes-happen" class="level3">
+<h3 class="anchored" data-anchor-id="how-do-nucleotide-changes-happen">How do nucleotide changes happen?</h3>
 <p>Variation can be introduced into the genome through <em>mutation</em> or <em>recombination</em> during <em>meiosis</em>. Mutations may occur due to errors during the <em>replication</em> of genomic material during cell division, imperfect repair mechanisms not catching mistakes, environmental factors or <em>mutagens</em> that damage genomic material (e.g., high-energy radiation or certain chemicals or viruses), or spontaneous/random changes.</p>
 <div class="definition_box">
 <div class="definition_box_header">
@@ -960,11 +1006,24 @@ More details about dotplots
 </div>
 </details>
 </section>
-<section id="why-should-we-care-about-human-genomic-variation" class="level2">
-<h2 class="anchored" data-anchor-id="why-should-we-care-about-human-genomic-variation">Why should we care about human genomic variation?</h2>
-<p>Especially if there’s so much similarity, why should we care about human genomic variation? Not all variations or mutations have an impact. Some variations can be “functional” and lead to changes not just in the genome, but also in the <em>proteins</em> that are <em>translated</em> from the genetic material. However, not all variation is “functional”; some changes don’t impact the proteins that are translated from the genetic material. (See silent mutations below).</p>
-<p>Functional changes, on the other hand, may impact how much of a protein is made, the protein structure, and therefore its eventual role in the <em>cell</em>, or where and when the protein is expressed due to changes in parts of the genome that help regulate gene transcription. Certain diseases may be caused or worsened by genetic variation. Cancer is a common example of this, where genes that control cell growth, division, or scheduled cell death are mutated, and their proteins do not function properly to control the cell cycle, leading to uncontrolled cell growth that develops into tumors.</p>
-<p>For other diseases, a protein may not be expressed at the correct levels or the protein may be folded incorrectly because of its mutated structure, leading to inefficiencies in or the inability of the protein to perform its function(s). This is the case in the mutation that leads to sickle-cell anemia and changes in the hemoglobin protein. To protect against this, there are biological redundancies that act as a safety net. These create backup systems that can mitigate issues by compensating for or taking the place of nonfunctional components. But even with redundancies and safety nets, mutations can lead to small changes with major consequences.</p>
+<section id="why-should-we-care-about-human-genomic-variation" class="level3">
+<h3 class="anchored" data-anchor-id="why-should-we-care-about-human-genomic-variation">Why should we care about human genomic variation?</h3>
+<p>Especially if there’s so much similarity, why should we care about human genomic variation? Not all variations or mutations have an impact, specifically they don’t impact or change the proteins that are translated from the genetic material / DNA (see the expandable section below for information on silent mutations). However, some variations can be “functional” and lead to changes not just in the genome, but also in the <em>proteins</em> that are <em>translated</em> from the genetic material.</p>
+<p>Functional changes may impact:</p>
+<ul>
+<li>how much of a protein is made</li>
+<li>the protein structure, and therefore its eventual role in the <em>cell</em></li>
+<li>where and when the protein is expressed due to changes in parts of the genome that help regulate gene transcription.</li>
+</ul>
+<p>Certain diseases may be caused or worsened by genetic variation and the impacts it has on proteins in the cell.</p>
+<p>Cancer is a common example of this, where genes that control cell growth, division, or scheduled cell death are mutated, and their proteins do not function properly to control the cell cycle, leading to uncontrolled cell growth that develops into tumors.</p>
+<p>For other diseases, a protein may not be expressed at the correct levels or the protein may be folded incorrectly because of its mutated structure, leading to inefficiencies in or the inability of the protein to perform its function(s). This is the case in the mutation that leads to sickle-cell anemia and changes in the hemoglobin protein.</p>
+<details>
+<summary>
+Redundancies in the genome to protect against issues
+</summary>
+<p>To protect against diseases due to functional changes, there are biological redundancies that act as a safety net. These create backup systems that can mitigate issues by compensating for or taking the place of nonfunctional components. But even with redundancies and safety nets, mutations can lead to small changes with major consequences.</p>
+</details>
 <div class="notice">
 <div class="notice_header">
 <p>Helpful Resource</p>
@@ -1070,19 +1129,21 @@ Different types of (single-nucleotide) mutations
 </div>
 </div>
 </details>
-<details>
-<summary>
-How is a person’s genetic variation found and recorded?
-</summary>
-<p>Mention sequencing and VCF files here.</p>
-</details>
 </section>
-<section id="why-do-genetic-changes-sometimes-persist-in-populations" class="level2">
-<h2 class="anchored" data-anchor-id="why-do-genetic-changes-sometimes-persist-in-populations">Why do genetic changes sometimes persist in populations?</h2>
+<section id="why-do-genetic-changes-sometimes-persist-in-populations" class="level3">
+<h3 class="anchored" data-anchor-id="why-do-genetic-changes-sometimes-persist-in-populations">Why do genetic changes sometimes persist in populations?</h3>
 <p>Genetic variation is considered necessary for survival. Scientists hypothesize that species are under various selective pressures to adapt and retain genetic changes that allow them to survive and reproduce, especially when competing with other species (e.g., predators vs prey, virus-host interactions, etc.) Given this, heritable variation (e.g., recombination during meiosis or germline mutations that are passed from generation to generation) can be beneficial by allowing for the selection of advantageous traits for adaptation leading to better survival. In other words, evolution depends upon the random accidents and mistakes that are mutations being maintained within a population because the changes can be advantageous (advantageous because they confer a survival advantage).</p>
 </section>
-<section id="how-can-we-describe-or-quantify-ancestry" class="level2">
-<h2 class="anchored" data-anchor-id="how-can-we-describe-or-quantify-ancestry">How can we describe or quantify ancestry?</h2>
+<section id="summary-1" class="level3">
+<h3 class="anchored" data-anchor-id="summary-1">Summary</h3>
+<div class="quarto-video ratio ratio-16x9"><iframe data-external="1" src="https://www.youtube.com/embed/-LK5lZnpC-4" title="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen=""></iframe></div>
+</section>
+</section>
+<section id="applications-of-genomic-data-to-ancestry" class="level2">
+<h2 class="anchored" data-anchor-id="applications-of-genomic-data-to-ancestry">Applications of genomic data to ancestry</h2>
+<p>In these sections we will discuss the application of genomic data to studying ancestry. Specifically, we will consider how to describe or quantify ancestry, grouping of populations, how ancestry is used in research, and the patterns of genetic variation that we would expect to observe across populations.</p>
+<section id="how-can-we-describe-or-quantify-ancestry" class="level3">
+<h3 class="anchored" data-anchor-id="how-can-we-describe-or-quantify-ancestry">How can we describe or quantify ancestry?</h3>
 <p>Every human inherited genomic material from two individuals, and each of those individuals inherited genomic material from two other individuals, continuing backwards through their family history. If we go back far enough, we also find shared or common ancestors with other species. If we consider two humans, we won’t have to go very far back to find a common ancestor, but comparing a human with an organism from another species, we will have to go further back in time to find a common ancestor.</p>
 <div class="definition_box">
 <div class="definition_box_header">
@@ -1103,8 +1164,8 @@ How is a person’s genetic variation found and recorded?
 </div>
 </div>
 </section>
-<section id="how-ancestry-is-used-in-research" class="level2">
-<h2 class="anchored" data-anchor-id="how-ancestry-is-used-in-research">How ancestry is used in research</h2>
+<section id="how-ancestry-is-used-in-research" class="level3">
+<h3 class="anchored" data-anchor-id="how-ancestry-is-used-in-research">How ancestry is used in research</h3>
 <p>When thinking about ancestry, we often think about ancestral groups or populations instead of individuals (ex, what group or community an individual is related to or whether one group is related to another group or community). This also applies to studying similarities and differences in current groups based on their ancestry. For example, evaluating every human’s blood pressure on earth would be nearly impossible. It would be much more feasible to study a representative sample of the general population. To create this representative sample, we would need to have individuals who represent different subpopulations within the greater population in our sample or we risk missing important information. Making a representative reference sample is important to make sure the results apply to the general population, and not just the subpopulation that was studied.</p>
 <p>To do this, individuals are often grouped into populations based on their ancestry. A population is defined as a group of randomly mating (diploid).Diploid individuals are those with two complete sets of chromosomes (one from each parent) – for example humans. Defining a population is rather subjective. Historically, a lack of migration due to physical boundaries (such as mountains or oceans) influenced population definitions. However, over time, with society overcoming such boundaries, populations that used to be separated have mixed, leading to admixture.</p>
 <div class="definition_box">
@@ -1116,8 +1177,8 @@ How is a person’s genetic variation found and recorded?
 </div>
 </div>
 </section>
-<section id="how-do-you-group-humans" class="level2">
-<h2 class="anchored" data-anchor-id="how-do-you-group-humans">How do you group humans?</h2>
+<section id="how-do-you-group-humans" class="level3">
+<h3 class="anchored" data-anchor-id="how-do-you-group-humans">How do you group humans?</h3>
 <p>Because of the admixture that has been going on for multiple generations, how populations are partitioned into separate groups is subjective, with no definitive dividing line. An individual’s view of their own ancestry will determine what population they identify as. This adds cultural, religious, and sometimes geographical elements to the biological concepts. People can identify with a culture that is more dominant in their life (this can be around race, ethnicity, religion, etc.) as well as where they grew up, as opposed to where their ancestors are from.</p>
 <p>Additionally, the definition of populations may also differ in scale. As mentioned earlier, ancestry can mean relationships across a couple of generations or tens of thousands of years. The 1000 Genome Project is an international research effort that previously aimed to create the most detailed reference of human genetic variation available at that time. Populations and superpopulations used by the 1000 Genomes Project that are both examples of creating population-esque categorizations. Superpopulations combine populations together, creating fewer overall categories. These categorizations don’t have a single genetic or biological characteristic driving them, but rather are subjectively and arbitrarily defined groups. There are 26 ethnically or geographically defined groups in the 1000 Genomes Project. However, there are only 5 superpopulations – each a composite grouping of the populations focusing on a broader continental definition - not based on an individual’s current location, but instead their genetic ancestry. Given the mixing of populations throughout time, there may not be a single clear categorization for an individual into one of these populations or superpopulations.</p>
 <p>In a similar way, genetic variation of many traits is <em>clinal</em> or <em>biologically continuous</em> where both variation and the appearances of that variation occur on a spectrum with no clear points of separation into finite groups.</p>
@@ -1132,8 +1193,8 @@ How is a person’s genetic variation found and recorded?
 <p>Given the subjective nature of population definitions, as well as the ability to group populations on different scales and the biologically continuous nature of genetic variation, many categorizations would be possible for populations within the human species. There are a large number of ways to divide humans into populations, depending on what metric or category you use to make these groups. Grouping is very subjective.</p>
 <p>If you asked on person to make a grouping of people based on census categories, it’s very likely their groups will look different from those of the next person. It would be like taking a spectrum of colors and making someone decide where red ends and orange begins.</p>
 </section>
-<section id="clustering" class="level2">
-<h2 class="anchored" data-anchor-id="clustering">Clustering</h2>
+<section id="clustering" class="level3">
+<h3 class="anchored" data-anchor-id="clustering">Clustering</h3>
 <p>Clustering is a formalized approach at grouping things based on their similarities.</p>
 <p>Consider that you have a bag of Halloween candy. Perhaps you want to figure out a way to divide that candy into groups so that you vary the kind of candy you eat until you are out of candy. There are actually many ways you could divide the candy by different features. For example, you could divide it based on if it contains chocolate or has a fruit flavor, or you could divide it by texture, if it is crunchy or chewy, or perhaps you want to share with your Aunt who only likes candy that isn’t too sweet or with your cousin who really likes sour candy. As you can see there are many ways in which we could group the candy.</p>
 <p>In order to group people by ancestry, we can group them by their SNPs. As discussed SNP variants may have been introduced through mutation and then may have continued to persist in a specific population or may have largely disappeared because of migration patterns. For example, if a population of a small number of people migrated to an isolated geographical location, any rarer SNPs may become more numerous among later generations that are descendants from these original settlers (this is called the “founder’s effect”).</p>
@@ -1142,11 +1203,12 @@ How is a person’s genetic variation found and recorded?
 <p>Users of these tools have to specify a number of clusters or ancestral populations (this number is known as “K”) by which the data could be represented. The tools then consider the observed genetic variation and tries to find the most likely combinations of variation at different sites in the genome from source populations given the data (though the tool doesn’t know what those source populations are in a strict sense, just how many there are). Therefore the ADMIXTURE tool, rather than returning a single assignment for ancestry, returns estimates for the proportions of different ancestries (related to how much genetic variation can be attributed to a source population).</p>
 <p>The number of clusters (K) that ADMIXTURE is told to expect, together with the samples that are being considered will greatly impact the results of the clustering. It may push to overemphasize similarities in an unexpected way to get that many groups. Additionally, the user may have expected certain ancestries to align with those groups prior to using the tool, but the actual groups from the result may not match that expectation. Perhaps we would suggest 7 groups for 7 continents, but unless we provide data from all 7 continents at similar proportions, certain continents may have more than one group associated with it and some continents would have no groups. The number of clusters requested and the representativeness of the data can greatly impact the associations or grouping that is found.</p>
 </section>
-<section id="what-is-the-human-population-structure" class="level2">
-<h2 class="anchored" data-anchor-id="what-is-the-human-population-structure">What is the human population structure?</h2>
+<section id="what-is-the-human-population-structure" class="level3">
+<h3 class="anchored" data-anchor-id="what-is-the-human-population-structure">What is the human population structure?</h3>
 </section>
-<section id="can-we-use-ancestry-as-a-proxy-in-medical-care" class="level2">
-<h2 class="anchored" data-anchor-id="can-we-use-ancestry-as-a-proxy-in-medical-care">Can we use ancestry as a proxy in medical care?</h2>
+<section id="can-we-use-ancestry-as-a-proxy-in-medical-care" class="level3">
+<h3 class="anchored" data-anchor-id="can-we-use-ancestry-as-a-proxy-in-medical-care">Can we use ancestry as a proxy in medical care?</h3>
+</section>
 </section>
 <section id="what-does-this-all-mean" class="level2">
 <h2 class="anchored" data-anchor-id="what-does-this-all-mean">What does this all mean?</h2>
@@ -1159,7 +1221,7 @@ How is a person’s genetic variation found and recorded?
 <section id="limitations" class="level1">
 <h1><strong>Limitations</strong></h1>
 <hr>
-<p><strong>ADMIXTURE</strong> is a tool used for ancestry analysis. Typically several separate or independent executions or runs of the tool are used for each dataset. These different runs can be compared to ensure the results are <em>consistent</em> or <em>robust</em> and the comparisons can be used to pick a representative run whose results are used for downstream analysis and visualization. The authors of the commentary have provided us with the results of a single, representative run for K = 7 clusters.</p>
+<p><strong>ADMIXTURE</strong> is a tool used for clustering of genetic variation data and ancestry analysis. Typically several separate or independent executions or runs of the tool are used for each dataset. These different runs can be compared to ensure the results are <em>consistent</em> or <em>robust</em> and the comparisons can be used to pick a representative run whose results are used for downstream analysis and visualization. The authors of the commentary have provided us with the results of a single, representative run for K = 7 clusters.</p>
 <details>
 <summary>
 More details on using the tool ADMIXTURE
@@ -2214,7 +2276,7 @@ How would you transform data from wide to long format in Google Sheets
 </div>
 <hr>
 </section>
-<section id="summary-1" class="level1">
+<section id="summary-2" class="level1">
 <h1><strong>Summary</strong></h1>
 <hr>
 <section id="synopsis" class="level2">
@@ -2680,131 +2742,139 @@ We took this a step further to add the majority cluster column for the geographi
 <td>Filler</td>
 </tr>
 <tr class="odd">
+<td>advantageous</td>
+<td>Filler</td>
+</tr>
+<tr class="even">
 <td>ancestry</td>
 <td>An individual's personal understanding of their genomic heritage, genealogy, or family history. Often self-reported.</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>cell</td>
 <td>filler.</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>chromosome</td>
 <td>DNA that is compactly stored by being wound around histone proteins. Found in the nucleus of the cell. Humans have 23 pairs of chromosomes.</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Clustering</td>
 <td>A formalized approach or algorithm used to group things based on their similarities such that things that are closely related are grouped together and things that are not closely related are in different groups.</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>codon</td>
 <td>Stretch of 3 nucleotides in RNA that is "read" during translation -- each codon corresponding to a specific amino acid in the protein product</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Deletion</td>
 <td>Filler</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>DNA</td>
 <td>Double stranded helix ...</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>dotplot</td>
 <td>Filler</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>Duplication</td>
 <td>Filler.</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Formulas</td>
 <td>Filler.</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>Frameshift</td>
 <td>Filler.</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>functional</td>
 <td>filler.</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>genes</td>
 <td>Elements of DNA that are transcribed into RNA. They ...</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>genome</td>
 <td>All of an individual's DNA</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>genomic variation</td>
 <td>Differences in DNA sequences or the genomes when comparing individuals either within a population or across different populations.</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>germline</td>
 <td>Filler</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>heritable</td>
 <td>Filler.</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>indel</td>
 <td>Filler.</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>Insertion</td>
 <td>Filler.</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>meiotic recombination</td>
 <td>Filler</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>missense mutation</td>
 <td>Filler</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>mutagens</td>
 <td>Filler</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>mutation</td>
 <td>Changes in the DNA (typically the sequence) that occur due to replication errors and exposure to mutagens (things or substances that cause mutations, such as UV sunlight)</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>nonsense mutation</td>
 <td>Filler.</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>nucleotides</td>
 <td>The basic building blocks of DNA with 3 components: a nitrogen containing base - Adenine (A), Cytosine (C), Guanine (G), or Thymine (T) + a five-carbon sugar + and a phosphate group</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Population</td>
 <td>Filler.</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>protein</td>
 <td>Proteins are essential for all living organisms, performing important tasks in the cell. They are important for immune responses, structural support, information transmission, and powering movement. Proteins are complex molecules comprised of a chain of amino acids. The sequence and identity of amino acids impact how a protein folds into its 3D structure and there many different possible structures. Proteins are the result of translation (DNA --&gt; RNA --&gt; Protein).</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>reference genome</td>
 <td>Filler.</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>replication</td>
 <td>Filler.</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Reproducibility</td>
 <td>Filler.</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>RNA</td>
 <td>Single stranded ... RNA is the result of transcription (DNA --&gt; RNA)</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>robust</td>
+<td>Filler.</td>
+</tr>
+<tr class="even">
+<td>sequencing</td>
 <td>Filler.</td>
 </tr>
 <tr class="odd">
@@ -2925,7 +2995,7 @@ Yudell, Michael, Dorothy Roberts, Rob DeSalle, and Sarah Tishkoff. 2016. <span>�
  collate  en_US.UTF-8
  ctype    en_US.UTF-8
  tz       Etc/UTC
- date     2026-12-16
+ date     2026-12-17
  pandoc   3.1.1 @ /usr/local/bin/ (via rmarkdown)
 
 ─ Packages ───────────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -3471,7 +3541,7 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
     </div>
   </div>
 </footer>
-<script>var lightboxQuarto = GLightbox({"loop":false,"selector":".lightbox","closeEffect":"zoom","openEffect":"zoom","descPosition":"bottom"});
+<script>var lightboxQuarto = GLightbox({"descPosition":"bottom","closeEffect":"zoom","selector":".lightbox","loop":false,"openEffect":"zoom"});
 (function() {
   let previousOnload = window.onload;
   window.onload = () => {
