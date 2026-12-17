@@ -1467,7 +1467,9 @@ ottrpal::include_slide('https://docs.google.com/presentation/d/1fmPgoGk8KCZvRQx9
 ```
 
 - [ ] Switch the "Stacking" selection from "None" to "100%". Now the vertical white stripes are not visible in the chart and the Chart type was automatically updated to "100% stacked column chart". Every sample has a single vertical line where the proportions for each of the ancestry clusters is represented in that vertical line.
-- [ ] The X-axis shows "pop" with an additional label for "id". Click the circled "x" next to the "id" label to remove it. Now the chart doesn't have that white bar in the middle with the sample IDs. 
+- [ ] The X-axis shows "pop" with an additional label for "id". Click the circled "x" next to the "id" label to remove it. 
+
+Now the chart doesn't have that white bar in the middle with the sample IDs. 
 - [ ] If you click the "Aggregate" checkbox, instead of plotting a separate vertical line for each sample, it will aggregate the data for all samples in a given "pop" (by default summing but can switch to averaging) and plot a single bar for each population. While this is cool to see, it's not what the commentary's plot looks like, so don't leave the "Aggregate" option checked.
 - [ ] The "Series" section lists k1, k2, k3, k4, k5, k6, and k7 all as their own series.
 
