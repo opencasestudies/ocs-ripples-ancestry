@@ -1,5 +1,7 @@
 admixture: |
   Filler
+advantageous: |
+  Filler
 ancestry: |
   An individual's personal understanding of their genomic heritage, genealogy, or family history. Often self-reported.
 cell: |
@@ -63,6 +65,8 @@ Reproducibility: |
 RNA: |
   Single stranded ... RNA is the result of transcription (DNA --> RNA)
 robust: |
+  Filler.
+sequencing: |
   Filler.
 silent mutation: |
   filler.
