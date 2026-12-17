@@ -918,7 +918,7 @@ Formulas and menu options are the primary way that you work with data in Google 
 
 - [ ] Within RStudio, [create a new Quarto document](https://quarto.org/docs/computations/r.html#creating-documents).
   - [ ] [Install the `rmarkdown` package first, if you need it](https://quarto.org/docs/computations/r.html#installation)
-  - [ ] Title it something like `Ancestry data`.
+  - [ ] Title the document something like `Ancestry data`.
   - [ ] Click the "Create" button on the bottom right.
 - [ ] Review how to work with [code blocks in a Quarto document](https://quarto.org/docs/computations/r.html#code-blocks)
 
@@ -939,14 +939,16 @@ install.packages("ggforce", repos="https://cloud.r-project.org/")
 library(ggforce)
 ```
 
-:::{.notice}
-::::{.notice_header}
+:::{.troubleshooting_box}
+::::{.troubleshooting_box_header}
 Note
 ::::
 ::::{.inner_block}
 You may need to install several of these R packages.
 ::::
 :::
+
+\
 
 <details><summary>Instructions for installing these R packages</summary>
 
