@@ -1757,7 +1757,7 @@ We want to find the average proportion of ancestry for each of the clusters for 
 
 - [ ] Propagate this formula to the other 25 rows in the column, noticing that the row numbers in the first two parts of the formula will increase by one each time (which is good).
   - [ ] Copy/paste or drag
-- [ ] Notice that the sums should be 1 or really close to 1 - would at least reasonably round to 1.
+- [ ] Notice that the sums should be 1, really close to 1, or would at least reasonably round to 1.
 
 - [ ] In J1 of the sheet "Averages", enter a column name like "Which Max"
 - [ ] In J2 of the sheet "Averages", paste the following formula:
