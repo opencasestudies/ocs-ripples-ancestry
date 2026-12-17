@@ -915,7 +915,7 @@ Formulas and menu options are the primary way that you work with data in Google 
 
 ## R
 
-
+When working with R it can be very helpful to work with what are called [scientific notebooks](https://hutchdatascience.org/Tools_for_Reproducible_Workflows_in_R/setting-up-your-project.html#scientific-notebooks-rmd-or-qmd) to help you see the output of your code as you write it. Check out [this course](https://hutchdatascience.org/Tools_for_Reproducible_Workflows_in_R/setting-up-your-project.html#scientific-notebooks-rmd-or-qmd) for more information on how these are used to help make data analyses transparent. We will have you do your work in one type of notebook called [Quarto](https://quarto.org/). 
 - [ ] Within RStudio, [create a new Quarto document](https://quarto.org/docs/computations/r.html#creating-documents).
   - [ ] [Install the `rmarkdown` package first, if you need it](https://quarto.org/docs/computations/r.html#installation)
   - [ ] Title the document something like `Ancestry data`.
@@ -960,7 +960,7 @@ Or the following to install multiple packages (replacing `packageName#` with the
 install.packages(c("packageName1", "packageName2", "packageName3"))
 ```
 
-You can proactively use the following command to install a package if it's not already installed (replacing `packageName` with the package name):
+You can proactively use the following command to install a package if it's not already installed (replacing both uses of `packageName` with the package name):
 
 ```{r, eval = FALSE}
 if (!requireNamespace("packageName", quietly = TRUE)) {
