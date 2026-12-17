@@ -182,7 +182,6 @@ See [here](https://daseh.org/docs/module_details/day0.html) for installation inf
 
 :::
 
-<u>It will also be helpful to be have the following skills:</u>
 
 
 
