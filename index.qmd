@@ -1665,7 +1665,7 @@ For the 3 remaining ways that the plot looks different than the commentary plot,
 
 3. Populations are named more than once 
 
-There is nothing we can directly do for this plot to fix the issue. However, we can make a separate plot for each population and later combine them. This is a time consuming and repetitive process. For sake of the example, we will do this twice.
+There is nothing we can directly do for this plot to fix the issue. However, we can make a separate plot for each population and later combine them. This is a time consuming and repetitive process. For sake of the example, we will only do this a few times.
 
 - [ ] Navigate to the `Testing Filter 1` sheet (from the wrangling section). 
 - [ ] Create a chart with the data:
