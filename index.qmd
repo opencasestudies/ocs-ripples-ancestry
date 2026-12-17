@@ -1235,17 +1235,17 @@ Instructions for combining several more functions allows you to make multiple su
 - [ ] Name the new sheet "Pop Index".
 - [ ] Set up some test substitutions in the new "Pop Index" sheet.
   - [ ] In Column A enter:
-    - [ ] "African Caribbean" in A1
-    - [ ] "Han Chinese" in A2
-    - [ ] "Egyptian" in A3
-    - [ ] "Esan" in A4
-    - [ ] "Amh" in A5
+    - [ ] `African Caribbean` in A1
+    - [ ] `Han Chinese` in A2
+    - [ ] `Egyptian` in A3
+    - [ ] `Esan` in A4
+    - [ ] `Amh` in A5
   - [ ] In Column B enter:
-    - [ ] "ACB" in B1
-    - [ ] "CHB" in B2
-    - [ ] "Egyptians" in B3
-    - [ ] "ESN" in B4
-    - [ ] "test" in B5
+    - [ ] `ACB` in B1
+    - [ ] `CHB` in B2
+    - [ ] `Egyptians` in B3
+    - [ ] `ESN` in B4
+    - [ ] `test` in B5
 
 ```{r, echo = FALSE}
 ottrpal::include_slide("https://docs.google.com/presentation/d/1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8/edit?slide=id.g3fa5dc926b3_0_140#slide=id.g3fa5dc926b3_0_140")
