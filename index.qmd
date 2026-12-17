@@ -939,13 +939,8 @@ install.packages("ggforce", repos="https://cloud.r-project.org/")
 library(ggforce)
 ```
 
-:::{.troubleshooting_box}
-::::{.troubleshooting_box_header}
-Note
-::::
-::::{.inner_block}
+:::{.troubleshooting}
 You may need to install several of these R packages.
-::::
 :::
 
 \
