@@ -1189,7 +1189,7 @@ First, the method using the [`substitute` function](https://support.google.com/d
 
 #### Single Substitution
 
-Instructions for trying `SUBSTITUTE` for a single substitution:
+**Instructions for trying `SUBSTITUTE` for a single substitution:**
 
 - [ ] In the `COPY of ADMIXTURE_ancestry_props` sheet, click the down arrow next to the "A" for the "A" column and select `"+ Insert 1 column right"`.
 
