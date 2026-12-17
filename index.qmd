@@ -225,7 +225,9 @@ All images:
 
 ## Instructions
 
-Instructions will appear in yellow tabs throughout the case study.
+Instructions will appear in yellow tabs throughout the case study. 
+
+- [ ] Each instruction will have a checkbox at the beginning of the line (like this line) that you can click to check that you have completed that action. However, checkmarks won't persist across sessions (e.g., any checkmarks you've added to indicate that you've finished an instruction will no longer be there if you close the tab and reopen it later).
 ::::
 
 ::::{.definition_box}
@@ -990,14 +992,14 @@ Download the data file with estimated ancestry proportions for each sample with 
 
 Import the data file that you've just downloaded to Google Sheets.
 
-  * Click the `File` option from the Google Sheets menu bar and select `Import` from the dropdown menu.
-  * In the `Import file` window that pops open, select the `Upload` tab.
-  * Click the blue "Browse" button.
-  * Find the `ADMIXTURE_ancestry_props.txt` file that you downloaded in the previous step, and select that to upload.
-  * Leave the "Import location" as the "Replace spreadsheet" option.
-  * Switch the "Separator type" from "Detect automatically" to **"Tab"**.
-  * Ensure that the "Convert text to numbers, dates, and formulas" option is checked.
-  * Click the green "Import data" button on the bottom right of the window.
+  - [ ] Click the `File` option from the Google Sheets menu bar and select `Import` from the dropdown menu.
+  - [ ] In the `Import file` window that pops open, select the `Upload` tab.
+  - [ ] Click the blue "Browse" button.
+  - [ ] Find the `ADMIXTURE_ancestry_props.txt` file that you downloaded in the previous step, and select that to upload.
+  - [ ] Leave the "Import location" as the "Replace spreadsheet" option.
+  - [ ] Switch the "Separator type" from "Detect automatically" to **"Tab"**.
+  - [ ] Ensure that the "Convert text to numbers, dates, and formulas" option is checked.
+  - [ ] Click the green "Import data" button on the bottom right of the window.
 
 
 ```{r, echo = FALSE}
@@ -1006,7 +1008,9 @@ ottrpal::include_slide("https://docs.google.com/presentation/d/1fmPgoGk8KCZvRQx9
 
 ## R
 
-Estimated ancestry proportions from programs like ADMIXTURE are stored in a Q-matrix or `.Q` file. The number of rows corresponds to the number of samples, while the number of columns represents the number of ancestry groups that the samples were clustered among. We can read in these estimated ancestry proportions using the `read_table` function from `readr`.
+Estimated ancestry proportions from programs like ADMIXTURE are stored in a Q-matrix or `.Q` file. The number of rows corresponds to the number of samples, while the number of columns represents the number of ancestry groups that the samples were clustered among. 
+
+- [ ] We can read in these estimated ancestry proportions using the `read_table` function from the `readr` package using the following code:
 
 ```{r, message=FALSE, warning=FALSE}
 ancestry_props <- readr::read_table(here("data/raw/ancestry_props.Q"))
@@ -1019,7 +1023,7 @@ ancestry_props <- readr::read_table(here("data/raw/ancestry_props.Q"))
 
 Typically `.Q` files don't container headers/column names because the population genetics software doesn't expect/use column names. Therefore, if this were a typical `.Q` file, when reading in the data, we would need to ensure that we specify the names of the headers/column names so that the first row of data is included within the data itself, and not treated as a header. However, column names have been added to this file for you already.
 
-Typical import might look like this:
+Typical import might be slightly more complicated than what you just did and would look like this:
 
 ```{R, eval = FALSE}
 ancestry_props <-
@@ -1035,7 +1039,7 @@ This code specifies that the column names should be "pop" for column 1, "id" for
 
 </details>
 
-Let's take a look at a few rows now. We can use the `slice` function to get the data for a single row. Say we want the 500th row, we can do so like this:
+- [ ] Let's take a look at a few rows now. We can use the `slice` function to get the data for a single row. Say we want the 500th row, we can do so like this:
 
 ```{r}
 dplyr::slice(ancestry_props, 500) 
@@ -1093,7 +1097,7 @@ Using Google Sheets, to work with data instead of just visually inspecting it re
 
 <details><summary>How to build a formula for Google Sheets</summary>
 
-Add some basic tips about writing Google Sheets Formulas
+avocado Add some basic tips about writing Google Sheets Formulas
 
 * Uses functions
 * Starts with `=`
@@ -1120,7 +1124,7 @@ ottrpal::include_slide("https://docs.google.com/presentation/d/1fmPgoGk8KCZvRQx9
 </details>
 
 
-* To see the unique population names in the `pop` column, in another spreadsheet cell off to side, enter `=UNIQUE(A:A)` and it will list the unique population names in that column. 
+- [ ] To see the unique population names in the `pop` column, in another spreadsheet cell off to side, enter `=UNIQUE(A:A)` and it will list the unique population names in that column. 
 
 ::: {.think_question}
 :::: {.think_question_header}
@@ -1175,23 +1179,23 @@ First, the method using the [`substitute` function](https://support.google.com/d
 
 Instructions for trying `SUBSTITUTE` for a single substitution:
 
-* In the `COPY of ADMIXTURE_ancestry_props` sheet, click the down arrow next to the "A" for the "A" column and select `"+ Insert 1 column right"`.
+- [ ] In the `COPY of ADMIXTURE_ancestry_props` sheet, click the down arrow next to the "A" for the "A" column and select `"+ Insert 1 column right"`.
 
 ```{r, echo = FALSE}
 ottrpal::include_slide("https://docs.google.com/presentation/d/1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8/edit?slide=id.g3fa5dc926b3_0_113#slide=id.g3fa5dc926b3_0_113")
 ```
 
-* Enter `=SUBSTITUTE(A1:A1914, "pop", "Test")` in B1 and B4. (If after entering the formula in B1, it suggests you may want to autofill the rest of the column, you can reject that suggestion.)
+- [ ] Enter `=SUBSTITUTE(A1:A1914, "pop", "Test")` in B1 and B4. (If after entering the formula in B1, it suggests you may want to autofill the rest of the column, you can reject that suggestion.)
 
 ```{r, echo = FALSE}
 ottrpal::include_slide("https://docs.google.com/presentation/d/1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8/edit?slide=id.g3fa5dc926b3_0_119#slide=id.g3fa5dc926b3_0_119")
 ```
 
-* Notice that B1 shows `"Test"` (because A1 has the value "pop"), and B4 shows `"Amhara"` (because A4 does not have the value "pop"). The rest of the cells in the B column are blank.
-* Enter `=SUBSTITUTE(A1:A1914, "Zulu", "Test")` in B5 and B50.
-* Notice that B5 shows `"Amhara"` (because A5 does not have the value "Zulu"), and B50 shows `"Test"` (because A50 has the value "Zulu"). The rest of the cells in the B column (besides B1 and B4) are blank.
-* Enter `=SUBSTITUTE(A1:A1914, "Amh", "test")` in B3.
-* Notice that B3 shows `testara` (because A3 has the value `"Amhara"`) and substitute replaces the `Amh` part with `test'.
+- [ ] Notice that B1 shows `"Test"` (because A1 has the value "pop"), and B4 shows `"Amhara"` (because A4 does not have the value "pop"). The rest of the cells in the B column are blank.
+- [ ] Enter `=SUBSTITUTE(A1:A1914, "Zulu", "Test")` in B5 and B50.
+- [ ] Notice that B5 shows `"Amhara"` (because A5 does not have the value "Zulu"), and B50 shows `"Test"` (because A50 has the value "Zulu"). The rest of the cells in the B column (besides B1 and B4) are blank.
+- [ ] Enter `=SUBSTITUTE(A1:A1914, "Amh", "test")` in B3.
+- [ ] Notice that B3 shows `testara` (because A3 has the value `"Amhara"`) and substitute replaces the `Amh` part with `test'.
 
 ```{r echo = FALSE}
 ottrpal::include_slide("https://docs.google.com/presentation/d/1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8/edit?slide=id.g3fa5dc926b3_0_125#slide=id.g3fa5dc926b3_0_125")
@@ -1201,11 +1205,11 @@ ottrpal::include_slide("https://docs.google.com/presentation/d/1fmPgoGk8KCZvRQx9
 
 Instructions for trying `ARRAYFORMULA` & `SUBSTITUTE` for a single substitution:
 
-* In the `Copy of ADMIXTURE_ancestry_props` sheet, click the down arrow next to the "A" for the "A" column and select `"+ Insert 1 column right"`. 
-* Enter `=ARRAYFORMULA(SUBSTITUTE(A1:A1914, "pop", "Test"))` in B1. 
-* Notice that column B autofills, copying column A except for the first value which changes from `"pop"` to `"Test"`. 
-* Click cell B1 and edit the formula in the formula bar, switching `"pop"` to `"Amhara"` and press enter / return.
-* Notice that the column now switches `"Test"` back to `"pop"` in the first row, and every occurrence of `"Amhara"` switches to `"Test"`. 
+- [ ] In the `Copy of ADMIXTURE_ancestry_props` sheet, click the down arrow next to the "A" for the "A" column and select `"+ Insert 1 column right"`. 
+- [ ] Enter `=ARRAYFORMULA(SUBSTITUTE(A1:A1914, "pop", "Test"))` in B1. 
+- [ ] Notice that column B autofills, copying column A except for the first value which changes from `"pop"` to `"Test"`. 
+- [ ] Click cell B1 and edit the formula in the formula bar, switching `"pop"` to `"Amhara"` and press enter / return.
+- [ ] Notice that the column now switches `"Test"` back to `"pop"` in the first row, and every occurrence of `"Amhara"` switches to `"Test"`. 
 
 ```{r, echo = FALSE}
 ottrpal::include_slide("https://docs.google.com/presentation/d/1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8/edit?slide=id.g3fa5dc926b3_0_133#slide=id.g3fa5dc926b3_0_133")
@@ -1215,29 +1219,29 @@ ottrpal::include_slide("https://docs.google.com/presentation/d/1fmPgoGk8KCZvRQx9
 
 Instructions for combining several more functions allows you to make multiple substitutions across a range of data:
 
-* Click the `+` (Add Sheet) button on the bottom left of the Google Sheet.
-* Name the new sheet "Pop Index".
-* Set up some test substitutions in the new "Pop Index" sheet.
-  * In Column A enter:
-    * "African Caribbean" in A1
-    * "Han Chinese" in A2
-    * "Egyptian" in A3
-    * "Esan" in A4
-    * "Amh" in A5
-  * In Column B enter:
-    * "ACB" in B1
-    * "CHB" in B2
-    * "Egyptians" in B3
-    * "ESN" in B4
-    * "test" in B5
+- [ ] Click the `+` (Add Sheet) button on the bottom left of the Google Sheet.
+- [ ] Name the new sheet "Pop Index".
+- [ ] Set up some test substitutions in the new "Pop Index" sheet.
+  - [ ] In Column A enter:
+    - [ ] "African Caribbean" in A1
+    - [ ] "Han Chinese" in A2
+    - [ ] "Egyptian" in A3
+    - [ ] "Esan" in A4
+    - [ ] "Amh" in A5
+  - [ ] In Column B enter:
+    - [ ] "ACB" in B1
+    - [ ] "CHB" in B2
+    - [ ] "Egyptians" in B3
+    - [ ] "ESN" in B4
+    - [ ] "test" in B5
 
 ```{r, echo = FALSE}
 ottrpal::include_slide("https://docs.google.com/presentation/d/1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8/edit?slide=id.g3fa5dc926b3_0_140#slide=id.g3fa5dc926b3_0_140")
 ```
 
-* Navigate back to the sheet "Copy of ADMIXTURE_ancestry_props".
-* Click the down arrow next to the "A" for the "A" column and select `"+ Insert 1 column right"`.
-* Copy the following nested formula, double click in B1 (so that the cursor is in the formula bar), paste the nested formula, and press enter / return.
+- [ ] Navigate back to the sheet "Copy of ADMIXTURE_ancestry_props".
+- [ ] Click the down arrow next to the "A" for the "A" column and select `"+ Insert 1 column right"`.
+- [ ] Copy the following nested formula, double click in B1 (so that the cursor is in the formula bar), paste the nested formula, and press enter / return.
 
 ```{.default}
 =ARRAYFORMULA(REDUCE(A1:A1914, 
@@ -1259,7 +1263,7 @@ This formula uses a lookup table (what we entered in the `Pop Index` Sheet) to s
 ottrpal::include_slide("https://docs.google.com/presentation/d/1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8/edit?slide=id.g3fa5dc926b3_0_146#slide=id.g3fa5dc926b3_0_146")
 ```
 
-* Scroll the "COPY of ADMIXTURE_ancestry_props" sheet comparing column A to column B and see that your substitutions (column B in Pop Index) are in column B here when the search criteria from column A in Pop Index is in column A here.
+- [ ] Scroll the "COPY of ADMIXTURE_ancestry_props" sheet comparing column A to column B and see that your substitutions (column B in Pop Index) are in column B here when the search criteria from column A in Pop Index is in column A here.
 
 :::
 
@@ -1267,7 +1271,7 @@ ottrpal::include_slide("https://docs.google.com/presentation/d/1fmPgoGk8KCZvRQx9
 
 Second, using `Find and replace` from the Edit menu:
 
-  * Try it out in your `COPY of ADMIXTURE_ancestry_props` sheet and see how the manual process is. Note that there's not a record of any changes it makes, while at least with the formulas above other people can look at the formulas after the fact. If you tried to record what you did manually, it would take time and you could easily miss writing down a step.
+  - [ ] Try it out in your `COPY of ADMIXTURE_ancestry_props` sheet and see how the manual process is. Note that there's not a record of any changes it makes, while at least with the formulas above other people can look at the formulas after the fact. If you tried to record what you did manually, it would take time and you could easily miss writing down a step.
 
 ```{r, echo = FALSE}
 ottrpal::include_slide("https://docs.google.com/presentation/d/1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8/edit?slide=id.g3fa5dc926b3_0_152#slide=id.g3fa5dc926b3_0_152")
@@ -1283,35 +1287,37 @@ Mutating or substituting values was important for changing the appearance of the
 
 If you needed to filter out rows, you can again use a formula. The [`FILTER` function](https://support.google.com/docs/answer/3093197?hl=en) takes a range of data to copy (and filter while copying). Any parameters after that specify the conditions to evaluate to decide if a row of data is included or filtered out in the copy. So specifying something like `A:A = "Value"` will copy the data for rows where the A column has the value "Value". 
 
-* Click the `+` (Add Sheet) button on the bottom left of the Google Sheet.
-* Name the new sheet "Testing Filter 1".
-* In A1 of the new sheet `Testing Filter 1`, enter the following formula that is specifying to filter the range to only include rows where the `pop` column is equal to (`=`) "Amhara":
+- [ ] Click the `+` (Add Sheet) button on the bottom left of the Google Sheet.
+- [ ] Name the new sheet "Testing Filter 1".
+- [ ] In A1 of the new sheet `Testing Filter 1`, enter the following formula that is specifying to filter the range to only include rows where the `pop` column is equal to (`=`) "Amhara":
 
 ```{.default}
 =FILTER(ADMIXTURE_ancestry_props!A1:I1914, ADMIXTURE_ancestry_props!A1:A1914 = "Amhara")
 ```
-* Note that the headers are not brought over in this example because A1 does not equal "Amhara".
+
+- [ ] Note that the headers are not brought over in this example because A1 does not equal "Amhara".
 
 ```{r, echo = FALSE}
 ottrpal::include_slide("https://docs.google.com/presentation/d/1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8/edit?slide=id.g3fa5dc926b3_0_159#slide=id.g3fa5dc926b3_0_159")
 ```
 
-* Click the `+` (Add Sheet) button on the bottom left of the Google Sheet.
-* Name the new sheet "Testing Filter 2".
-* In A1 of the new sheet `Testing Filter 2`, enter the following formula that is specifying to filter the range to only include rows where the `pop` column is **not equal** to (`<>`) "Amhara":
+- [ ] Click the `+` (Add Sheet) button on the bottom left of the Google Sheet.
+- [ ] Name the new sheet "Testing Filter 2".
+- [ ] In A1 of the new sheet `Testing Filter 2`, enter the following formula that is specifying to filter the range to only include rows where the `pop` column is **not equal** to (`<>`) "Amhara":
 
 ```{.default}
 =FILTER(ADMIXTURE_ancestry_props!A1:I1914, ADMIXTURE_ancestry_props!A1:A1914 <> "Amhara")
 ```
-* Note that the headers are brought over in this example because the A1 value does not equal "Amhara".
+
+- [ ] Note that the headers are brought over in this example because the A1 value does not equal "Amhara".
 
 ```{r, echo = FALSE}
 ottrpal::include_slide("https://docs.google.com/presentation/d/1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8/edit?slide=id.g3fa5dc926b3_0_166#slide=id.g3fa5dc926b3_0_166")
 ```
 
-* Click the `+` (Add Sheet) button on the bottom left of the Google Sheet.
-* Name the new sheet "Testing Filter 3".
-* In A1 of the new sheet `Testing Filter 3`, enter the following formula that is specifying to filter the range to only include rows where the `pop` column is not (`<>`) "Amhara" and not "Zulu". The comma between the two conditions (not Amhara and not Zulu) acts as an "and" telling the function to evaluate both conditions when grabbing the data. (We could add more conditions separating them with commas and all of them would be enforced.):
+- [ ] Click the `+` (Add Sheet) button on the bottom left of the Google Sheet.
+- [ ] Name the new sheet "Testing Filter 3".
+- [ ] In A1 of the new sheet `Testing Filter 3`, enter the following formula that is specifying to filter the range to only include rows where the `pop` column is not (`<>`) "Amhara" and not "Zulu". The comma between the two conditions (not Amhara and not Zulu) acts as an "and" telling the function to evaluate both conditions when grabbing the data. (We could add more conditions separating them with commas and all of them would be enforced.):
 
 ```{.default}
 =FILTER(ADMIXTURE_ancestry_props!A1:I1914, ADMIXTURE_ancestry_props!A1:A1914 <> "Amhara", ADMIXTURE_ancestry_props!A1:A1914 <> "Zulu")
@@ -1337,23 +1343,23 @@ First, using the [`SORT` function](https://support.google.com/docs/answer/309315
 
 This function's parameters include a range of data (which will be sorted), the column that should be used to sort the data, and whether to use Ascending (TRUE) sort or Descending (FALSE) sort.
 
-* Click the `+` (Add Sheet) button on the bottom left of the Google Sheet.
-* Name the new sheet "Testing Sort 1".
-* In A1 of the new sheet `Testing Sort 1`, enter the following formula that is specifying to grab all of the original data (minus the column names because it's starting at row 2) and sort based off of the population names with an Ascending sort (A --> Z)
+- [ ] Click the `+` (Add Sheet) button on the bottom left of the Google Sheet.
+- [ ] Name the new sheet "Testing Sort 1".
+- [ ] In A1 of the new sheet `Testing Sort 1`, enter the following formula that is specifying to grab all of the original data (minus the column names because it's starting at row 2) and sort based off of the population names with an Ascending sort (A --> Z)
 
 ```{.default}
 =SORT(ADMIXTURE_ancestry_props!A2:I1914, ADMIXTURE_ancestry_props!A2:A1914, TRUE)
 ```
 
-* Notice that "African American" sample "NA19625" is listed first.
-* Edit the formula to switch the TRUE to FALSE (descending sort Z --> A).
-* Notice that the "Zulu" sample "EGAN00001068937" is now listed first and the estimated proportions of ancestry changed too, so the whole dataset is being sorted based on the population.
+- [ ] Notice that "African American" sample "NA19625" is listed first.
+- [ ] Edit the formula to switch the TRUE to FALSE (descending sort Z --> A).
+- [ ] Notice that the "Zulu" sample "EGAN00001068937" is now listed first and the estimated proportions of ancestry changed too, so the whole dataset is being sorted based on the population.
 
 If you wanted to add the column names:
 
-* Right click the "1" for row 1.
-* Select "+ Insert 1 row above".
-* Enter column header names in the new row.
+- [ ] Right click the "1" for row 1.
+- [ ] Select "+ Insert 1 row above".
+- [ ] Enter column header names in the new row.
 
 ::: {.think_question}
 :::: {.think_question_header}
@@ -1379,18 +1385,18 @@ The "pop" column name would have been sorted along with the rest of the data and
 
 Second, using the built-in Sort functionality / menu tool:
 
-* In the `COPY of ADMIXTURE_ancestry_props` sheet, click the "View" menu option, followed by "Freeze", and "1 row".
-* Click the "A" for the A column.  This will select the whole column.
-* Click the "Data" menu option, followed by "Sort sheet", and "Sort sheet by column A (A to Z)".
-* Notice that again "African American" sample "NA19625" is listed first in row 2. Because we "froze" the column name row (row 1), those rows are not impacted by the sort.
+- [ ] In the `COPY of ADMIXTURE_ancestry_props` sheet, click the "View" menu option, followed by "Freeze", and "1 row".
+- [ ] Click the "A" for the A column.  This will select the whole column.
+- [ ] Click the "Data" menu option, followed by "Sort sheet", and "Sort sheet by column A (A to Z)".
+- [ ] Notice that again "African American" sample "NA19625" is listed first in row 2. Because we "froze" the column name row (row 1), those rows are not impacted by the sort.
 
 Note that while the built-in sort functionality is easier to use, it is not as reproducible as the formula because you and others can't review exactly what was done.
 
 What if you didn't want to sort alphabetically and instead wanted to use a specific ordering?
 
-* Click the `+` (Add Sheet) button on the bottom left of the Google Sheet.
-* Name the new sheet "Testing Sort 2".
-* In A1 of the new sheet `Testing Sort 2`, paste the following order of populations:
+- [ ] Click the `+` (Add Sheet) button on the bottom left of the Google Sheet.
+- [ ] Name the new sheet "Testing Sort 2".
+- [ ] In A1 of the new sheet `Testing Sort 2`, paste the following order of populations:
 
 ```{.default}
 Nama
@@ -1421,7 +1427,7 @@ Italian
 Han Chinese
 ```
 
-* In C2 of the new sheet `Testing Sort 2`, paste the following formula:
+- [ ] In C2 of the new sheet `Testing Sort 2`, paste the following formula:
 
 ```{.default}
 =SORT(ADMIXTURE_ancestry_props!A2:I1914, MATCH(ADMIXTURE_ancestry_props!A2:A1914, A1:A26, 0), TRUE)
@@ -1444,9 +1450,9 @@ Unlike in R, Google Sheets uses data from a wide format when making graphs, so t
 
 If you needed to rearrange or transform the data from a wide format to a long format, [this blog post explains a method to do that](https://www.benlcollins.com/spreadsheets/unpivot-in-google-sheets/).   
 
-* Click the `+` (Add Sheet) button on the bottom left of the Google Sheet.
-* Name the new sheet "Longer Data".
-* Copy the following nested formula, double click in A1 of the new sheet (so that the cursor is in the formula bar), paste the nested formula, and press enter / return.
+- [ ] Click the `+` (Add Sheet) button on the bottom left of the Google Sheet.
+- [ ] Name the new sheet "Longer Data".
+- [ ] Copy the following nested formula, double click in A1 of the new sheet (so that the cursor is in the formula bar), paste the nested formula, and press enter / return.
 
 
 ```{.default}
@@ -1471,31 +1477,33 @@ After the `SPLIT` part of the formula, for each sample, there will be 7 rows of 
 
 The column names were not brought over. If you wanted to add them:
 
-* Right click the "1" for row 1.
-* Select "+ Insert 1 row above".
-* Enter column header names in the new row.
+- [ ] Right click the "1" for row 1.
+- [ ] Select "+ Insert 1 row above".
+- [ ] Enter column header names in the new row.
 
 </details>
 
 ## R
 
-First let's take a look at our data. In R we can do that by using the `head` function which shows us the top 6 lines of the data. Or we can click on the data from the Environment pane of R Studio if we are using R Studio. 
+First let's take a look at our data. 
+
+- [ ] In R we can do that by using the `head` function which shows us the top 6 lines of the data. Or we can click on the data from the Environment pane of R Studio if we are using R Studio:
 
 ```{r}
 head(ancestry_props)
 ```
 
-Let's use the `distinct` function to check that we have all the distinct populations we expect. 
+- [ ] Let's use the `distinct` function to check that we have all the distinct populations we expect:
 
 ```{r}
 dplyr::distinct(ancestry_props, pop) 
 ```
 
-We want the names of our populations to match that of the paper, we know from the authors what some of these abbreviations stand for and we can tell that some are just slightly different like `Egyptians` vs `Egyptian`. Here we will modify the pop column (also known as variable) to reflect the full name. To do this we need to use the `mutate` function to change the variable and we need the `case_when` function to help us recode those abbreviated values to the full name. We will also include a .default = pop statement so that anything we don't specify stays as it was. 
+We want the names of our populations to match that of the paper, we know from the authors what some of these abbreviations stand for and we can tell that some are just slightly different like `Egyptians` vs `Egyptian`. Here we will modify the pop column (also known as variable) to reflect the full name. 
 
 This is really powerful because instead of going in and replacing every value where these occurred by hand, we can do it very quickly in R and we have a record of how we changed the data.
 
-
+- [ ] To do this we need to use the `mutate` function to change the variable and we need the `case_when` function to help us recode those abbreviated values to the full name. We will also include a .default = pop statement so that anything we don't specify stays as it was. 
 
 ```{r}
 ancestry_props <- ancestry_props %>%
@@ -1523,13 +1531,13 @@ ancestry_props <- ancestry_props %>%
 
 ```
 
-We can check our work by using the `distinct` function again to see how many and what unique values for `pop` we have now:
+- [ ] We can check our work by using the `distinct` function again to see how many and what unique values for `pop` we have now:
 
 ```{r}
 distinct(ancestry_props, pop)
 ```
 
-Next, we want to make our data a class called factor because this allows us to order our data in a specific way. We can do so using the `factor` function and we can specify the order of our levels for the populations. 
+- [ ] Next, we want to make our data a class called factor because this allows us to order our data in a specific way. We can do so using the `factor` function and we can specify the order of our levels for the populations. 
 
 ```{r}
 
@@ -1540,7 +1548,7 @@ ancestry_props <- ancestry_props %>%
 
 ```
 
-Next we want to remove rows where we had NA values. We always want to be careful about what these mean and if we should remove them. In our case we can't use them to recreate the plot, so we will drop them. Again this step could take quite a bit of time in Excel or Google Sheets (depending on how manually we did it) and we could accidentally remove rows that we don't want to remove!
+- [ ] Next we want to remove rows where we had NA values. We always want to be careful about what these mean and if we should remove them. In our case we can't use them to recreate the plot, so we will drop them. Again this step could take quite a bit of time in Excel or Google Sheets (depending on how manually we did it) and we could accidentally remove rows that we don't want to remove!
 
 ```{r}
 
@@ -1548,7 +1556,7 @@ ancestry_props <- ancestry_props %>%
   tidyr::drop_na() # dropping a few samples that had no data
 ```
 
-Now let's save our clean data using the write.table function. 
+- [ ] Now let's save our clean data using the write.table function. 
 
 ```{r}
 write.table(ancestry_props, file = here("data/wrangled/ADMIXTURE_ancestry_props.Q"),
@@ -1575,34 +1583,43 @@ As a reminder our goal is to recreate the following figure:
 
 Now we will use the imported data to make a plot like the one in the paper.
 
-* Navigate to the original "ADMIXTURE_ancestry_props" sheet if you are not already there. 
-* Select Columns A-I (the original data we imported).
-* Click the "Insert" menu option, then "Chart".
+- [ ] Navigate to the original "ADMIXTURE_ancestry_props" sheet if you are not already there. 
+- [ ] Select Columns A-I (the original data we imported).
+- [ ] Click the "Insert" menu option, then "Chart".
 
 Google Sheets will guess on what kind of chart you want and add it. It's going to look like a bar graph of sorts with thin, vertical strips of color representing the estimated ancestry proportions. The different colors represent the different ancestry clusters (k1, k2, etc.). Along the x-axis each sample is represented uniquely and labeled with their population (though not every sample is labeled). And there's a white bar in the middle with the sample IDs. 
 
 We will explore the "Setup" of this chart and "Customize" its appearance a little.
 
-Double click on the chart and the "Chart editor" panel will be opened on the right-hand side of the screen.
+- [ ] Double click on the chart and the "Chart editor" panel will be opened on the right-hand side of the screen.
 
-* Notice that the "Chart type" is specified as "Column chart" which is we want. Google Sheets guessed well (mostly). However, we want stacking, and "Stacking" is set to "None" currently. Right now it appears that the white we see in the chart is because it's plotting each cluster for each sample with their own vertical line. With stacking, each bar / vertical line is split into colored segments to show how different sub-categories (the colors) contribute to the overall total. So without stacking, each bar will show some value between 0 and 1 and multiple bars (next to each other) will be needed to show the values for all of the sub-categories within one sample ID. With stacking, only one bar is needed for each sample ID and every bar will span the full 0 to 1 of the axis, with changes in color representing different proportions / values of the different sub-categories.
+- [ ] Notice that the "Chart type" is specified as "Column chart" which is we want. Google Sheets guessed well (mostly). 
+
+However, we want stacking, and "Stacking" is set to "None" currently. Right now it appears that the white we see in the chart is because it's plotting each cluster for each sample with their own vertical line. With stacking, each bar / vertical line is split into colored segments to show how different sub-categories (the colors) contribute to the overall total. So without stacking, each bar will show some value between 0 and 1 and multiple bars (next to each other) will be needed to show the values for all of the sub-categories within one sample ID. With stacking, only one bar is needed for each sample ID and every bar will span the full 0 to 1 of the axis, with changes in color representing different proportions / values of the different sub-categories.
 
 ```{r echo =FALSE}
 ottrpal::include_slide('https://docs.google.com/presentation/d/1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8/edit?slide=id.g3fa5dc926b3_0_20#slide=id.g3fa5dc926b3_0_20')
 ```
 
-* Switch the "Stacking" selection from "None" to "100%". Now the vertical white stripes are not visible in the chart and the Chart type was automatically updated to "100% stacked column chart". Every sample has a single vertical line where the proportions for each of the ancestry clusters is represented in that vertical line.
-* The X-axis shows "pop" with an additional label for "id". Click the circled "x" next to the "id" label to remove it. Now the chart doesn't have that white bar in the middle with the sample IDs. 
-* If you click the "Aggregate" checkbox, instead of plotting a separate vertical line for each sample, it will aggregate the data for all samples in a given "pop" (by default summing but can switch to averaging) and plot a single bar for each population. While this is cool to see, it's not what the commentary's plot looks like, so don't leave the "Aggregate" option checked.
-* The "Series" section lists k1, k2, k3, k4, k5, k6, and k7 all as their own series.
+- [ ] Switch the "Stacking" selection from "None" to "100%". 
+
+Now the vertical white stripes are not visible in the chart and the Chart type was automatically updated to "100% stacked column chart". Every sample has a single vertical line where the proportions for each of the ancestry clusters is represented in that vertical line.
+- [ ] The X-axis shows "pop" with an additional label for "id". Click the circled "x" next to the "id" label to remove it. 
+
+Now the chart doesn't have that white bar in the middle with the sample IDs. 
+
+If you click the "Aggregate" checkbox, instead of plotting a separate vertical line for each sample, it will aggregate the data for all samples in a given "pop" (by default summing but can switch to averaging) and plot a single bar for each population. While this is cool to see, it's not what the commentary's plot looks like, so:
+
+- [ ] Ensure the "Aggregate" option is **not** checked/selected.
+- [ ] The "Series" section lists k1, k2, k3, k4, k5, k6, and k7 all as their own series.
 
 We can customize the plot to appear closer to the original plot. 
 
-* Click the "Customize" tab of the Chart editor panel.
-* Under "Series", select "k1" from the dropdown.
-* For Fill color, select the plus sign (`+` "add a custom color") and enter #30A9E1 in the "Hex" box.
-* Click the green "OK" button.
-* Using this table to find the appropriate Hex value, repeat the process for the remaining series (k2, k3, k4, k5, k6, and k7).
+- [ ] Click the "Customize" tab of the Chart editor panel.
+- [ ] Under "Series", select "k1" from the dropdown.
+- [ ] For Fill color, select the plus sign (`+` "add a custom color") and enter #30A9E1 in the "Hex" box.
+- [ ] Click the green "OK" button.
+- [ ] Using this table to find the appropriate Hex value, repeat the process for the remaining series (k2, k3, k4, k5, k6, and k7).
 
 | Cluster | Hex |
 | :----   | :-------: |
@@ -1619,25 +1636,26 @@ For the 3 remaining ways that the plot looks different than the commentary plot,
 
 1. The commentary plot has horizontal lines instead of vertical lines. 
 
-* Go back to the "Setup" tab of the "Chart editor".
-* For "Chart type", scroll down to the "Bar" section and select the furthest right option that shows stacked bars the full width of the plot.
-* Back on the Setup tab "Chart type" should say: "100% stacked bar chart".
+- [ ] Go back to the "Setup" tab of the "Chart editor".
+- [ ] For "Chart type", scroll down to the "Bar" section and select the furthest right option that shows stacked bars the full width of the plot.
+- [ ] Back on the Setup tab "Chart type" should say: "100% stacked bar chart".
 
 2. The population order does not match.
 
-* Recreate these graphing steps in the `Testing Sort 2` sheet (from the wrangling section). The population order should match at the end of it.
+- [ ] Recreate these graphing steps in the `Testing Sort 2` sheet (from the wrangling section). The population order should match at the end of it.
 
 3. Populations are named more than once 
 
-* There is nothing we can directly do for this plot to fix the issue. However, we can make a separate plot for each population and later combine them. This is a time consuming and repetitive process. For sake of the example, we will do this twice.
-* Navigate to the `Testing Filter 1` sheet (from the wrangling section). 
-* Create a chart with the data:
-  * Chart type "100% stacked bar chart"
-  * For the Y-axis "pop" within the "Setup" tab of the "Chart editor" panel, click the three dots and "Remove" to remove the population labels.
-  * Update the Series colors in the "Customize" tab
-  * Add "Amhara" under the "Title text" option of the "Chart & axis titles" section of the "Customize" tab.
+There is nothing we can directly do for this plot to fix the issue. However, we can make a separate plot for each population and later combine them. This is a time consuming and repetitive process. For sake of the example, we will do this twice.
 
-* Repeat the filtering process from the Data Wrangling section together with the building the chart process for the "Nama", "Rwandese", and "Han Chinese" populations all separately.
+- [ ] Navigate to the `Testing Filter 1` sheet (from the wrangling section). 
+- [ ] Create a chart with the data:
+  - [ ] Chart type "100% stacked bar chart"
+  - [ ] For the Y-axis "pop" within the "Setup" tab of the "Chart editor" panel, click the three dots and "Remove" to remove the population labels.
+  - [ ] Update the Series colors in the "Customize" tab
+  - [ ] Add "Amhara" under the "Title text" option of the "Chart & axis titles" section of the "Customize" tab.
+
+- [ ] Repeat the filtering process from the Data Wrangling section together with the building the chart process for the "Nama", "Rwandese", and "Han Chinese" populations all separately.
 
 :::{.emphasis_block}
 
@@ -1664,6 +1682,8 @@ To visualize our data, we can use an R package called `xadmix` that is meant spe
 * Whether we want to show the names or IDs of the individuals (`names`).
     * We will specify `FALSE` so that these are **not** shown in the plot. 
 * The color palette that we would like to use to represent each k (`palette`).
+
+- [ ] Run this code to create the plot:
 
 ```{r}
 xadmix::admix_barplot(ancestry_props, 
@@ -1701,37 +1721,39 @@ We want to find the average proportion of ancestry for each of the clusters for 
 
 ## Google Sheets
 
-* Click the `+` (Add Sheet) button on the bottom left of the Google Sheet.
-* Name the new sheet "Averages".
-* In A1 of the new sheet `Averages`, paste the following formula:
+- [ ] Click the `+` (Add Sheet) button on the bottom left of the Google Sheet.
+- [ ] Name the new sheet "Averages".
+- [ ] In A1 of the new sheet `Averages`, paste the following formula:
 
 ```{.default}
 =QUERY(ADMIXTURE_ancestry_props!A2:I1914, "Select A, AVG(C), AVG(D), AVG(E), AVG(F), AVG(G), AVG(H), AVG(I) WHERE A IS NOT NULL GROUP BY A")
 ```
 
-* In I1 of the sheet "Averages", enter a column name like "Sum"
-* In I2 of the sheet "Averages", paste the following formula:
+- [ ] In I1 of the sheet "Averages", enter a column name like "Sum"
+- [ ] In I2 of the sheet "Averages", paste the following formula:
 
 ```{.default}
 =SUM(B2:H2)
 ```
 
-* Propagate this formula to the other 25 rows in the column, noticing that the row numbers in the first two parts of the formula will increase by one each time (which is good).
-  * Copy/paste or drag
-* Notice that the sums should be 1 or really close to 1 - would at least reasonably round to 1.
+- [ ] Propagate this formula to the other 25 rows in the column, noticing that the row numbers in the first two parts of the formula will increase by one each time (which is good).
+  - [ ] Copy/paste or drag
+- [ ] Notice that the sums should be 1 or really close to 1 - would at least reasonably round to 1.
 
-* In J1 of the sheet "Averages", enter a column name like "Which Max"
-* In J2 of the sheet "Averages", paste the following formula:
+- [ ] In J1 of the sheet "Averages", enter a column name like "Which Max"
+- [ ] In J2 of the sheet "Averages", paste the following formula:
 
 ```{.default}
 =XLOOKUP(MAX(B2:H2), B2:H2, ADMIXTURE_ancestry_props!C$1:I$1)
 ```
 
-* Propagate this formula to the other 25 rows in the column.
+- [ ] Propagate this formula to the other 25 rows in the column.
 
 ## R
 
 avocado Explain use of anonymous functions and link to the style guide: https://style.tidyverse.org/functions.html#anonymous-functions
+
+- [ ] Here we will apply these functions to preform the analysis in R:
 
 ```{r}
 avg_props <- ancestry_props %>% 
@@ -1806,7 +1828,9 @@ ottrpal::include_slide("https://docs.google.com/presentation/d/1fmPgoGk8KCZvRQx9
 
 In the example above, each sample originally had a single row for its data with different columns having different k proportions. Rows summed to 1. However, looking at the same data transformed to be long form, each sample now has multiple rows with only one column having proportions, but the corresponding value in the "subcategory" column tells you which k proportion that is.
 
-This long form will allow us to work with all of the k columns at once. To do so we will use a function called `pivot_longer`. We need to specify (1: `cols`) what columns to pivot, (2: `values_to`) what to name the new column where the values will go, and (3: `names_to`) what to name the column were the original column names will be used as values. 
+This long form will allow us to work with all of the k columns at once. 
+
+- [ ] To do so we will use a function called `pivot_longer`. We need to specify (1: `cols`) what columns to pivot, (2: `values_to`) what to name the new column where the values will go, and (3: `names_to`) what to name the column were the original column names will be used as values. 
 
 
 ```{r}
@@ -1815,7 +1839,7 @@ ancestry_long <- ancestry_props %>%
 
 ```
 
-Let's check our work with `head` again.
+- [ ] Let's check our work with `head` again.
 
 ```{r}
 head(ancestry_long)
@@ -1826,7 +1850,7 @@ Nice! Now we have all our k values in one column and another column indicating w
 
 Now we will use this to make a plot like the one in the paper. We will use the `ggplot` function of the `ggplot2` package. This is a famous R package for making visualizations. First we need to specify our aesthetics with the `aes` function to indicate what data will be on what axis and how we might color or group our data. In our case we want `id`(which is the gene name)  on the y axis, `prop` on the x axis, and we want to color by what k it came from (`which_k`).  
 
-We will create a bar plot so we need to specify that with the `geom_bar` function. We need to tell R to plot the raw values of y, and we can do that using the `stat = "identity"` argument. Otherwise, it would count the number of rows for unique values in x. 
+- [ ] We will create a bar plot so we need to specify that with the `geom_bar` function. We need to tell R to plot the raw values of y, and we can do that using the `stat = "identity"` argument. Otherwise, it would count the number of rows for unique values in x. 
 
 ```{r}
  ancestry_long %>%
@@ -1845,7 +1869,7 @@ OK not bad! We have made a plot that kinda looks like what we are trying to recr
 
 OK first let's try to tackle those white lines. If we add an argument of `width = 1` to our `geom_bar()` function, this will allow all the bars to touch each other with no space between them. In other words they will take up the full space (up to 1). We can see how this looks compared to a plot with a smaller width argument. 
 
-First let's try a much smaller width of .1. Here we can see that this makes a large amount of gray or white space between all the groups. 
+- [ ] First let's try a much smaller width of .1. Here we can see that this makes a large amount of gray or white space between all the groups. 
   
 ```{r}
 ancestry_long %>%
@@ -1854,7 +1878,7 @@ ancestry_long %>%
              fill = factor(which_k))) +
   geom_bar(stat = "identity", width = .1) 
 ```
-Now we will use width of 1. 
+- [ ] Now we will use width of 1. 
 
 
 ```{r}
@@ -1868,7 +1892,7 @@ Nice, that is looking more like the plot we are aiming for.
 
 Ok now let's try to tackle that y-axis - it is basically impossible to see what is happening right now. Let's try filtering our data first to just one population to make sure we are seeing what we expect and then we will clean it up. We can use the `filter()` function to filter our data. We need to specify that we are looking for a specific string value such as "Amhara" for the rows of the `pop` column. Therefore we can use `filter(pop == "Amhara")`. We need a double equal sign to tell R that we need a value exactly equal to the string. A single equal sign is often used to indicate values for arguments like when we used `width = 1`. So when R needs to know about a condition of equality or that a value needs to equal something specific, we need use two equal signs. 
 
-
+- [ ] Now let's try that out:
 
 ```{r}
 ancestry_long %>% dplyr::filter(pop == "Amhara" ) %>%
@@ -1884,6 +1908,9 @@ We can see from this that the y-axis is the value for the `id` column. We would 
 
 Let's stick with filtering to just this one population so we can really see what is happening. Let's remove the ID label and then we can add a label for the full population. To remove the current y-axis, we can use the `theme()` function and use the `axis.text.y = element_blank()` argument to remove the values. This is a bit of a more complicated function. It has some specific requirements for how it is used, but it can change the look of nearly every aspect of a plot. See the [documentation for this function](https://ggplot2.tidyverse.org/reference/theme.html) to learn more. Basically, it can take many different options as things to modify, such as `axis.text.y`, which indicates that we want to modify the text of the y-axis and `element_blank()` is used to remove it.  We can also remove our legend for the clusters as we don't have that in the plot we are trying to replicate. We can use `legend.position = "none"` for that. This may seem a bit tricky but programmers and scientists would look up what the documentation suggests to know how to do this. 
 
+
+- [ ] Now let's add the `theme()` function here:
+
 ```{r}
 ancestry_long %>% filter(pop == "Amhara") %>%
   ggplot(aes(y=id,
@@ -1895,7 +1922,9 @@ ancestry_long %>% filter(pop == "Amhara") %>%
 
 ```
 
-We still seem to have tick marks so let's get rid of those. We can use `axis.ticks = element_blank()` to do so, similar to how we removed the y-axis text.
+We still seem to have tick marks so let's get rid of those. 
+
+- [ ] We can use `axis.ticks = element_blank()` to do so, similar to how we removed the y-axis text.
 
 
 
@@ -1910,7 +1939,9 @@ ancestry_long %>% filter(pop == "Amhara") %>%
         legend.position = "none") 
 
 ```
-Notice how it still says "id" on the left? This is the y-axis label. We can remove that by renaming it to nothing  by adding `ylab = ""`. Notice that there is nothing between the quotes here. 
+Notice how it still says "id" on the left? This is the y-axis label. 
+
+- [ ] We can remove that by renaming it to nothing  by adding `ylab = ""`. Notice that there is nothing between the quotes here. 
 
 
 ```{r}
@@ -1926,7 +1957,9 @@ ancestry_long %>% filter(pop == "Amhara") %>%
 
 ```
 
-Nice! We are getting there. Now let's add the label for the population. This is a bit of an advanced method, but we can do so making something called a facet column using the `facet_col` function of the `ggforce` package. We need to specify what column we want to use to label. We know we want the `pop` column since we want to have our populations listed. We use a tilde or `~` to indicate what to use. Then we need to tell where we want this to be listed and to match the plot we are aiming for, we should use the left. We can use `strip.position = "left"` to do so (otherwise it will be at the top by default).
+Nice! We are getting there. 
+
+- [ ] Now let's add the label for the population. This is a bit of an advanced method, but we can do so making something called a facet column using the `facet_col` function of the `ggforce` package. We need to specify what column we want to use to label. We know we want the `pop` column since we want to have our populations listed. We use a tilde or `~` to indicate what to use. Then we need to tell where we want this to be listed and to match the plot we are aiming for, we should use the left. We can use `strip.position = "left"` to do so (otherwise it will be at the top by default).
 
 
 ```{r}
@@ -1945,6 +1978,9 @@ ancestry_long %>% filter(pop == "Amhara") %>%
 ```
 Nice! This is really starting to look good. One final thing we could do is rotate the text so that it isn't vertical to match the Nature Commentary figure. We could also get rid of the gray background. To do so we, we need to add a couple of arguments to the `theme` function. We can use the `strip.text.y.left` function to do this and we specify that we want the angle of the text to be zero using `element_text(angle = 0)`. To remove the background we can use `strip.background = element_blank()` (like we did earlier with the y-axis text).
 
+
+- [ ] Now let's implement these ideas in R: 
+
 ```{r}
 ancestry_long %>% filter(pop == "Amhara") %>%
   ggplot(aes(y=id,
@@ -1961,7 +1997,7 @@ ancestry_long %>% filter(pop == "Amhara") %>%
              strip.position = "left")
 
 ```
-OK now let's see how that looks for all of the populations. To do so we need to remove our filter.
+- [ ] Now let's implement these ideas in R: OK now let's see how that looks for all of the populations. To do so we need to remove our filter.
 
 ```{r fig.width = 5, fig.height = 10}
 ancestry_long %>% 
@@ -1980,7 +2016,9 @@ ancestry_long %>%
             scales = "free_y")
 
 ```
-Ok so this looks a bit odd because all of the populations have the same height even though some populations have more individuals than others. So we need to tell R that is ok for our y-axis populations to take up different amounts of space and to have different values for the y-axis. We can allow for this using `scale = "free_y"` to let the y axis vary and `space = "free"` in the `facet_col` function to show in a relative manner how many samples are in each population based on the height. 
+Ok so this looks a bit odd because all of the populations have the same height even though some populations have more individuals than others. 
+
+- [ ] Now let's implement these ideas in R: So we need to tell R that is ok for our y-axis populations to take up different amounts of space and to have different values for the y-axis. We can allow for this using `scale = "free_y"` to let the y axis vary and `space = "free"` in the `facet_col` function to show in a relative manner how many samples are in each population based on the height. 
 
 
 ```{r fig.width = 5, fig.height = 10}
@@ -2005,7 +2043,9 @@ Now let's take a look at the figure we are trying to replicate again.
 
 <img src="resources/images/nat_com_fig.png" alt="Nat Comm image to replicate">
 
-Looks like the major thing left now is the color. We can adjust it and make it match by using something called hex codes. These are very specific codes for colors. We can use the `scale_fill_manual()` function to color each of our clusters with the colors used in the original plot. We already figured out what these were, but you can check them using websites like https://imagecolorpicker.com/ to identify the original color hex codes. We have also figured out which k matches which color by trying this out a bit, but here we add this to our plot code. 
+Looks like the major thing left now is the color. We can adjust it and make it match by using something called hex codes. These are very specific codes for colors. We can use the `scale_fill_manual()` function to color each of our clusters with the colors used in the original plot. We already figured out what these were, but you can check them using websites like https://imagecolorpicker.com/ to identify the original color hex codes. 
+
+- [ ] Now let's implement these ideas in R: We have also figured out which k matches which color by trying this out a bit, but here we add this to our plot code. 
 
 ```{r fig.width = 5, fig.height = 10}
 ancestry_long %>% 
@@ -2028,7 +2068,10 @@ ancestry_long %>%
                     values = c("#2B284B", "#FFE6AD", "#30A9E1", "#056EB5", "#2BA06A", "#EC5D25", "#A41252"))
 
 ```
-Finally, it looks like our clusters are in reverse order. We can fix that with the `group` argument of `ggplot` and group our plot by population.
+Finally, it looks like our clusters are in reverse order. 
+
+
+- [ ] Now let's implement these ideas in R: We can fix that with the `group` argument of `ggplot` and group our plot by population.
 
 </details>
 
@@ -2071,7 +2114,7 @@ One more thing that the original plot has that our plot doesn't have is a bar on
 
 To do this we need to figure out what the top k cluster is for each population and region.
 
-First let's save our original plot to an object so we can refer to it and add our new plot to it. Let's call it `plot1`. 
+- [ ] Now let's implement these ideas in R: First let's save our original plot to an object so we can refer to it and add our new plot to it. Let's call it `plot1`. 
 
 ```{r}
 plot1 <- ancestry_long %>% 
@@ -2101,6 +2144,9 @@ We already found the top k for each population earlier in the Data Analysis sect
 
 Now, let's plot this, specifically we just want to have a color bar for each population, but to make sure we're sizing it properly, we should join the `avg_props` data frame to the `ancestry_long` data frame. Otherwise the facet panel sizes won't align well. However, we don't need all of the columns from `avg_props`. We really just want the `max_k_for_pop` and `pop` columns.
 
+
+- [ ] Now let's implement these ideas in R: 
+
 ```{r}
 to_plot2 <- dplyr::full_join(ancestry_long, 
                       avg_props %>% 
@@ -2111,6 +2157,7 @@ to_plot2 <- dplyr::full_join(ancestry_long,
 
 To make this side plot, we will use a similar method as before, we want the same colors for example. Here we will fill this plot with the color that corresponds to the cluster that was typically the highest for the population.
 
+- [ ] Now let's implement these ideas in R: 
 
 ```{r}
 plot2 <- to_plot2 %>% 
@@ -2136,7 +2183,7 @@ plot2 <- to_plot2 %>%
 ```
 
 
-Now let's put our plots together. We can do so using the `patchwork` package. This allows us to combine plots with the plus sign. We can also specify how much width each should take up with the `plot_layout()` function. 
+- [ ] Now let's put our plots together. We can do so using the `patchwork` package. This allows us to combine plots with the plus sign. We can also specify how much width each should take up with the `plot_layout()` function. 
 
 ```{r fig.width = 5.5, fig.height = 12}
 plot1 + plot2 +
