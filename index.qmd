@@ -1162,7 +1162,7 @@ ottrpal::include_slide("https://docs.google.com/presentation/d/1fmPgoGk8KCZvRQx9
 
 #### Single across a range
 
-Instructions for trying `ARRAYFORMULA` & `SUBSTITUTE` for a single substitution:
+**Instructions for trying `ARRAYFORMULA` & `SUBSTITUTE` for a single substitution**:
 
 - [ ] In the `Copy of ADMIXTURE_ancestry_props` sheet, click the down arrow next to the "A" for the "A" column and select `"+ Insert 1 column right"`. 
 - [ ] Enter `=ARRAYFORMULA(SUBSTITUTE(A1:A1914, "pop", "Test"))` in B1. 
