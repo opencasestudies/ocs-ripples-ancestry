@@ -1,11 +1,15 @@
 admixture: |
   Filler
+advantageous: |
+  Filler
 ancestry: |
   An individual's personal understanding of their genomic heritage, genealogy, or family history. Often self-reported.
 cell: |
   filler.
 chromosome: |
   DNA that is compactly stored by being wound around histone proteins. Found in the nucleus of the cell. Humans have 23 pairs of chromosomes.
+Clustering: |
+  A formalized approach or algorithm used to group things based on their similarities such that things that are closely related are grouped together and things that are not closely related are in different groups.
 codon: |
   Stretch of 3 nucleotides in RNA that is "read" during translation -- each codon corresponding to a specific amino acid in the protein product
 Deletion: |
@@ -60,8 +64,14 @@ Reproducibility: |
   Filler.
 RNA: |
   Single stranded ... RNA is the result of transcription (DNA --> RNA)
+robust: |
+  Filler.
+sequencing: |
+  Filler.
 silent mutation: |
   filler.
+soft assignment: |
+  Filler.
 somatic: |
   Filler
 Substitution: |
