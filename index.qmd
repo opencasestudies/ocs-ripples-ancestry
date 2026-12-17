@@ -170,7 +170,7 @@ Throughout the case study, a tab structure will be used. By default instructions
 
 ### Google Sheets
 
-You will need a Google account/Gmail. Use [these instructions](https://support.google.com/accounts/answer/27441?hl=en&co=GENIE.Platform%3DAndroid&ai1hc=1) to create an account. Note that there you can create an account intended for children if needed. 
+- [ ] You will need a Google account/Gmail. Use [these instructions](https://support.google.com/accounts/answer/27441?hl=en&co=GENIE.Platform%3DAndroid&ai1hc=1) to create an account. Note that there you can create an account intended for children if needed. 
 
 ### R
 
