@@ -398,7 +398,7 @@ Our main question(s)
 | Create an ancestry plot   | Using a package or built-in method to create a stacked bar chart | [Data Visualization](https://www.opencasestudies.org/ocs-ripples-ancestry/#data-visualization) |
 | Describe what different elements of the ancestry plot represent | Explore the ancestry stacked bar graph | [Data Exploration](https://www.opencasestudies.org/ocs-ripples-ancestry/#data-exploration), [Data Visualization](https://www.opencasestudies.org/ocs-ripples-ancestry/#data-visualization) |
 | Combine two plots together  | Make two separate plots but use programming to ensure they are displayed together | R specific activity: [Reinforcement Exercise](https://www.opencasestudies.org/ocs-ripples-ancestry/#reinforcement-exercise) |
-| Investigate how to customize data visualization aesthetics | Using `ggplot` to have more control over how the stacked bar chart appears | R specific activity: [Reinforcement Exercise](https://www.opencasestudies.org/ocs-ripples-ancestry/#reinforcement-exercise) |
+| Investigate how to customize data visualization aesthetics | Using Google Sheets options or `ggplot` in R to have more control over how the stacked bar chart appears | [Data Visualization](https://www.opencasestudies.org/ocs-ripples-ancestry/#data-visualization), [Reinforcement Exercise (R specific activity)](https://www.opencasestudies.org/ocs-ripples-ancestry/#reinforcement-exercise) |
 | Describe how data can take different shapes: long and wide | Relate how the same data can be represented in either a long or wide format and discuss when each is needed. | [Data Wrangling](https://www.opencasestudies.org/ocs-ripples-ancestry/#data-wrangling), [Reinforcement Exercise](https://www.opencasestudies.org/ocs-ripples-ancestry/#reinforcement-exercise) |
 | Explain how clustering can help identify groups | Explore what is clustering is and then cluster some objects together into groups | [Context](https://www.opencasestudies.org/ocs-ripples-ancestry/#clustering), [Clustering activities](https://www.opencasestudies.org/ocs-ripples-ancestry/#clustering-activities) |
 | Summarize means within a dataset | Finding the average proportion of ancestry for each ancestry cluster for each population group of individuals | [Data Analysis](https://www.opencasestudies.org/ocs-ripples-ancestry/#data-analysis) |
@@ -408,38 +408,6 @@ Our main question(s)
 | Recognize the patterns of genetic variation across continents | Discuss expected genetic variation among populations | [Context](https://www.opencasestudies.org/ocs-ripples-ancestry/#context) |
 
 :::
-
-***
-
-We will begin by loading the packages that we will need:
-
-```{r, message = FALSE, warning = FALSE}
-library(here)
-library(readr)
-library(dplyr)
-library(DT)
-library(tidyverse)
-install.packages("xadmix", repos = "https://cloud.r-project.org")
-library(xadmix)
-library(ggplot2)
-library(patchwork)
-install.packages("ggforce", repos="https://cloud.r-project.org/")
-library(ggforce) #for facet_col
-```
-
-| Package | Use |
-|-------------------------------|----------------------------------------|
-| [here](https://github.com/jennybc/here_here){target="_blank"} | to easily load and save data |
-| [readr](https://readr.tidyverse.org/){target="_blank"} | to import data files |
-| [dplyr](https://dplyr.tidyverse.org/){target="_blank"} | to manipulate data |
-| [tidyverse](https://tidyverse.org/){target="_blank"} | to manipulate and visualize data |
-| [xadmix](https://cran.r-project.org/web/packages/xadmix/index.html){target="_blank"} | to create an admixture stacked bar chart |
-| [patchwork](https://patchwork.data-imaginist.com/){target="_blank"} | to combine plots |
-| [ggforce](https://ggforce.data-imaginist.com/){target="_blank"} | to extend the plotting capabilities of ggplot2 |
-
-The first time we use a function, we will use the `::` to indicate which package we are using. Unless we have overlapping function names, this is not necessary, but we will include it here to be informative about where the functions we will use come from.
-
-***
 
 # **Context**
 
@@ -830,6 +798,18 @@ Clustering and sampling.
 
 Tools exist to estimate and control for the relatedness of genomes within samples that look at associations between genetic variation and disease. However, ....
 
+# **Clustering activities**
+
+------------------------------------------------------------------------
+
+Add candy example
+
+Add hands-on activity possibilities
+
+Add Machine learning clothing classification example
+
+***
+
 # **Limitations**
 
 ------------------------------------------------------------------------
@@ -915,15 +895,95 @@ First, let's explore some clustering activities to better understand what cluste
 
 ***
 
-# **Clustering activities**
+# **Packages and Setup**
 
 ------------------------------------------------------------------------
 
-Add candy example
+:::{.panel-tabset}
 
-Add hands-on activity possibilities
+## Google Sheets
 
-Add Machine learning clothing classification example
+Navigate to [your Google Drive home](https://drive.google.com/drive/u/0/home) and create a new Google Sheet.
+
+- [ ] Click the `+ New` button in the top left.
+- [ ] Select `Google Sheets` from the dropdown list.
+- [ ] Confirm that this has opened a blank, "Untitled spreadsheet".
+- [ ] Rename the Google sheet something relevant like `Ancestry data` by clicking the "Untitled spreadsheet" name in the top left, selecting the words, and replacing them with your new title.
+
+Formulas and menu options are the primary way that you work with data in Google Sheets. (Formulas will be explained more later.) We do not need to install any adds-on or extensions. We will only be using formulas or menu options that are automatically available in Google Sheets.
+
+## R
+
+When working with R it can be very helpful to work with what are called [scientific notebooks](https://hutchdatascience.org/Tools_for_Reproducible_Workflows_in_R/setting-up-your-project.html#scientific-notebooks-rmd-or-qmd) to help you see the output of your code as you write it. Check out [this course](https://hutchdatascience.org/Tools_for_Reproducible_Workflows_in_R/setting-up-your-project.html#scientific-notebooks-rmd-or-qmd) for more information on how these are used to help make data analyses transparent. We will have you do your work in one type of notebook called [Quarto](https://quarto.org/). 
+- [ ] Within RStudio, [create a new Quarto document](https://quarto.org/docs/computations/r.html#creating-documents).
+  - [ ] [Install the `rmarkdown` package first, if you need it](https://quarto.org/docs/computations/r.html#installation)
+  - [ ] Title the document something like `Ancestry data`.
+  - [ ] Click the "Create" button on the bottom right.
+- [ ] Review how to work with [code blocks in a Quarto document](https://quarto.org/docs/computations/r.html#code-blocks)
+
+Functions are the primary way that you work with data in R. A group of related functions are packaged together into "packages". While R provides many core packages that are automatically available when using R (including R in RStudio), additional helpful packages are often needed or preferred by R users. These packages need to be installed (once) and loaded (every new R session). The `library()` function is used to load a specific package. For example, we would load the package `ggplot2` for plotting using `library(ggplot2)`.
+
+We will begin by installing and loading the additional packages that we will need:
+
+```{r, message = FALSE, warning = FALSE}
+library(here)
+library(readr)
+library(dplyr)
+library(tidyr)
+install.packages("xadmix", repos = "https://cloud.r-project.org")
+library(xadmix)
+library(ggplot2)
+library(patchwork)
+install.packages("ggforce", repos="https://cloud.r-project.org/")
+library(ggforce)
+```
+
+:::{.troubleshooting}
+You may need to install several of these R packages.
+
+If you try to load a package and get the error
+
+> Error in library(packageName) : there is no package called 'packageName'
+
+that means that the package is not installed.
+
+Use the following to install a package if you observe that error (replacing `packageName` with the package name):
+
+```{r, eval = FALSE}
+install.packages("packageName")
+```
+
+Or the following to install multiple packages (replacing `packageName#` with the package name):
+
+```{r, eval = FALSE}
+install.packages(c("packageName1", "packageName2", "packageName3"))
+```
+
+You can proactively use the following command to install a package if it's not already installed (replacing both uses of `packageName` with the package name):
+
+```{r, eval = FALSE}
+if (!requireNamespace("packageName", quietly = TRUE)) {
+  install.packages("packageName")
+}
+```
+
+:::
+
+
+| Package | Use |
+|-------------------------------|----------------------------------------|
+| [here](https://github.com/jennybc/here_here){target="_blank"} | to easily load and save data |
+| [readr](https://readr.tidyverse.org/){target="_blank"} | to import data files |
+| [dplyr](https://dplyr.tidyverse.org/){target="_blank"} | to work with data (the contents); also provides the `%>%` (pipe) to string functions together |
+| [tidyr](https://tidyr.tidyverse.org/){target="_blank"} | to work with data (the shape or structure) |
+| [xadmix](https://cran.r-project.org/web/packages/xadmix/index.html){target="_blank"} | to create an admixture stacked bar chart |
+| [ggplot2](https://ggplot2.tidyverse.org){target="_blank"} | to visualize data |
+| [patchwork](https://patchwork.data-imaginist.com/){target="_blank"} | to combine plots |
+| [ggforce](https://ggforce.data-imaginist.com/){target="_blank"} | to extend the plotting capabilities of ggplot2 |
+
+The first time we use a function, we will use the `::` to indicate which package we are using. Unless we have overlapping function names, this is not necessary, but we will include it here to be informative about where the functions we will use come from.
+
+:::
 
 ***
 
@@ -935,14 +995,7 @@ Add Machine learning clothing classification example
 
 ## Google Sheets
 
-- [ ] First, navigate to [your Google Drive home](https://drive.google.com/drive/u/0/home) to create a new Google Sheet.
-
-  - [ ] Click the `+ New` button in the top left.
-  - [ ] Select `Google Sheets` from the dropdown list.
-  - [ ] This will open a blank, "Untitled spreadsheet".
-  - [ ] Rename the Google sheet something relevant like `Ancestry data` by clicking the "Untitled spreadsheet" name in the top left, selecting the words, and replacing them with your new title.
-
-- [ ] Next, download the data file with estimated ancestry proportions for each sample with this link: [https://github.com/opencasestudies/ocs-ripples-ancestry/raw/refs/heads/main/data/wrangled/ADMIXTURE_ancestry_props.txt](https://github.com/opencasestudies/ocs-ripples-ancestry/raw/refs/heads/main/data/wrangled/ADMIXTURE_ancestry_props.txt)
+- [ ] Download the data file with estimated ancestry proportions for each sample with this link: [https://github.com/opencasestudies/ocs-ripples-ancestry/raw/refs/heads/main/data/wrangled/ADMIXTURE_ancestry_props.txt](https://github.com/opencasestudies/ocs-ripples-ancestry/raw/refs/heads/main/data/wrangled/ADMIXTURE_ancestry_props.txt)
 
   * Note that this file is named `ADMIXTURE_ancestry_props.txt`.
   - [ ] Note where this file downloaded on your computer. (Is it in your `Downloads` folder?) You will need to know in order to import it into Google Sheets
@@ -999,7 +1052,7 @@ This code specifies that the column names should be "pop" for column 1, "id" for
 - [ ] Let's take a look at a few rows now. We can use the `slice` function to get the data for a single row. Say we want the 500th row, we can do so like this:
 
 ```{r}
-slice(ancestry_props, 500) 
+dplyr::slice(ancestry_props, 500) 
 ```
 
 
@@ -1455,7 +1508,7 @@ head(ancestry_props)
 - [ ] Let's use the `distinct` function to check that we have all the distinct populations we expect:
 
 ```{r}
-distinct(ancestry_props, pop) 
+dplyr::distinct(ancestry_props, pop) 
 ```
 
 - [ ] This shows only some of the names, and we can see that there are 29 values, so let's add a print statement to show more.
@@ -1508,7 +1561,7 @@ distinct(ancestry_props, pop)
 ```{r}
 
 ancestry_props <- ancestry_props %>%
-         dplyr::mutate(pop = factor(pop,
+         mutate(pop = factor(pop,
                       levels = c("Nama", "Zulu", "Mende", "Esan", "Yoruba", "Mandinka", "African Caribbean", "African American", "Banyarwanda", "Banyankole", "Bakiga", "Barundi", "Rwandese", "Baganda", "Luhya", "Gumuz", "Somali", "Wolayta", "Oromo", "Amhara", "Egyptian", "Gujarati", "Mexican", "British", "Italian", "Han Chinese"))
             ) 
 
@@ -1723,10 +1776,10 @@ avocado Explain use of anonymous functions and link to the style guide: https://
 
 ```{r}
 avg_props <- ancestry_props %>% 
-  group_by(pop) %>% 
-  summarize(across(starts_with("k"), \(x) mean(x))) %>% 
-  rowwise() %>%
-  mutate(max_k_for_pop = which.max(c_across(starts_with("k")))) %>%
+  dplyr::group_by(pop) %>% 
+  dplyr::summarize(dplyr::across(starts_with("k"), \(x) mean(x))) %>% 
+  dplyr::rowwise() %>%
+  mutate(max_k_for_pop = which.max(dplyr::c_across(starts_with("k")))) %>%
   mutate(max_k_for_pop = paste0("k", max_k_for_pop)) %>%
   mutate(sumProps = rowSums(pick(starts_with("k"))))
 
@@ -1801,7 +1854,7 @@ This long form will allow us to work with all of the k columns at once.
 
 ```{r}
 ancestry_long <- ancestry_props %>%
-  pivot_longer(cols = starts_with("k"), values_to = "prop", names_to = "which_k")
+  tidyr::pivot_longer(cols = starts_with("k"), values_to = "prop", names_to = "which_k")
 
 ```
 
@@ -1820,10 +1873,10 @@ Now we will use this to make a plot like the one in the paper. We will use the `
 
 ```{r}
  ancestry_long %>%
-  ggplot(aes(y=id,
+  ggplot2::ggplot(ggplot2::aes(y=id,
              x=prop,
              fill = factor(which_k)))+
-  geom_bar(stat = "identity") 
+  ggplot2::geom_bar(stat = "identity") 
 
 ```
 
@@ -1861,7 +1914,7 @@ Ok now let's try to tackle that y-axis - it is basically impossible to see what 
 - [ ] Now let's try that out:
 
 ```{r}
-ancestry_long %>% filter(pop == "Amhara" ) %>%
+ancestry_long %>% dplyr::filter(pop == "Amhara" ) %>%
   ggplot(aes(y=id,
              x=prop,
              fill = factor(which_k))) +
@@ -1883,7 +1936,7 @@ ancestry_long %>% filter(pop == "Amhara") %>%
              x=prop,
              fill = factor(which_k))) +
   geom_bar(stat = "identity", width = 1) + 
-  theme(axis.text.y = element_blank(),
+  ggplot2::theme(axis.text.y = ggplot2::element_blank(),
         legend.position = "none") 
 
 ```
@@ -1919,7 +1972,7 @@ ancestry_long %>% filter(pop == "Amhara") %>%
   theme(axis.text.y = element_blank(),
         axis.ticks = element_blank(),
         legend.position = "none") +
-  ylab("")
+  ggplot2::ylab("")
 
 ```
 
@@ -1938,7 +1991,7 @@ ancestry_long %>% filter(pop == "Amhara") %>%
         axis.ticks = element_blank(),
         legend.position = "none") +
   ylab("") +
-  facet_col(~pop, 
+  ggforce::facet_col(~pop, 
              strip.position = "left")
 
 ```
@@ -1956,7 +2009,7 @@ ancestry_long %>% filter(pop == "Amhara") %>%
   theme(axis.text.y = element_blank(),
         legend.position = "none",
         axis.ticks = element_blank(),
-        strip.text.y.left = element_text(angle = 0),
+        strip.text.y.left = ggplot2::element_text(angle = 0),
         strip.background = element_blank()) +
   ylab("") +
   facet_col(~pop, 
@@ -2030,7 +2083,7 @@ ancestry_long %>%
             scales = "free_y",
             space = "free")+
   
-  scale_fill_manual(breaks = c("k6", "k7", "k1", "k4", "k5", "k3", "k2"),
+  ggplot2::scale_fill_manual(breaks = c("k6", "k7", "k1", "k4", "k5", "k3", "k2"),
                     values = c("#2B284B", "#FFE6AD", "#30A9E1", "#056EB5", "#2BA06A", "#EC5D25", "#A41252"))
 
 ```
@@ -2114,9 +2167,9 @@ Now, let's plot this, specifically we just want to have a color bar for each pop
 - [ ] Now let's implement these ideas in R: 
 
 ```{r}
-to_plot2 <- full_join(ancestry_long, 
+to_plot2 <- dplyr::full_join(ancestry_long, 
                       avg_props %>% 
-                        select(pop, max_k_for_pop),
+                        dplyr::select(pop, max_k_for_pop),
                       by = "pop"
                       )
 ```
@@ -2153,7 +2206,7 @@ plot2 <- to_plot2 %>%
 
 ```{r fig.width = 5.5, fig.height = 12}
 plot1 + plot2 +
-  plot_layout(widths = c(5,0.5), heights=c(12))
+  patchwork::plot_layout(widths = c(5,0.5), heights=c(12))
 
 plot1 
 ```
