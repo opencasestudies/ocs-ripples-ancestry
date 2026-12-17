@@ -428,7 +428,7 @@ Author information
 <h2 class="anchored" data-anchor-id="how-to-use-this-case-study">How to Use This Case Study</h2>
 <div style="border: 4px solid black; padding: 1em;">
 <p>The purpose of this collection of case studies is to provide experiential guides that demonstrate the process and decision-making involved in working with real data (or use of a data science best practice).</p>
-<p><strong>Estimated Reading Time: </strong> 80 minutes (Allow additional time to follow along and perform the activities.)</p>
+<p><strong>Estimated Reading Time: </strong> 84 minutes (Allow additional time to follow along and perform the activities.)</p>
 <details>
 <summary>
 <strong>How is this calculated?</strong>
@@ -540,7 +540,7 @@ Describe what is unique about this case study, or remove this paragraph!*
 </div>
 </div>
 </div>
-<p>A <a href="https://www.nature.com/articles/d41586-022-03252-z">commentary published in the journal Nature</a> addressed the incorrect myth that humans within a group based on physical characteristics like skin and hair color are more genetically similar than humans of a continental population <span class="citation" data-cites="Carlson_Henn_Al-Hindi_Ramachandran_2022">(<a href="#ref-Carlson_Henn_Al-Hindi_Ramachandran_2022" role="doc-biblioref">Carlson et al. 2022</a>)</span>. <a href="https://www.science.org/doi/10.1126/science.1153717">An earlier paper</a> from one of the commentary authors showed that genetic ancestry seemed to correspond to the major 7 continental groups <span class="citation" data-cites="Li_etal_2008">(<a href="#ref-Li_etal_2008" role="doc-biblioref">Li et al. 2008</a>)</span>. Specifically, based on the samples they had used, the paper appeared to show that the African continental group was one cohesive group with relatively little variation within it. The authors of the more recent commentary wanted to point out that the earlier categorization of groups was related to the limited dataset they had used and a result of the sampling and representation within that specific dataset <span class="citation" data-cites="Carlson_Henn_Al-Hindi_Ramachandran_2022">(<a href="#ref-Carlson_Henn_Al-Hindi_Ramachandran_2022" role="doc-biblioref">Carlson et al. 2022</a>)</span>. Using a dataset with a greater number of samples and with more representation within the African continent led to a very different looking plot if everything else in the analysis was done similarly <span class="citation" data-cites="Carlson_Henn_Al-Hindi_Ramachandran_2022">(<a href="#ref-Carlson_Henn_Al-Hindi_Ramachandran_2022" role="doc-biblioref">Carlson et al. 2022</a>)</span>.</p>
+<p>A <a href="https://www.nature.com/articles/d41586-022-03252-z">commentary published in the journal Nature</a> addressed the incorrect myth that humans within a group based on physical characteristics like skin and hair color are more genetically similar than humans of a continental population <span class="citation" data-cites="Carlson_Henn_Al-Hindi_Ramachandran_2022">(<a href="#ref-Carlson_Henn_Al-Hindi_Ramachandran_2022" role="doc-biblioref">Carlson et al. 2022</a>)</span>. <a href="https://www.science.org/doi/10.1126/science.1153717">An earlier paper</a> from one of the commentary authors showed that genetic ancestry seemed to correspond to the major 7 continental groups <span class="citation" data-cites="Li_etal_2008">(<a href="#ref-Li_etal_2008" role="doc-biblioref">Li et al. 2008</a>)</span>. Specifically, based on the samples they had used, the paper appeared to show that the African continental group was one cohesive group with relatively little variation within it and little to no shared variation with populations from outside of Africa. The authors of the more recent commentary wanted to point out that the earlier categorization of groups was related to the limited dataset they had used and a result of the uneven population sampling and representation within that specific dataset <span class="citation" data-cites="Carlson_Henn_Al-Hindi_Ramachandran_2022">(<a href="#ref-Carlson_Henn_Al-Hindi_Ramachandran_2022" role="doc-biblioref">Carlson et al. 2022</a>)</span>. Using a dataset with a greater number of samples and with more representation within the African continent led to a very different looking plot if everything else in the analysis was done similarly <span class="citation" data-cites="Carlson_Henn_Al-Hindi_Ramachandran_2022">(<a href="#ref-Carlson_Henn_Al-Hindi_Ramachandran_2022" role="doc-biblioref">Carlson et al. 2022</a>)</span>.</p>
 <p>We will use this <a href="https://www.nature.com/articles/d41586-022-03252-z">commentary article</a> to motivate the case study. We will show how to reproduce a major figure shown below from this article and learners/instructors have the option of using either Google Sheets or R to perform the analysis and data visualization.</p>
 <p><img src="resources/images/nat_com_fig.png" alt="Nat Comm image to replicate"></p>
 <p>To explore the topics of human genetic variation and ancestry within the scope of this commentary article, we’ll first ask questions such as “What is the human genome?”, “What is genomic variation?”, and “Why should we care about human genomic variation?”. Data representing genomic variation and ancestry will be introduced, methods to group or “cluster” this data will be discussed <span class="citation" data-cites="Dhaeseleer_2005">(<a href="#ref-Dhaeseleer_2005" role="doc-biblioref">D’haeseleer 2005</a>)</span>, and ways to represent or visualize this data will be highlighted. In addition, ways to work with data will be compared and contrasted, examining the pros and cons of techniques that either utilize more manual approaches or more&nbsp;automated processing through computational work. Since the specific data we will be working with is not large, we can use either of these techniques in any case.</p>
@@ -1159,11 +1159,45 @@ How is a person’s genetic variation found and recorded?
 <section id="limitations" class="level1">
 <h1><strong>Limitations</strong></h1>
 <hr>
+<p><strong>ADMIXTURE</strong> is a tool used for ancestry analysis. Typically several separate or independent executions or runs of the tool are used for each dataset. These different runs can be compared to ensure the results are <em>consistent</em> or <em>robust</em> and the comparisons can be used to pick a representative run whose results are used for downstream analysis and visualization. The authors of the commentary have provided us with the results of a single, representative run for K = 7 clusters.</p>
+<details>
+<summary>
+More details on using the tool ADMIXTURE
+</summary>
+<ul>
+<li>For each run, inputs to the tool include:
+<ul>
+<li>the genotype/SNP data to be clustered (ancestry proportions to be estimated)</li>
+<li>parameter: the number of ancestral groups to use when clustering the data (K)</li>
+<li>parameter: a random seed (used so that the run’s results are reproducible).</li>
+</ul></li>
+<li>ADMIXTURE uses soft assignment rather than rigid assignment meaning that an individual can be assigned to multiple clusters / ancestral groups instead of just one.</li>
+<li>The tool uses a model with randomness / stochasticity involved, meaning that unless the same random seed is used, different executions of the tool (with otherwise the same parameters) will lead to different results. These results may be similar to other results, but they are unlikely to be the exact same.</li>
+<li>Within these many separate executions that are run, at first, the number of clusters (K) may be varied to find the optimal number given the data. Typically, researchers utilize a quantitative approach to find the optimal K: minimize the cross-validation error.</li>
+<li>Once a K is chosen, the different executions only vary the random seed that is used. Results are compared to see what clustering pattern is most often observed across runs and then users pick the run with the highest log likelihood among those with that consensus clustering pattern.</li>
+<li>The number of iterations used by the model within a single run is either determined by the user who sets a maximum number of iterations to run or when the log likelihood increase between iterations no longer exceeds a specific cutoff. This is explained in <a href="https://dalexander.github.io/admixture/admixture-manual.pdf">section 2.7 “Termination criteria” of the ADMIXTURE software manual</a>.</li>
+</ul>
+<p>The Supplementary Material provided by <span class="citation" data-cites="Li_etal_2008">Li et al. (<a href="#ref-Li_etal_2008" role="doc-biblioref">2008</a>)</span> describes this process (for a similar tool <em>frappe</em>) at a high level. <span class="citation" data-cites="Taylor_Chhetri_Tassia_Biddanda_Yan_Wojcik_Battle_McCoy_2024">Taylor et al. (<a href="#ref-Taylor_Chhetri_Tassia_Biddanda_Yan_Wojcik_Battle_McCoy_2024" role="doc-biblioref">2024</a>)</span> also provides a description of this process (using ADMIXTURE) in the Supplementary Information.</p>
+</details>
+<p><strong>Inadequate or uneven sampling</strong>: The original study <span class="citation" data-cites="Li_etal_2008">(<a href="#ref-Li_etal_2008" role="doc-biblioref">Li et al. 2008</a>)</span> (that the commentary <span class="citation" data-cites="Carlson_Henn_Al-Hindi_Ramachandran_2022">(<a href="#ref-Carlson_Henn_Al-Hindi_Ramachandran_2022" role="doc-biblioref">Carlson et al. 2022</a>)</span> is referencing) overrepresented populations outside of Africa, which led to a result where African populations appeared to have minimal genetic variation unique to their population and no others (e.g., they clustered away from individuals from populations outside of Africa), while non-African populations were split into fine-grained subgroups or clusters. In this way, non-African populations appear to have greater genetic diversity. In reality, African populations have been observed to have the highest genetic diversity because scientific research suggests all modern populations migrated out of Africa and so African populations have had the greatest amount of time to accumulate genetic changes. This reality was instead obscured due to the even sampling. The commentary <span class="citation" data-cites="Carlson_Henn_Al-Hindi_Ramachandran_2022">(<a href="#ref-Carlson_Henn_Al-Hindi_Ramachandran_2022" role="doc-biblioref">Carlson et al. 2022</a>)</span> still utilizes an imbalanced sampling approach, but in the opposite direction where populations outside of Africa are now underrepresented. Visualizing this data leads to the same effect of the original visualization but for the opposite population: producing an imbalanced result with certain populations outside of Africa appearing to have little variation and largely (but not completely) clustering separately.</p>
+<p>The commentary <span class="citation" data-cites="Carlson_Henn_Al-Hindi_Ramachandran_2022">(<a href="#ref-Carlson_Henn_Al-Hindi_Ramachandran_2022" role="doc-biblioref">Carlson et al. 2022</a>)</span> notes that ideally</p>
+<blockquote class="blockquote">
+<p>all populations would be represented equally.</p>
+</blockquote>
+<p>Studies such as <span class="citation" data-cites="Taylor_Chhetri_Tassia_Biddanda_Yan_Wojcik_Battle_McCoy_2024">Taylor et al. (<a href="#ref-Taylor_Chhetri_Tassia_Biddanda_Yan_Wojcik_Battle_McCoy_2024" role="doc-biblioref">2024</a>)</span> use a more even sampling approach, providing gene expression data as a resource for other researchers.</p>
+<p><strong>How deeply you categorize groups</strong> may influence results. Considering broad groups may obscure patterns true for distinct subgroups. Here is an <a href="https://www.opencasestudies.org/ocs-bp-youth-disconnection/">example looking at the rates of youth (ages 16 - 24) who are not working or enrolled in school</a> where if we take an average of all Asian US subgroups, we see that the result is lower than the US average, but when we divide further, we see that the <a href="https://en.wikipedia.org/wiki/Hmong_people">Hmong group</a> specifically has much higher rates. This is discussed within the context of ancestry by <span class="citation" data-cites="Rosenberg_Pritchard_Weber_Cann_Kidd_Zhivotovsky_Feldman_2002">Rosenberg et al. (<a href="#ref-Rosenberg_Pritchard_Weber_Cann_Kidd_Zhivotovsky_Feldman_2002" role="doc-biblioref">2002</a>)</span> and <span class="citation" data-cites="Lawson_vanDorp_Falush_2018">Lawson, Dorp, and Falush (<a href="#ref-Lawson_vanDorp_Falush_2018" role="doc-biblioref">2018</a>)</span>. <span class="citation" data-cites="Rosenberg_Pritchard_Weber_Cann_Kidd_Zhivotovsky_Feldman_2002">Rosenberg et al. (<a href="#ref-Rosenberg_Pritchard_Weber_Cann_Kidd_Zhivotovsky_Feldman_2002" role="doc-biblioref">2002</a>)</span> describes it in this way:</p>
+<blockquote class="blockquote">
+<p>Each increase in K split one of the clusters obtained with the previous value [of K].</p>
+</blockquote>
+<p>By using the same number of clusters/K in their commentary, <span class="citation" data-cites="Carlson_Henn_Al-Hindi_Ramachandran_2022">Carlson et al. (<a href="#ref-Carlson_Henn_Al-Hindi_Ramachandran_2022" role="doc-biblioref">2022</a>)</span> is showing that uneven sampling was the driving issue for <span class="citation" data-cites="Li_etal_2008">Li et al. (<a href="#ref-Li_etal_2008" role="doc-biblioref">2008</a>)</span>, rather than the choice of K.</p>
+<p>Note that clusters are determined by the algorithm based on how to best describe the variability / relatedness within the dataset. You, the researcher, are then assigning identities to those clusters based on self-reported ancestry or other demographic information, metadata, or any inferred ancestry available for the data.</p>
+<p><strong>Self-reported ancestry</strong> impacts how we label and interpret the clusters that ADMIXTURE or other clustering programs produce. Given that self-reported ancestry is defined socially and somewhat subjectively, this can have unexpected impacts on how we use ancestry to understand patterns related to disease and other public health topics.</p>
 <hr>
 </section>
 <section id="ethical-considerations" class="level1">
 <h1><strong>Ethical Considerations</strong></h1>
 <hr>
+<p>Ancestry research is complex and often misunderstood or used as evidence in substantiating myths.</p>
 <hr>
 </section>
 <section id="what-are-the-data" class="level1">
@@ -2658,142 +2692,154 @@ We took this a step further to add the majority cluster column for the geographi
 <td>DNA that is compactly stored by being wound around histone proteins. Found in the nucleus of the cell. Humans have 23 pairs of chromosomes.</td>
 </tr>
 <tr class="even">
+<td>Clustering</td>
+<td>A formalized approach or algorithm used to group things based on their similarities such that things that are closely related are grouped together and things that are not closely related are in different groups.</td>
+</tr>
+<tr class="odd">
 <td>codon</td>
 <td>Stretch of 3 nucleotides in RNA that is "read" during translation -- each codon corresponding to a specific amino acid in the protein product</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>Deletion</td>
 <td>Filler</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>DNA</td>
 <td>Double stranded helix ...</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>dotplot</td>
 <td>Filler</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Duplication</td>
 <td>Filler.</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>Formulas</td>
 <td>Filler.</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Frameshift</td>
 <td>Filler.</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>functional</td>
 <td>filler.</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>genes</td>
 <td>Elements of DNA that are transcribed into RNA. They ...</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>genome</td>
 <td>All of an individual's DNA</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>genomic variation</td>
 <td>Differences in DNA sequences or the genomes when comparing individuals either within a population or across different populations.</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>germline</td>
 <td>Filler</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>heritable</td>
 <td>Filler.</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>indel</td>
 <td>Filler.</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Insertion</td>
 <td>Filler.</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>meiotic recombination</td>
 <td>Filler</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>missense mutation</td>
 <td>Filler</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>mutagens</td>
 <td>Filler</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>mutation</td>
 <td>Changes in the DNA (typically the sequence) that occur due to replication errors and exposure to mutagens (things or substances that cause mutations, such as UV sunlight)</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>nonsense mutation</td>
 <td>Filler.</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>nucleotides</td>
 <td>The basic building blocks of DNA with 3 components: a nitrogen containing base - Adenine (A), Cytosine (C), Guanine (G), or Thymine (T) + a five-carbon sugar + and a phosphate group</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>Population</td>
 <td>Filler.</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>protein</td>
 <td>Proteins are essential for all living organisms, performing important tasks in the cell. They are important for immune responses, structural support, information transmission, and powering movement. Proteins are complex molecules comprised of a chain of amino acids. The sequence and identity of amino acids impact how a protein folds into its 3D structure and there many different possible structures. Proteins are the result of translation (DNA --&gt; RNA --&gt; Protein).</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>reference genome</td>
 <td>Filler.</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>replication</td>
 <td>Filler.</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>Reproducibility</td>
 <td>Filler.</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>RNA</td>
 <td>Single stranded ... RNA is the result of transcription (DNA --&gt; RNA)</td>
+</tr>
+<tr class="even">
+<td>robust</td>
+<td>Filler.</td>
 </tr>
 <tr class="odd">
 <td>silent mutation</td>
 <td>filler.</td>
 </tr>
 <tr class="even">
+<td>soft assignment</td>
+<td>Filler.</td>
+</tr>
+<tr class="odd">
 <td>somatic</td>
 <td>Filler</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>Substitution</td>
 <td>Filler.</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Superpopulation</td>
 <td>Filler.</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>synonymous mutation</td>
 <td>Filler.</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>transcription</td>
 <td>The process by which RNA is produced from DNA.</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>translation</td>
 <td>The process by which protein is produced from RNA.</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>variants</td>
 <td>Filler</td>
 </tr>
@@ -2816,6 +2862,9 @@ Carlson, Jedidiah, Brenna M. Henn, Dana R. Al-Hindi, and Sohini Ramachandran. 20
 <div id="ref-khanacademy_centraldogma" class="csl-entry" role="listitem">
 <span>“Intro to Gene Expression (Central Dogma) (Article).”</span> n.d. <em>Khan Academy</em>. <a href="https://www.khanacademy.org/science/ap-biology/gene-expression-and-regulation/translation/a/intro-to-gene-expression-central-dogma">https://www.khanacademy.org/science/ap-biology/gene-expression-and-regulation/translation/a/intro-to-gene-expression-central-dogma</a>.
 </div>
+<div id="ref-Lawson_vanDorp_Falush_2018" class="csl-entry" role="listitem">
+Lawson, Daniel J., Lucy van Dorp, and Daniel Falush. 2018. <span>“A Tutorial on How Not to over-Interpret STRUCTURE and ADMIXTURE Bar Plots.”</span> <em>Nature Communications</em> 9 (1): 3258. <a href="https://doi.org/10.1038/s41467-018-05257-7">https://doi.org/10.1038/s41467-018-05257-7</a>.
+</div>
 <div id="ref-Li_etal_2008" class="csl-entry" role="listitem">
 Li, Jun Z., Devin M. Absher, Hua Tang, Audrey M. Southwick, Amanda M. Casto, Sohini Ramachandran, Howard M. Cann, et al. 2008. <span>“Worldwide Human Relationships Inferred from Genome-Wide Patterns of Variation.”</span> <em>Science</em> 319 (5866): 1100–1104. <a href="https://doi.org/10.1126/science.1153717">https://doi.org/10.1126/science.1153717</a>.
 </div>
@@ -2825,8 +2874,14 @@ Nurk, Sergey, Sergey Koren, Arang Rhie, Mikko Rautiainen, Andrey V. Bzikadze, Al
 <div id="ref-Pathak_Bordoni_2026" class="csl-entry" role="listitem">
 Pathak, Isha, and Bruno Bordoni. 2026. <span>“Genetics, Chromosomes.”</span> In <em>StatPearls</em>. Treasure Island (FL): StatPearls Publishing. <a href="http://www.ncbi.nlm.nih.gov/books/NBK557784/">http://www.ncbi.nlm.nih.gov/books/NBK557784/</a>.
 </div>
+<div id="ref-Rosenberg_Pritchard_Weber_Cann_Kidd_Zhivotovsky_Feldman_2002" class="csl-entry" role="listitem">
+Rosenberg, Noah A., Jonathan K. Pritchard, James L. Weber, Howard M. Cann, Kenneth K. Kidd, Lev A. Zhivotovsky, and Marcus W. Feldman. 2002. <span>“Genetic Structure of Human Populations.”</span> <em>Science</em> 298 (5602): 2381–85. <a href="https://doi.org/10.1126/science.1078311">https://doi.org/10.1126/science.1078311</a>.
+</div>
 <div id="ref-Tang2005" class="csl-entry" role="listitem">
 Tang, Hua, Jie Peng, Pei Wang, and Neil J. Risch. 2005. <span>“Estimation of Individual Admixture: Analytical and Study Design Considerations.”</span> <em>Genetic Epidemiology</em> 28 (4): 289–301. <a href="https://doi.org/10.1002/gepi.20064">https://doi.org/10.1002/gepi.20064</a>.
+</div>
+<div id="ref-Taylor_Chhetri_Tassia_Biddanda_Yan_Wojcik_Battle_McCoy_2024" class="csl-entry" role="listitem">
+Taylor, Dylan J., Surya B. Chhetri, Michael G. Tassia, Arjun Biddanda, Stephanie M. Yan, Genevieve L. Wojcik, Alexis Battle, and Rajiv C. McCoy. 2024. <span>“Sources of Gene Expression Variation in a Globally Diverse Human Cohort.”</span> <em>Nature</em> 632 (8023): 122–30. <a href="https://doi.org/10.1038/s41586-024-07708-2">https://doi.org/10.1038/s41586-024-07708-2</a>.
 </div>
 <div id="ref-Yudell2016" class="csl-entry" role="listitem">
 Yudell, Michael, Dorothy Roberts, Rob DeSalle, and Sarah Tishkoff. 2016. <span>“Taking Race Out of Human Genetics.”</span> <em>Science</em> 351 (6273): 564–65. <a href="https://doi.org/10.1126/science.aac4951">https://doi.org/10.1126/science.aac4951</a>.
@@ -3416,7 +3471,7 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
     </div>
   </div>
 </footer>
-<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","loop":false,"selector":".lightbox","descPosition":"bottom","openEffect":"zoom"});
+<script>var lightboxQuarto = GLightbox({"loop":false,"selector":".lightbox","closeEffect":"zoom","openEffect":"zoom","descPosition":"bottom"});
 (function() {
   let previousOnload = window.onload;
   window.onload = () => {
