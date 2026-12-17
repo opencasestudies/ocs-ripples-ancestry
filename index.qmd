@@ -916,7 +916,7 @@ Formulas and menu options are the primary way that you work with data in Google 
 ## R
 
 
-- [ ] Within RStudio, [create a new Quarto cocument](https://quarto.org/docs/computations/r.html#creating-documents).
+- [ ] Within RStudio, [create a new Quarto document](https://quarto.org/docs/computations/r.html#creating-documents).
   - [ ] [Install the `rmarkdown` package first, if you need it](https://quarto.org/docs/computations/r.html#installation)
   - [ ] Title it something like `Ancestry data`.
   - [ ] Click the "Create" button on the bottom right.
@@ -950,7 +950,7 @@ You may need to install several of these R packages.
 
 <details><summary>Instructions for installing these R packages</summary>
 
-You can use this command to install a package only if it's not already installed (replacing "packageName" with the package name):
+You can use this command to install a package only if it's not already installed (replacing `packageName` with the package name):
 
 ```{r, eval = FALSE}
 if (!requireNamespace("packageName", quietly = TRUE)) {
