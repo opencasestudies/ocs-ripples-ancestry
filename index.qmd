@@ -1005,7 +1005,7 @@ slice(ancestry_props, 500)
 
 We can see that most of the genomic variation appears to match up with clusters 3 and 5. These have the largest numbers, with k5 showing a much higher proportion that is pretty close to 1. Therefore most of the genetic variation of this individual is mostly attributable to the 5th cluster, or in other words, this person would fit pretty well with that group based on genetic variation, however, other individuals do not group as easily.
 
-Let's take a look at another row; let's look at the 20th row.
+- [ ] Let's take a look at another row; let's look at the 20th row using the code below:
 
 ```{r}
 slice(ancestry_props, 20) 
