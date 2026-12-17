@@ -941,13 +941,26 @@ library(ggforce)
 
 :::{.troubleshooting}
 You may need to install several of these R packages.
-:::
 
-\
+If you try to load a package and get the error
 
-<details><summary>Instructions for installing these R packages</summary>
+> Error in library(packageName) : there is no package called 'packageName'
 
-You can use this command to install a package only if it's not already installed (replacing `packageName` with the package name):
+that means that the package is not installed.
+
+Use the following to install a package if you observe that error (replacing `packageName` with the package name):
+
+```{r, eval = FALSE}
+install.packages("packageName")
+```
+
+Or the following to install multiple packages (replacing `packageName#` with the package name):
+
+```{r, eval = FALSE}
+install.packages(c("packageName1", "packageName2", "packageName3"))
+```
+
+You can proactively use the following command to install a package if it's not already installed (replacing `packageName` with the package name):
 
 ```{r, eval = FALSE}
 if (!requireNamespace("packageName", quietly = TRUE)) {
@@ -955,7 +968,8 @@ if (!requireNamespace("packageName", quietly = TRUE)) {
 }
 ```
 
-</details>
+:::
+
 
 | Package | Use |
 |-------------------------------|----------------------------------------|
