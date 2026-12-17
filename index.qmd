@@ -1472,7 +1472,10 @@ Now the vertical white stripes are not visible in the chart and the Chart type w
 - [ ] The X-axis shows "pop" with an additional label for "id". Click the circled "x" next to the "id" label to remove it. 
 
 Now the chart doesn't have that white bar in the middle with the sample IDs. 
-- [ ] If you click the "Aggregate" checkbox, instead of plotting a separate vertical line for each sample, it will aggregate the data for all samples in a given "pop" (by default summing but can switch to averaging) and plot a single bar for each population. While this is cool to see, it's not what the commentary's plot looks like, so don't leave the "Aggregate" option checked.
+
+If you click the "Aggregate" checkbox, instead of plotting a separate vertical line for each sample, it will aggregate the data for all samples in a given "pop" (by default summing but can switch to averaging) and plot a single bar for each population. While this is cool to see, it's not what the commentary's plot looks like, so:
+
+- [ ] Ensure the "Aggregate" option is **not** checked/selected.
 - [ ] The "Series" section lists k1, k2, k3, k4, k5, k6, and k7 all as their own series.
 
 We can customize the plot to appear closer to the original plot. 
