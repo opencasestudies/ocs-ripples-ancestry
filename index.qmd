@@ -2364,7 +2364,7 @@ sessioninfo::session_info()
 ```
 :::
 
-## **Acknowledgements**
+## **Acknowledgments**
 
 ***
 

@@ -8,6 +8,7 @@ anticodons
 ARRAYFORMULA
 autofill
 automations
+Bauman
 Bootstap
 callout
 cheatsheet
@@ -53,6 +54,7 @@ Gmail
 Hanako
 histones
 HTTPS
+iconpacks
 indel
 indels
 intra
@@ -69,6 +71,8 @@ Missense
 mRNA
 NonCommercial
 nucleotides
+orca
+orcas
 Oromo
 Osuga
 OTTR
@@ -83,6 +87,7 @@ prereq
 px
 quarto
 qmd
+Rajiv
 readr
 Recode
 recode
@@ -95,6 +100,7 @@ Rmd
 RStudio
 Rwandese
 SEPA
+Starostik
 stochasticity
 subdir
 subpopulation
@@ -109,3 +115,4 @@ tRNA
 VCF
 www
 xadmix
+Yan
