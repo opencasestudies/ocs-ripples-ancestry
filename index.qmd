@@ -848,7 +848,7 @@ When studying human genetic variation, two individuals who are biologically rela
 Consider that you have a bag of Halloween candy. As discussed in the Context section of the case study, perhaps you want to figure out a way to divide that candy into groups so that you vary the kind of candy you eat until you are out of candy. Perhaps you also want to share with your Aunt who only likes candy that isn't too sweet or with your cousin who really likes sour candy or a sibling that wants mostly chocolate. Split up the candy into groups.
 
 <!--
-Add figure showing candy/what is in the bag.
+avocado Add figure showing candy/what is in the bag.
 -->
 
 ## Color strips
