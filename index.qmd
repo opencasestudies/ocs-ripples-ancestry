@@ -407,7 +407,7 @@ Our main question(s)
 | Describe how genomic data shows what human variation looks like | Connecting the underlying biology with the genomic data that is generated from individuals and how that is visualized | [Context](https://www.opencasestudies.org/ocs-ripples-ancestry/#context), [Data Visualization](https://www.opencasestudies.org/ocs-ripples-ancestry/#data-visualization) |
 | Explain genetic similarities and differences between people | Discuss what causes similarities and differences between people | [Context](https://www.opencasestudies.org/ocs-ripples-ancestry/#context) |
 | Describe how racial and ancestry groups might differ | Discuss definitions for these groups and what distinguishes them | [Context](https://www.opencasestudies.org/ocs-ripples-ancestry/#context) |
-| Recognize the patterns of genetic variation across continents | Discuss expected genetic variation among populations | [Context](https://www.opencasestudies.org/ocs-ripples-ancestry/#context) |
+| Recognize the patterns of genetic variation across continents | Discuss expected genetic variation among populations | [Context](https://www.opencasestudies.org/ocs-ripples-ancestry/#context), [Limitations](https://www.opencasestudies.org/ocs-ripples-ancestry/#limitations), [Data Visualization](https://www.opencasestudies.org/ocs-ripples-ancestry/#data-visualization) |
 
 :::
 
@@ -630,7 +630,7 @@ Check out this [article, "The Role of Evolution in Lactase Persistence" from Lab
 
 <details>
 
-<summary>Different types of (single-nucleotide) mutations</summary>
+<summary>Different types of (single-nucleotide) mutations and their functional impact</summary>
 
 As mentioned earlier, there are a few different types of mutations. Single-nucleotide polymorphisms are single-base pair differences, while larger structural mutations change more than one nucleotide. Within the group of single-nucleotide mutations, there are different types that are defined based on the effect of the mutation.
 
@@ -659,8 +659,8 @@ A single nucleotide insertion or deletion (AKA an "indel") may introduce a **fra
 
 | Mutation Type | Single Nucleotide Change | Amino Acid Change | Possible impact on cell due to change in protein abundance or structure |
 |:-------------|:------------:|:------------:|:------------------------------:|
-| Silent | Substitution |  | No Impact |
-| Synonymous | Substitution |  | ✅ |
+| Silent | Substitution | NA | No Impact |
+| Synonymous | Substitution | NA | ✅ |
 | Missense | Substitution | ✅ | ✅ |
 | Nonsense | Substitution | Truncation | Probably large impact due to likely non-functional protein |
 | Frameshift | Addition or Loss | All following shift are changed | Likely large impact |
@@ -897,11 +897,20 @@ Studies such as @Taylor_Chhetri_Tassia_Biddanda_Yan_Wojcik_Battle_McCoy_2024 use
 
 <details><summary>Distribution of genetic similarities within and between populations</summary>
 
-In the Puget Sound, there are resident and transient orca groups. These are different groups typically classified as the same species (orca or killer whale), but one group of orcas are resident orcas that stay within the Salish Sea while another group, transient orcas, roam more widely from Southern Oregon to Alaska. Even though they live in relatively close proximity, resident and transient orcas are genetically different,   because they rarely mix with one another. There is greater genetic differentiation between resident orcas and transient orcas than within each group.
+In the Puget Sound, there are resident and transient orca groups. These are different groups typically classified as the same species (orca or killer whale), but one group of orcas are resident orcas that stay within the Salish Sea while another group, transient orcas, roam more widely from Southern Oregon to Alaska [@Rand_Koehn_Morrigan_Hanson_2026]. Even though they live in relatively close proximity, resident and transient orcas are genetically different, because they rarely mix with one another. There is greater genetic differentiation between resident orcas and transient orcas than within each group.
 
 However, this is not what we observe in humans. Within human populations, there is a greater amount of genetic diversity within a population than between populations [@Lewontin_1972; @Health_US_Study_2007; @Taylor_Chhetri_Tassia_Biddanda_Yan_Wojcik_Battle_McCoy_2024; @Jorde_Watkins_Bamshad_Dixon_Ricker_Seielstad_Batzer_2000 ]. In other words, if you compare two large populations of people, there is often more genetic variation within each group than differences across two groups. This statement is robust, holding true for different categorizations of populations within the human species. Two people who share similar physical traits (such as skin or hair color) or are from the same continental population are not necessarily more genetically similar to each other than they are to someone from a different continental population.
 
 Given this, the idea of using physical characteristics or individually reported ancestry as a reliable means to estimate genetic ancestry within humans is not biologically supported. Human populations share much genetic diversity and do not exhibit patterns of differentiated groups (like the orcas). Instead the groupings used by humans are of a social or pattern-based concept, often based upon physical characteristics or reported family history, not genetic difference.
+
+:::{.notice}
+::::{.notice_header}
+Note
+::::
+::::{.inner_block}
+While resident and transient orcas typically are classified as the same species of killer whale, there has been discussion in the scientific community that perhaps they should be split into distinct species [@Morin_etal_2024; @Main2024].
+::::
+:::
 
 </details>
 
@@ -2339,10 +2348,9 @@ glossary_table("glossary.yml")
   * ["How does Ancestry Testing work? Exploring Admixture Testing" Lesson plan from Personal Genetics Education & Dialogue](https://pged.org/resources/how-does-ancestry-testing-work-exploring-admixture-testing/)
   * ["What Genetic Ancestry Tests Mean (and What They Don't)" Video from Personal Genetics Education & Dialogue](https://pged.org/resources/what-genetic-ancestry-tests-mean-and-what-they-dont/)
 
+## **Session Info**
 
 ***
-
-## Session Info
 
 This section is to help others identify what version of R we used, what packages and the versions of those packages. The helps others in case they have any challenges reproducing our work. Here we use the `session_info()` function of the `sessioninfo` package to display this information. We specify a width for the output so it fits nicely.
 
@@ -2354,4 +2362,34 @@ This section is to help others identify what version of R we used, what packages
 options(width = 120)
 sessioninfo::session_info()
 ```
+
+## **Acknowledgements**
+
+***
+
+We would like to acknowledge [Joshua Bauman], [Rajiv McCoy], [Margaret Starostik], [Stephanie Yan], and [Matthew Chan] for their expert review of this case study.
+
+Icons are from [iconpacks](https://www.iconpacks.net/).
+
+<!--
+Avatars are from [avataaars](https://getavataaars.com/).
+-->
+
+<!--Author information-->
+
+[Joshua Bauman]: https://www.linkedin.com/in/joshua-bauman-903887234/
+[Rajiv McCoy]: https://mccoy-lab.org/
+[Margaret Starostik]: https://starostikm.github.io/
+[Stephanie Yan]: https://www.linkedin.com/in/stephaniemyan/
+[Matthew Chan]: https://www.linkedin.com/in/matthew-c-chan-0/
+
+### AI Attribution Statement
+
+This work was primarily human-created. AI was used to make stylistic edits, such as changes to structure, wording, and clarity. AI was prompted for its contributions, or AI assistance was enabled. AI-generated content was reviewed and approved. The following model(s) or application(s) were used: Google Gemini.
+
+<a href="https://aiattribution.github.io/statements/AIA-Ph-Se-Hin-R-?model=Google%20Gemini%2C%20-v1.0">
+    <img src="img/full_statement.svg" alt="AI Attribution statement" style="height: 25px; display: block;">
+</a>
+
+More information about this AI attribution can be found [here](https://aiattribution.github.io/).
 
