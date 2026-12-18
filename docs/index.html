@@ -217,12 +217,16 @@ gtag('config', 'GTM-WPPFXSPS', { 'anonymize_ip': true});
   <li><a href="#how-ancestry-is-used-in-research" id="toc-how-ancestry-is-used-in-research" class="nav-link" data-scroll-target="#how-ancestry-is-used-in-research">How ancestry is used in research</a></li>
   <li><a href="#how-do-you-group-humans" id="toc-how-do-you-group-humans" class="nav-link" data-scroll-target="#how-do-you-group-humans">How do you group humans?</a></li>
   <li><a href="#clustering" id="toc-clustering" class="nav-link" data-scroll-target="#clustering">Clustering</a></li>
-  <li><a href="#what-is-the-human-population-structure" id="toc-what-is-the-human-population-structure" class="nav-link" data-scroll-target="#what-is-the-human-population-structure">What is the human population structure?</a></li>
-  <li><a href="#can-we-use-ancestry-as-a-proxy-in-medical-care" id="toc-can-we-use-ancestry-as-a-proxy-in-medical-care" class="nav-link" data-scroll-target="#can-we-use-ancestry-as-a-proxy-in-medical-care">Can we use ancestry as a proxy in medical care?</a></li>
   </ul></li>
   <li><a href="#what-does-this-all-mean" id="toc-what-does-this-all-mean" class="nav-link" data-scroll-target="#what-does-this-all-mean">What does this all mean?</a></li>
   </ul></li>
-  <li><a href="#clustering-activities" id="toc-clustering-activities" class="nav-link" data-scroll-target="#clustering-activities"><strong>Clustering activities</strong></a></li>
+  <li><a href="#clustering-activities" id="toc-clustering-activities" class="nav-link" data-scroll-target="#clustering-activities"><strong>Clustering activities</strong></a>
+  <ul class="collapse">
+  <li><a href="#candy" id="toc-candy" class="nav-link" data-scroll-target="#candy">Candy</a></li>
+  <li><a href="#color-strips" id="toc-color-strips" class="nav-link" data-scroll-target="#color-strips">Color strips</a></li>
+  <li><a href="#beads-and-other-small-objects" id="toc-beads-and-other-small-objects" class="nav-link" data-scroll-target="#beads-and-other-small-objects">Beads and other small objects</a></li>
+  <li><a href="#machine-learning-application" id="toc-machine-learning-application" class="nav-link" data-scroll-target="#machine-learning-application">Machine Learning application</a></li>
+  </ul></li>
   <li><a href="#limitations" id="toc-limitations" class="nav-link" data-scroll-target="#limitations"><strong>Limitations</strong></a></li>
   <li><a href="#ethical-considerations" id="toc-ethical-considerations" class="nav-link" data-scroll-target="#ethical-considerations"><strong>Ethical Considerations</strong></a></li>
   <li><a href="#what-are-the-data" id="toc-what-are-the-data" class="nav-link" data-scroll-target="#what-are-the-data"><strong>What are the data?</strong></a></li>
@@ -245,7 +249,11 @@ gtag('config', 'GTM-WPPFXSPS', { 'anonymize_ip': true});
   <li><a href="#glossary" id="toc-glossary" class="nav-link" data-scroll-target="#glossary"><strong>Glossary</strong></a></li>
   <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references"><strong>References</strong></a></li>
   <li><a href="#helpful-links" id="toc-helpful-links" class="nav-link" data-scroll-target="#helpful-links"><strong>Helpful Links</strong></a></li>
-  <li><a href="#session-info" id="toc-session-info" class="nav-link" data-scroll-target="#session-info">Session Info</a></li>
+  <li><a href="#session-info" id="toc-session-info" class="nav-link" data-scroll-target="#session-info"><strong>Session Info</strong></a></li>
+  <li><a href="#acknowledgments" id="toc-acknowledgments" class="nav-link" data-scroll-target="#acknowledgments"><strong>Acknowledgments</strong></a>
+  <ul class="collapse">
+  <li><a href="#ai-attribution-statement" id="toc-ai-attribution-statement" class="nav-link" data-scroll-target="#ai-attribution-statement">AI Attribution Statement</a></li>
+  </ul></li>
   </ul></li>
   </ul>
 </nav>
@@ -436,7 +444,7 @@ Author information
 <h2 class="anchored" data-anchor-id="how-to-use-this-case-study">How to Use This Case Study</h2>
 <div style="border: 4px solid black; padding: 1em;">
 <p>The purpose of this collection of case studies is to provide experiential guides that demonstrate the process and decision-making involved in working with real data (or use of a data science best practice).</p>
-<p><strong>Estimated Reading Time: </strong> 89 minutes (Allow additional time to follow along and perform the activities.)</p>
+<p><strong>Estimated Reading Time: </strong> 94 minutes (Allow additional time to follow along and perform the activities.)</p>
 <details>
 <summary>
 <strong>How is this calculated?</strong>
@@ -546,6 +554,7 @@ Describe what is unique about this case study, or remove this paragraph!*
 </div>
 <div class="inner_block">
 <p>Ancestry is a personal understanding of one’s genomic heritage - a statement about a person’s relationship to other individuals in their genealogical history. Ancestry is often self-reported by an individual and is a personal concept focusing on the how or the process of their family history rather than a societal pattern <span class="citation" data-cites="Yudell2016">(<a href="#ref-Yudell2016" role="doc-biblioref">Yudell et al. 2016</a>)</span>.</p>
+<p>Ancestry is information about your genetic relationship to individuals from whom you are biologically descended (share genetic material that has been passed down) <span class="citation" data-cites="Mathieson_Scally2020">(<a href="#ref-Mathieson_Scally2020" role="doc-biblioref">Mathieson and Scally 2020</a>)</span></p>
 </div>
 </div>
 </div>
@@ -760,7 +769,7 @@ Objectives Map: Where It Is Covered
 <tr class="odd">
 <td style="text-align: left;">Recognize the patterns of genetic variation across continents</td>
 <td style="text-align: left;">Discuss expected genetic variation among populations</td>
-<td style="text-align: left;"><a href="https://www.opencasestudies.org/ocs-ripples-ancestry/#context">Context</a></td>
+<td style="text-align: left;"><a href="https://www.opencasestudies.org/ocs-ripples-ancestry/#context">Context</a>, <a href="https://www.opencasestudies.org/ocs-ripples-ancestry/#limitations">Limitations</a>, <a href="https://www.opencasestudies.org/ocs-ripples-ancestry/#data-visualization">Data Visualization</a></td>
 </tr>
 </tbody>
 </table>
@@ -984,7 +993,7 @@ Redundancies in the genome to protect against issues
 </p>
 <details>
 <summary>
-Different types of (single-nucleotide) mutations
+Different types of (single-nucleotide) mutations and their functional impact
 </summary>
 <p>As mentioned earlier, there are a few different types of mutations. Single-nucleotide polymorphisms are single-base pair differences, while larger structural mutations change more than one nucleotide. Within the group of single-nucleotide mutations, there are different types that are defined based on the effect of the mutation.</p>
 <div class="tabset-margin-container"></div><div class="panel-tabset white">
@@ -1028,13 +1037,13 @@ Different types of (single-nucleotide) mutations
 <tr class="odd">
 <td style="text-align: left;">Silent</td>
 <td style="text-align: center;">Substitution</td>
-<td style="text-align: center;"></td>
+<td style="text-align: center;">NA</td>
 <td style="text-align: center;">No Impact</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Synonymous</td>
 <td style="text-align: center;">Substitution</td>
-<td style="text-align: center;"></td>
+<td style="text-align: center;">NA</td>
 <td style="text-align: center;">✅</td>
 </tr>
 <tr class="odd">
@@ -1115,20 +1124,30 @@ Different types of (single-nucleotide) mutations
 <section id="how-ancestry-is-used-in-research" class="level3">
 <h3 class="anchored" data-anchor-id="how-ancestry-is-used-in-research">How ancestry is used in research</h3>
 <p>When thinking about ancestry, we often think about ancestral groups or populations instead of individuals (ex, what group or community an individual is related to or whether one group is related to another group or community). This also applies to studying similarities and differences in current groups based on their ancestry. For example, evaluating every human’s blood pressure on earth would be nearly impossible. It would be much more feasible to study a representative sample of the general population. To create this representative sample, we would need to have individuals who represent different subpopulations within the greater population in our sample or we risk missing important information. Making a representative reference sample is important to make sure the results apply to the general population, and not just the subpopulation that was studied.</p>
-<p>To do this, individuals are often grouped into populations based on their ancestry. A population is defined as a group of randomly mating (diploid).Diploid individuals are those with two complete sets of chromosomes (one from each parent) – for example humans. Defining a population is rather subjective. Historically, a lack of migration due to physical boundaries (such as mountains or oceans) influenced population definitions. However, over time, with society overcoming such boundaries, populations that used to be separated have mixed, leading to admixture.</p>
+<p>To do this, individuals are often grouped into populations based on their ancestry. Historically, a lack of migration due to physical boundaries (such as mountains or oceans) influenced population definitions. However, over time, with society overcoming such boundaries, populations that used to be separated have mixed, leading to admixture <span class="citation" data-cites="Korunes_Goldberg_2021">(<a href="#ref-Korunes_Goldberg_2021" role="doc-biblioref">Korunes and Goldberg 2021</a>)</span>.</p>
+<details>
+<summary>
+A more complete/scientific definition of population
+</summary>
+A population is defined as a group of randomly mating (diploid) individuals. Diploid individuals are those with two complete sets of chromosomes (one from each parent) – for example humans.
+</details>
 <div class="definition_box">
 <div class="definition_box_header">
 <p>Admixture</p>
 </div>
 <div class="inner_block">
-<p>Definition of Admixture</p>
+<p>Occurs when individuals from two or more previously isolated and genetically distinct populations interbreed and exchange genetic material, resulting in a new mixed population with genetic ancestry from both (previously separated) populations.</p>
 </div>
 </div>
 </section>
 <section id="how-do-you-group-humans" class="level3">
 <h3 class="anchored" data-anchor-id="how-do-you-group-humans">How do you group humans?</h3>
-<p>Because of the admixture that has been going on for multiple generations, how populations are partitioned into separate groups is subjective, with no definitive dividing line. An individual’s view of their own ancestry will determine what population they identify as. This adds cultural, religious, and sometimes geographical elements to the biological concepts. People can identify with a culture that is more dominant in their life (this can be around race, ethnicity, religion, etc.) as well as where they grew up, as opposed to where their ancestors are from.</p>
+<p>Because of the admixture that has been going on for multiple generations, how populations are partitioned into separate groups is subjective, with no definitive dividing line. An individual’s own view of their ancestors, genealogy, or family history will determine what population they identify as. This adds a cultural, religious, and sometimes geographical element to the biological concept; people may identify with a culture that is more dominant in their life (this can be around race, ethnicity, religion, etc.) as well as where they grew up, as opposed to where their ancestors are from. Due to this, research studies often specify if they are referring to genetic ancestry (strictly biological, based on patterns of shared genetic variation between individuals) or genealogical ancestry (more social, aware and based on ancestors or family history). <span class="citation" data-cites="Korunes_Goldberg_2021 Mathieson_Scally2020">(<a href="#ref-Korunes_Goldberg_2021" role="doc-biblioref">Korunes and Goldberg 2021</a>; <a href="#ref-Mathieson_Scally2020" role="doc-biblioref">Mathieson and Scally 2020</a>)</span></p>
 <p>Additionally, the definition of populations may also differ in scale. As mentioned earlier, ancestry can mean relationships across a couple of generations or tens of thousands of years. The 1000 Genome Project is an international research effort that previously aimed to create the most detailed reference of human genetic variation available at that time. Populations and superpopulations used by the 1000 Genomes Project that are both examples of creating population-esque categorizations. Superpopulations combine populations together, creating fewer overall categories. These categorizations don’t have a single genetic or biological characteristic driving them, but rather are subjectively and arbitrarily defined groups. There are 26 ethnically or geographically defined groups in the 1000 Genomes Project. However, there are only 5 superpopulations – each a composite grouping of the populations focusing on a broader continental definition - not based on an individual’s current location, but instead their genetic ancestry. Given the mixing of populations throughout time, there may not be a single clear categorization for an individual into one of these populations or superpopulations.</p>
+<details>
+<summary>
+Biologically continuous traits
+</summary>
 <p>In a similar way, genetic variation of many traits is <em>clinal</em> or <em>biologically continuous</em> where both variation and the appearances of that variation occur on a spectrum with no clear points of separation into finite groups.</p>
 <div class="notice">
 <div class="notice_header">
@@ -1138,41 +1157,85 @@ Different types of (single-nucleotide) mutations
 <p>Check out this <a href="https://www.labxchange.org/library/items/lb:LabXchange:98971e26:html:1">resource, “Human Genetic Diversity is Biologically Continuous”, from LabXchange</a> to learn more about biologically continuous traits.</p>
 </div>
 </div>
-<p>Given the subjective nature of population definitions, as well as the ability to group populations on different scales and the biologically continuous nature of genetic variation, many categorizations would be possible for populations within the human species. There are a large number of ways to divide humans into populations, depending on what metric or category you use to make these groups. Grouping is very subjective.</p>
-<p>If you asked on person to make a grouping of people based on census categories, it’s very likely their groups will look different from those of the next person. It would be like taking a spectrum of colors and making someone decide where red ends and orange begins.</p>
+</details>
+<p>Given the ability to group populations on different scales (and the biologically continuous nature of genetic variation – see the click to expand section above), many categorizations would be possible for populations within the human species. There are a large number of ways to divide humans into populations, depending on what metric or category you use to make these groups. Grouping can be very subjective.</p>
+<p>If you asked multiple individuals to make a grouping of people based on census categories (without any further instructions), it’s very likely each individual’s groupings will look different. It would be like taking a spectrum of colors and making someone decide where red ends and orange begins (see the <a href="https://www.opencasestudies.org/ocs-ripples-ancestry/#clustering-activities">Clustering activities</a> for more on this).</p>
+<p>Therefore, in research we need a formal approach or set of steps to group individuals so that similar things are grouped together. A formal approach or defined set of steps is often called an <em>algorithm</em>.</p>
 </section>
 <section id="clustering" class="level3">
 <h3 class="anchored" data-anchor-id="clustering">Clustering</h3>
 <p>Clustering is a formalized approach at grouping things based on their similarities.</p>
-<p>Consider that you have a bag of Halloween candy. Perhaps you want to figure out a way to divide that candy into groups so that you vary the kind of candy you eat until you are out of candy. There are actually many ways you could divide the candy by different features. For example, you could divide it based on if it contains chocolate or has a fruit flavor, or you could divide it by texture, if it is crunchy or chewy, or perhaps you want to share with your Aunt who only likes candy that isn’t too sweet or with your cousin who really likes sour candy. As you can see there are many ways in which we could group the candy.</p>
-<p>In order to group people by ancestry, we can group them by their SNPs. As discussed SNP variants may have been introduced through mutation and then may have continued to persist in a specific population or may have largely disappeared because of migration patterns. For example, if a population of a small number of people migrated to an isolated geographical location, any rarer SNPs may become more numerous among later generations that are descendants from these original settlers (this is called the “founder’s effect”).</p>
-<p>We can try to group people by evaluating which SNP variants co-occur or seem to distinguish different groups. Going back to our candy example, we might find that a cherry flavor often co-occurs with chewy textures. These two features could help us to group our candy. We may have some candy that has a cherry flavor that are not chewy, but the two features together may help to create the optimal number of groups that we are trying to achieve for our candy sharing and pacing problems. We can use math to help us identify a more optimal number of population groups based on our SNPs. Clustering algorithms help us to reduce the mathematical distances of individuals within our groups or in other words, find clusters that have more similar individuals, without the clusters overlapping too much. So the data that we have in this case study has been used to identify that 7 clusters generally distinguishes the individuals into groups quite well. Since humans are quite genetically similar, allowing for individuals to overlap across the clusters is helpful. Therefore, as we will see an individual could have a portion of its SNPs overlap more closely with more than one cluster.</p>
-<p>Explain strict / rigid assignment vs soft assignment?</p>
-<p>Users of these tools have to specify a number of clusters or ancestral populations (this number is known as “K”) by which the data could be represented. The tools then consider the observed genetic variation and tries to find the most likely combinations of variation at different sites in the genome from source populations given the data (though the tool doesn’t know what those source populations are in a strict sense, just how many there are). Therefore the ADMIXTURE tool, rather than returning a single assignment for ancestry, returns estimates for the proportions of different ancestries (related to how much genetic variation can be attributed to a source population).</p>
-<p>The number of clusters (K) that ADMIXTURE is told to expect, together with the samples that are being considered will greatly impact the results of the clustering. It may push to overemphasize similarities in an unexpected way to get that many groups. Additionally, the user may have expected certain ancestries to align with those groups prior to using the tool, but the actual groups from the result may not match that expectation. Perhaps we would suggest 7 groups for 7 continents, but unless we provide data from all 7 continents at similar proportions, certain continents may have more than one group associated with it and some continents would have no groups. The number of clusters requested and the representativeness of the data can greatly impact the associations or grouping that is found.</p>
-</section>
-<section id="what-is-the-human-population-structure" class="level3">
-<h3 class="anchored" data-anchor-id="what-is-the-human-population-structure">What is the human population structure?</h3>
-</section>
-<section id="can-we-use-ancestry-as-a-proxy-in-medical-care" class="level3">
-<h3 class="anchored" data-anchor-id="can-we-use-ancestry-as-a-proxy-in-medical-care">Can we use ancestry as a proxy in medical care?</h3>
+<p><span class="citation" data-cites="Dhaeseleer_2005">D’haeseleer (<a href="#ref-Dhaeseleer_2005" role="doc-biblioref">2005</a>)</span> describes the goal of clustering in the following way:</p>
+<blockquote class="blockquote">
+<p>The goal of clustering is to subdivide a set of items … in such a way that similar items fall into the same cluster, whereas dissimilar items fall in different clusters.</p>
+</blockquote>
+<p>To group different items together, we should answer the following two questions <span class="citation" data-cites="Dhaeseleer_2005">(<a href="#ref-Dhaeseleer_2005" role="doc-biblioref">D’haeseleer 2005</a>)</span>:</p>
+<ol type="1">
+<li>How do we decide what is similar?</li>
+<li>How do we use whatever makes items similar to group them?</li>
+</ol>
+<p>We’ve already discussed that different people will likely group the same set of things differently. <span class="citation" data-cites="Dhaeseleer_2005">D’haeseleer (<a href="#ref-Dhaeseleer_2005" role="doc-biblioref">2005</a>)</span> notes that different people answer the two previous questions differently leading to different algorithms or methods for clustering.</p>
+<details>
+<summary>
+Different clustering algorithms
+</summary>
+<p>Avocado briefly explain splitting vs joining in hierarchical clustering or finding distance metrics and then partitioning them into a predetermined number of subsets</p>
+</details>
+<p>Consider a bag of Halloween candy. There are actually many ways you could divide the candy by similar features. For example, you could consider whether the candy contains chocolate or has a fruit flavor, or you could consider the texture – is each candy crunchy or chewy. Here we’re using features (flavor or texture) to decide what is similar. Then, we would divide or split each candy out of the large bag based on the feature we chose: chocolate in one pile and fruit flavor in another. Perhaps we would subdivide the chocolate pile to put crunchy chocolate candy in a subgroup and chewy chocolate candy in another subgroup.</p>
+<p>Within the context of ancestry, we decide what is similar based on shared genetic variation, or SNPs. As discussed SNP variants may have been introduced through mutation and then may have continued to persist in a specific population or may have largely disappeared. We can try to group people by evaluating which SNP variants co-occur or seem to distinguish different groups.</p>
+<details>
+<summary>
+What could drive genetic variation to persist?
+</summary>
+<p>For example, if a population of a small number of people migrated to an isolated geographical location, any rarer SNPs may become more numerous among later generations that are descendants from these original settlers (this is called the “founder’s effect”).</p>
+</details>
+<p>How do we know that we have divided the individuals (or candy) into the correct number of groups?</p>
+<p>Going back to our candy example, perhaps you want to divide the candy so that you can vary what kinds of candy you eat over time – taking one piece out of a pile and then another piece out of another pile – until you run out. Or perhaps you want to share the candy with a sibling or aunt who has specific candy preferences. Both of these considerations could impact the number of clusters or groups you want. Thinking back to how we divide the candy, we might find that a cherry flavor often co-occurs with chewy textures. We may have some candy that has a cherry flavor that are not chewy, but the two features together may help to create the optimal number of groups that we are trying to achieve for our candy sharing and pacing problems.</p>
+<p>We can use math to help us identify a more optimal number of population groups based on our SNPs. Clustering algorithms help us to reduce the mathematical distances of individuals within our groups or in other words, find clusters that have more similar individuals, without the clusters overlapping too much. So the data that we have in this case study has been used to identify that 7 clusters generally distinguishes the individuals into groups quite well. Since humans are quite genetically similar, allowing for individuals to overlap across the clusters is helpful. Therefore, as we will see an individual could have a portion of its SNPs overlap more closely with more than one cluster. Rather than returning a single assignment for ancestry, ancestry analysis tools return estimates for proportions of different ancestries or groups for each individual (these proportions are related to how much genetic variation can be attributed to a source population).</p>
+<details>
+<summary>
+Strict vs Soft Cluster Assignment
+</summary>
+<p>Strict or rigid cluster assignment assigns one object or individual to one and only one cluster.</p>
+<p>Soft cluster assignment can assign one object or individual to multiple groups.</p>
+<!--
+Avocado add figure
+-->
+</details>
+<p>Users of tools that implement these cluster algorithms (for example, ADMIXTURE or frappe) have to specify a number of clusters or ancestral populations (this number is known as “K”) by which the data could be represented or should be split into. The tools then consider the observed genetic variation and try to find the most likely combinations of SNPs from source populations given the data (though the tool doesn’t know what those source populations are in a strict sense, just how many there are).</p>
+<p>The number of clusters (K) that ADMIXTURE is told to expect, together with the samples that are being considered will greatly impact the results of the clustering. It may push to overemphasize similarities in an unexpected way to get that many groups. Additionally, the user may have expected certain ancestries to align with those groups prior to using the tool, but the actual groups from the tool may not match that expectation. Perhaps we would suggest 7 groups for 7 continents, but unless we provide data from all 7 continents at similar proportions, certain continents may have more than one group associated with it and some continents would have no groups. The number of clusters requested and the representativeness of the data can greatly impact the associations or grouping that is found.</p>
+<p>The commentary that this case study uses as our motivating resource shows how a clustering result changes when the proportion of different categories within the sample is changed. It illustrates what happens when the study sample size changes to be more or less representative of actual population structures.</p>
 </section>
 </section>
 <section id="what-does-this-all-mean" class="level2">
 <h2 class="anchored" data-anchor-id="what-does-this-all-mean">What does this all mean?</h2>
-<p>To summarize, each individual’s genetic material contains a history of their ancestry. Ancestry is a combination of the individual’s direct ancestors and the thousands of generations that came before them. It is an important concept, especially in medicine, but cannot be captured completely by self-reported ancestry. Self-reported ancestry often differs from genetic ancestry because it intersects with social, religious, and political identities.</p>
-<p>When studying human genetic variation, two individuals who are biologically related will share more genetic material than two individuals who are not closely related. However, even those who are not closely related share genetic material. In fact, within human populations there is a great amount of genetic variation, occurring on a spectrum with large amounts of variation observed within local populations. To properly study the effect of genetic variation on human health, self-reported ancestry is an important consideration, though it may be misunderstood, and often acts as a crude proxy for genetic ancestry.</p>
-<p>Clustering and sampling.</p>
-<p>Tools exist to estimate and control for the relatedness of genomes within samples that look at associations between genetic variation and disease. However, ….</p>
+<p>To summarize, each individual’s genetic material contains a history of their ancestry. Ancestry is a combination of the individual’s direct ancestors and the thousands of generations that came before them. It is an important concept, especially in medicine, but cannot be captured completely by self-reported ancestry. Self-reported ancestry often differs from genetic ancestry because it intersects with social, religious, and political identities beyond the genetic material someone has inherited.</p>
+<p>When studying human genetic variation, two individuals who are biologically related will share more genetic material than two individuals who are not closely related. However, even those who are not closely related share genetic material. In fact, within human populations there is a great amount of genetic variation, occurring on a spectrum with large amounts of variation observed within local populations.</p>
 </section>
 </section>
 <section id="clustering-activities" class="level1">
 <h1><strong>Clustering activities</strong></h1>
 <hr>
-<p>Add candy example</p>
-<p>Add hands-on activity possibilities</p>
-<p>Add Machine learning clothing classification example</p>
+<section id="candy" class="level2">
+<h2 class="anchored" data-anchor-id="candy">Candy</h2>
+<p>Consider that you have a bag of Halloween candy. As discussed in the Context section of the case study, perhaps you want to figure out a way to divide that candy into groups so that you vary the kind of candy you eat until you are out of candy. Perhaps you also want to share with your Aunt who only likes candy that isn’t too sweet or with your cousin who really likes sour candy or a sibling that wants mostly chocolate. Split up the candy into groups.</p>
+<!--
+avocado Add figure showing candy/what is in the bag.
+-->
+</section>
+<section id="color-strips" class="level2">
+<h2 class="anchored" data-anchor-id="color-strips">Color strips</h2>
+<p>avocado Link out to color strip activity</p>
+</section>
+<section id="beads-and-other-small-objects" class="level2">
+<h2 class="anchored" data-anchor-id="beads-and-other-small-objects">Beads and other small objects</h2>
+<p>avocado Link out to the bead activity</p>
+</section>
+<section id="machine-learning-application" class="level2">
+<h2 class="anchored" data-anchor-id="machine-learning-application">Machine Learning application</h2>
+<p>avocado Add Machine learning digit clustering and clothing classification examples</p>
 <hr>
+</section>
 </section>
 <section id="limitations" class="level1">
 <h1><strong>Limitations</strong></h1>
@@ -1197,12 +1260,28 @@ More details on using the tool ADMIXTURE
 </ul>
 <p>The Supplementary Material provided by <span class="citation" data-cites="Li_etal_2008">Li et al. (<a href="#ref-Li_etal_2008" role="doc-biblioref">2008</a>)</span> describes this process (for a similar tool <em>frappe</em>) at a high level. <span class="citation" data-cites="Taylor_Chhetri_Tassia_Biddanda_Yan_Wojcik_Battle_McCoy_2024">Taylor et al. (<a href="#ref-Taylor_Chhetri_Tassia_Biddanda_Yan_Wojcik_Battle_McCoy_2024" role="doc-biblioref">2024</a>)</span> also provides a description of this process (using ADMIXTURE) in the Supplementary Information.</p>
 </details>
-<p><strong>Inadequate or uneven sampling</strong>: The original study <span class="citation" data-cites="Li_etal_2008">(<a href="#ref-Li_etal_2008" role="doc-biblioref">Li et al. 2008</a>)</span> (that the commentary <span class="citation" data-cites="Carlson_Henn_Al-Hindi_Ramachandran_2022">(<a href="#ref-Carlson_Henn_Al-Hindi_Ramachandran_2022" role="doc-biblioref">Carlson et al. 2022</a>)</span> is referencing) overrepresented populations outside of Africa, which led to a result where African populations appeared to have minimal genetic variation unique to their population and no others (e.g., they clustered away from individuals from populations outside of Africa), while non-African populations were split into fine-grained subgroups or clusters. In this way, non-African populations appear to have greater genetic diversity. In reality, African populations have been observed to have the highest genetic diversity because scientific research suggests all modern populations migrated out of Africa and so African populations have had the greatest amount of time to accumulate genetic changes. This reality was instead obscured due to the even sampling. The commentary <span class="citation" data-cites="Carlson_Henn_Al-Hindi_Ramachandran_2022">(<a href="#ref-Carlson_Henn_Al-Hindi_Ramachandran_2022" role="doc-biblioref">Carlson et al. 2022</a>)</span> still utilizes an imbalanced sampling approach, but in the opposite direction where populations outside of Africa are now underrepresented. Visualizing this data leads to the same effect of the original visualization but for the opposite population: producing an imbalanced result with certain populations outside of Africa appearing to have little variation and largely (but not completely) clustering separately.</p>
+<p><strong>Inadequate or uneven sampling</strong>: The original study <span class="citation" data-cites="Li_etal_2008">(<a href="#ref-Li_etal_2008" role="doc-biblioref">Li et al. 2008</a>)</span> (that the commentary <span class="citation" data-cites="Carlson_Henn_Al-Hindi_Ramachandran_2022">(<a href="#ref-Carlson_Henn_Al-Hindi_Ramachandran_2022" role="doc-biblioref">Carlson et al. 2022</a>)</span> is referencing) overrepresented populations outside of Africa, which led to a result where African populations appeared to have minimal genetic variation unique to their population and no others (e.g., they clustered away from individuals from populations outside of Africa), while non-African populations were split into fine-grained subgroups or clusters. In this way, non-African populations appear to have greater genetic diversity. In reality, African populations have been observed to have the highest genetic diversity because scientific research suggests all modern populations migrated out of Africa and so African populations have had the greatest amount of time to accumulate genetic changes. This reality was instead obscured due to the uneven sampling. The commentary <span class="citation" data-cites="Carlson_Henn_Al-Hindi_Ramachandran_2022">(<a href="#ref-Carlson_Henn_Al-Hindi_Ramachandran_2022" role="doc-biblioref">Carlson et al. 2022</a>)</span> still utilizes an imbalanced sampling approach, but in the opposite direction where populations outside of Africa are now underrepresented. Visualizing this data leads to the same effect of the original visualization but for the opposite population: producing an imbalanced result with certain populations outside of Africa appearing to have little variation and largely (but not completely) clustering separately.</p>
 <p>The commentary <span class="citation" data-cites="Carlson_Henn_Al-Hindi_Ramachandran_2022">(<a href="#ref-Carlson_Henn_Al-Hindi_Ramachandran_2022" role="doc-biblioref">Carlson et al. 2022</a>)</span> notes that ideally</p>
 <blockquote class="blockquote">
 <p>all populations would be represented equally.</p>
 </blockquote>
 <p>Studies such as <span class="citation" data-cites="Taylor_Chhetri_Tassia_Biddanda_Yan_Wojcik_Battle_McCoy_2024">Taylor et al. (<a href="#ref-Taylor_Chhetri_Tassia_Biddanda_Yan_Wojcik_Battle_McCoy_2024" role="doc-biblioref">2024</a>)</span> use a more even sampling approach, providing gene expression data as a resource for other researchers.</p>
+<details>
+<summary>
+Distribution of genetic similarities within and between populations
+</summary>
+<p>In the Puget Sound, there are resident and transient orca groups. These are different groups typically classified as the same species (orca or killer whale), but one group of orcas are resident orcas that stay within the Salish Sea while another group, transient orcas, roam more widely from Southern Oregon to Alaska <span class="citation" data-cites="Rand_Koehn_Morrigan_Hanson_2026">(<a href="#ref-Rand_Koehn_Morrigan_Hanson_2026" role="doc-biblioref">Rand et al. 2026</a>)</span>. Even though they live in relatively close proximity, resident and transient orcas are genetically different, because they rarely mix with one another. There is greater genetic differentiation between resident orcas and transient orcas than within each group.</p>
+<p>However, this is not what we observe in humans. Within human populations, there is a greater amount of genetic diversity within a population than between populations <span class="citation" data-cites="Lewontin_1972 Health_US_Study_2007 Taylor_Chhetri_Tassia_Biddanda_Yan_Wojcik_Battle_McCoy_2024 Jorde_Watkins_Bamshad_Dixon_Ricker_Seielstad_Batzer_2000">(<a href="#ref-Lewontin_1972" role="doc-biblioref">Lewontin 1972</a>; <a href="#ref-Health_US_Study_2007" role="doc-biblioref">Health (US) and Study 2007</a>; <a href="#ref-Taylor_Chhetri_Tassia_Biddanda_Yan_Wojcik_Battle_McCoy_2024" role="doc-biblioref">Taylor et al. 2024</a>; <a href="#ref-Jorde_Watkins_Bamshad_Dixon_Ricker_Seielstad_Batzer_2000" role="doc-biblioref">Jorde et al. 2000</a>)</span>. In other words, if you compare two large populations of people, there is often more genetic variation within each group than differences across two groups. This statement is robust, holding true for different categorizations of populations within the human species. Two people who share similar physical traits (such as skin or hair color) or are from the same continental population are not necessarily more genetically similar to each other than they are to someone from a different continental population.</p>
+<p>Given this, the idea of using physical characteristics or individually reported ancestry as a reliable means to estimate genetic ancestry within humans is not biologically supported. Human populations share much genetic diversity and do not exhibit patterns of differentiated groups (like the orcas). Instead the groupings used by humans are of a social or pattern-based concept, often based upon physical characteristics or reported family history, not genetic difference.</p>
+<div class="notice">
+<div class="notice_header">
+<p>Note</p>
+</div>
+<div class="inner_block">
+<p>While resident and transient orcas typically are classified as the same species of killer whale, there has been discussion in the scientific community that perhaps they should be split into distinct species <span class="citation" data-cites="Morin_etal_2024 Main2024">(<a href="#ref-Morin_etal_2024" role="doc-biblioref">Morin et al. 2024</a>; <a href="#ref-Main2024" role="doc-biblioref">Main 2024</a>)</span>.</p>
+</div>
+</div>
+</details>
 <p><strong>How deeply you categorize groups</strong> may influence results. Considering broad groups may obscure patterns true for distinct subgroups. Here is an <a href="https://www.opencasestudies.org/ocs-bp-youth-disconnection/">example looking at the rates of youth (ages 16 - 24) who are not working or enrolled in school</a> where if we take an average of all Asian US subgroups, we see that the result is lower than the US average, but when we divide further, we see that the <a href="https://en.wikipedia.org/wiki/Hmong_people">Hmong group</a> specifically has much higher rates. This is discussed within the context of ancestry by <span class="citation" data-cites="Rosenberg_Pritchard_Weber_Cann_Kidd_Zhivotovsky_Feldman_2002">Rosenberg et al. (<a href="#ref-Rosenberg_Pritchard_Weber_Cann_Kidd_Zhivotovsky_Feldman_2002" role="doc-biblioref">2002</a>)</span> and <span class="citation" data-cites="Lawson_vanDorp_Falush_2018">Lawson, Dorp, and Falush (<a href="#ref-Lawson_vanDorp_Falush_2018" role="doc-biblioref">2018</a>)</span>. <span class="citation" data-cites="Rosenberg_Pritchard_Weber_Cann_Kidd_Zhivotovsky_Feldman_2002">Rosenberg et al. (<a href="#ref-Rosenberg_Pritchard_Weber_Cann_Kidd_Zhivotovsky_Feldman_2002" role="doc-biblioref">2002</a>)</span> describes it in this way:</p>
 <blockquote class="blockquote">
 <p>Each increase in K split one of the clusters obtained with the previous value [of K].</p>
@@ -3104,20 +3183,44 @@ Carlson, Jedidiah, Brenna M. Henn, Dana R. Al-Hindi, and Sohini Ramachandran. 20
 <div id="ref-GenomicVariationNIH" class="csl-entry" role="listitem">
 <span>“Genetics Glossary: Genomic Variation.”</span> n.d. <a href="https://www.genome.gov/genetics-glossary/Genomic-Variation">https://www.genome.gov/genetics-glossary/Genomic-Variation</a>.
 </div>
+<div id="ref-Health_US_Study_2007" class="csl-entry" role="listitem">
+Health (US), National Institutes of, and Biological Sciences Curriculum Study. 2007. <span>“Understanding Human Genetic Variation.”</span> In <em>NIH Curriculum Supplement Series [Internet]</em>. National Institutes of Health (US). <a href="https://www.ncbi.nlm.nih.gov/books/NBK20363/">https://www.ncbi.nlm.nih.gov/books/NBK20363/</a>.
+</div>
 <div id="ref-khanacademy_centraldogma" class="csl-entry" role="listitem">
 <span>“Intro to Gene Expression (Central Dogma) (Article).”</span> n.d. <em>Khan Academy</em>. <a href="https://www.khanacademy.org/science/ap-biology/gene-expression-and-regulation/translation/a/intro-to-gene-expression-central-dogma">https://www.khanacademy.org/science/ap-biology/gene-expression-and-regulation/translation/a/intro-to-gene-expression-central-dogma</a>.
+</div>
+<div id="ref-Jorde_Watkins_Bamshad_Dixon_Ricker_Seielstad_Batzer_2000" class="csl-entry" role="listitem">
+Jorde, L. B., W. S. Watkins, M. J. Bamshad, M. E. Dixon, C. E. Ricker, M. T. Seielstad, and M. A. Batzer. 2000. <span>“The Distribution of Human Genetic Diversity: A Comparison of Mitochondrial, Autosomal, and y-Chromosome Data.”</span> <em>The American Journal of Human Genetics</em> 66 (3): 979–88. <a href="https://doi.org/10.1086/302825">https://doi.org/10.1086/302825</a>.
+</div>
+<div id="ref-Korunes_Goldberg_2021" class="csl-entry" role="listitem">
+Korunes, Katharine L., and Amy Goldberg. 2021. <span>“Human Genetic Admixture.”</span> <em>PLOS Genetics</em> 17 (3): e1009374. <a href="https://doi.org/10.1371/journal.pgen.1009374">https://doi.org/10.1371/journal.pgen.1009374</a>.
 </div>
 <div id="ref-Lawson_vanDorp_Falush_2018" class="csl-entry" role="listitem">
 Lawson, Daniel J., Lucy van Dorp, and Daniel Falush. 2018. <span>“A Tutorial on How Not to over-Interpret STRUCTURE and ADMIXTURE Bar Plots.”</span> <em>Nature Communications</em> 9 (1): 3258. <a href="https://doi.org/10.1038/s41467-018-05257-7">https://doi.org/10.1038/s41467-018-05257-7</a>.
 </div>
+<div id="ref-Lewontin_1972" class="csl-entry" role="listitem">
+Lewontin, R. C. 1972. <span>“The Apportionment of Human Diversity.”</span> In <em>Evolutionary Biology</em>, edited by Theodosius Dobzhansky, Max K. Hecht, and William C. Steere, 381–98. New York, NY: Springer US. <a href="https://doi.org/10.1007/978-1-4684-9063-3_14">https://doi.org/10.1007/978-1-4684-9063-3_14</a>.
+</div>
 <div id="ref-Li_etal_2008" class="csl-entry" role="listitem">
 Li, Jun Z., Devin M. Absher, Hua Tang, Audrey M. Southwick, Amanda M. Casto, Sohini Ramachandran, Howard M. Cann, et al. 2008. <span>“Worldwide Human Relationships Inferred from Genome-Wide Patterns of Variation.”</span> <em>Science</em> 319 (5866): 1100–1104. <a href="https://doi.org/10.1126/science.1153717">https://doi.org/10.1126/science.1153717</a>.
+</div>
+<div id="ref-Main2024" class="csl-entry" role="listitem">
+Main, Douglas. 2024. <span>“Orca Groups with Radically Different Cultures Are Actually Separate Species.”</span> <em>Scientific American</em>. <a href="https://www.scientificamerican.com/article/orca-groups-with-radically-different-cultures-are-actually-separate-species/">https://www.scientificamerican.com/article/orca-groups-with-radically-different-cultures-are-actually-separate-species/</a>.
+</div>
+<div id="ref-Mathieson_Scally2020" class="csl-entry" role="listitem">
+Mathieson, Iain, and Aylwyn Scally. 2020. <span>“What Is Ancestry?”</span> <em>PLOS Genetics</em> 16 (3): e1008624. <a href="https://doi.org/10.1371/journal.pgen.1008624">https://doi.org/10.1371/journal.pgen.1008624</a>.
+</div>
+<div id="ref-Morin_etal_2024" class="csl-entry" role="listitem">
+Morin, Phillip A., Morgan L. McCarthy, Charissa W. Fung, John W. Durban, Kim M. Parsons, William F. Perrin, Barbara L. Taylor, Thomas A. Jefferson, and Frederick I. Archer. 2024. <span>“Revised Taxonomy of Eastern North Pacific Killer Whales (Orcinus Orca): Bigg’s and Resident Ecotypes Deserve Species Status.”</span> <em>Royal Society Open Science</em> 11 (3): 231368. <a href="https://doi.org/10.1098/rsos.231368">https://doi.org/10.1098/rsos.231368</a>.
 </div>
 <div id="ref-Nurk_etal_2022" class="csl-entry" role="listitem">
 Nurk, Sergey, Sergey Koren, Arang Rhie, Mikko Rautiainen, Andrey V. Bzikadze, Alla Mikheenko, Mitchell R. Vollger, et al. 2022. <span>“The Complete Sequence of a Human Genome.”</span> <em>Science</em> 376 (6588): 44–53. <a href="https://doi.org/10.1126/science.abj6987">https://doi.org/10.1126/science.abj6987</a>.
 </div>
 <div id="ref-Pathak_Bordoni_2026" class="csl-entry" role="listitem">
 Pathak, Isha, and Bruno Bordoni. 2026. <span>“Genetics, Chromosomes.”</span> In <em>StatPearls</em>. Treasure Island (FL): StatPearls Publishing. <a href="http://www.ncbi.nlm.nih.gov/books/NBK557784/">http://www.ncbi.nlm.nih.gov/books/NBK557784/</a>.
+</div>
+<div id="ref-Rand_Koehn_Morrigan_Hanson_2026" class="csl-entry" role="listitem">
+Rand, Zoe R., Laura E. Koehn, Alexis Morrigan, and M. Bradley Hanson. 2026. <span>“Increasing Presence of Bigg’s Killer Whales and Changing Seasonality of Southern Resident Killer Whales in Washington Waters.”</span> <em>PLOS ONE</em> 21 (6): e0350181. <a href="https://doi.org/10.1371/journal.pone.0350181">https://doi.org/10.1371/journal.pone.0350181</a>.
 </div>
 <div id="ref-Rosenberg_Pritchard_Weber_Cann_Kidd_Zhivotovsky_Feldman_2002" class="csl-entry" role="listitem">
 Rosenberg, Noah A., Jonathan K. Pritchard, James L. Weber, Howard M. Cann, Kenneth K. Kidd, Lev A. Zhivotovsky, and Marcus W. Feldman. 2002. <span>“Genetic Structure of Human Populations.”</span> <em>Science</em> 298 (5602): 2381–85. <a href="https://doi.org/10.1126/science.1078311">https://doi.org/10.1126/science.1078311</a>.
@@ -3147,10 +3250,10 @@ Yudell, Michael, Dorothy Roberts, Rob DeSalle, and Sarah Tishkoff. 2016. <span>�
 <li><a href="https://pged.org/resources/what-genetic-ancestry-tests-mean-and-what-they-dont/">“What Genetic Ancestry Tests Mean (and What They Don’t)” Video from Personal Genetics Education &amp; Dialogue</a></li>
 </ul></li>
 </ul>
-<hr>
 </section>
 <section id="session-info" class="level2">
-<h2 class="anchored" data-anchor-id="session-info">Session Info</h2>
+<h2 class="anchored" data-anchor-id="session-info"><strong>Session Info</strong></h2>
+<hr>
 <p>This section is to help others identify what version of R we used, what packages and the versions of those packages. The helps others in case they have any challenges reproducing our work. Here we use the <code>session_info()</code> function of the <code>sessioninfo</code> package to display this information. We specify a width for the output so it fits nicely.</p>
 <div class="tabset-margin-container"></div><div class="panel-tabset">
 <ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-12-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-12-1" role="tab" aria-controls="tabset-12-1" aria-selected="true">R</a></li></ul>
@@ -3255,11 +3358,27 @@ Yudell, Michael, Dorothy Roberts, Rob DeSalle, and Sarah Tishkoff. 2016. <span>�
 ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────</code></pre>
 </div>
 </div>
+</div>
+</div>
+</div>
+</section>
+<section id="acknowledgments" class="level2">
+<h2 class="anchored" data-anchor-id="acknowledgments"><strong>Acknowledgments</strong></h2>
+<hr>
+<p>We would like to acknowledge <a href="https://www.linkedin.com/in/joshua-bauman-903887234/">Joshua Bauman</a>, <a href="https://mccoy-lab.org/">Rajiv McCoy</a>, <a href="https://starostikm.github.io/">Margaret Starostik</a>, <a href="https://www.linkedin.com/in/stephaniemyan/">Stephanie Yan</a>, and <a href="https://www.linkedin.com/in/matthew-c-chan-0/">Matthew Chan</a> for their expert review of this case study.</p>
+<p>Icons are from <a href="https://www.iconpacks.net/">iconpacks</a>.</p>
+<!--
+Avatars are from [avataaars](https://getavataaars.com/).
+-->
+<!--Author information-->
+<section id="ai-attribution-statement" class="level3">
+<h3 class="anchored" data-anchor-id="ai-attribution-statement">AI Attribution Statement</h3>
+<p>This work was primarily human-created. AI was used to make stylistic edits, such as changes to structure, wording, and clarity. AI was prompted for its contributions, or AI assistance was enabled. AI-generated content was reviewed and approved. The following model(s) or application(s) were used: Google Gemini.</p>
+<p><a href="https://aiattribution.github.io/statements/AIA-Ph-Se-Hin-R-?model=Google%20Gemini%2C%20-v1.0"> <img src="img/full_statement.svg" alt="AI Attribution statement" style="height: 25px; display: block;"> </a></p>
+<p>More information about this AI attribution can be found <a href="https://aiattribution.github.io/">here</a>.</p>
 
 
-</div>
-</div>
-</div>
+</section>
 </section>
 </section>
 
@@ -3714,7 +3833,7 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
     </div>
   </div>
 </footer>
-<script>var lightboxQuarto = GLightbox({"loop":false,"selector":".lightbox","closeEffect":"zoom","descPosition":"bottom","openEffect":"zoom"});
+<script>var lightboxQuarto = GLightbox({"selector":".lightbox","closeEffect":"zoom","loop":false,"descPosition":"bottom","openEffect":"zoom"});
 (function() {
   let previousOnload = window.onload;
   window.onload = () => {
