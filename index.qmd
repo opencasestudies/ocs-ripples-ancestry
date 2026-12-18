@@ -853,15 +853,15 @@ avocado Add figure showing candy/what is in the bag.
 
 ## Color strips
 
-Link out to color strip activity
+avocado Link out to color strip activity
 
 ## Beads and other small objects
 
-Link out to the bead activity
+avocado Link out to the bead activity
 
 ## Machine Learning application
 
-Add Machine learning digit clustering and clothing classification examples
+avocado Add Machine learning digit clustering and clothing classification examples
 
 ***
 
