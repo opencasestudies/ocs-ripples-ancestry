@@ -2362,6 +2362,7 @@ This section is to help others identify what version of R we used, what packages
 options(width = 120)
 sessioninfo::session_info()
 ```
+:::
 
 ## **Acknowledgements**
 
