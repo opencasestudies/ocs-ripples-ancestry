@@ -1300,7 +1300,9 @@ More details on using the tool ADMIXTURE
 <div id="tabset-6-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-6-2-tab">
 <p>When working with R it can be very helpful to work with what are called <a href="https://hutchdatascience.org/Tools_for_Reproducible_Workflows_in_R/setting-up-your-project.html#scientific-notebooks-rmd-or-qmd">scientific notebooks</a> to help you see the output of your code as you write it. Check out <a href="https://hutchdatascience.org/Tools_for_Reproducible_Workflows_in_R/setting-up-your-project.html#scientific-notebooks-rmd-or-qmd">this course</a> for more information on how these are used to help make data analyses transparent. We will have you do your work in one type of notebook called <a href="https://quarto.org/">Quarto</a>. - [ ] Within RStudio, <a href="https://quarto.org/docs/computations/r.html#creating-documents">create a new Quarto document</a>. - [ ] <a href="https://quarto.org/docs/computations/r.html#installation">Install the <code>rmarkdown</code> package first, if you need it</a> - [ ] Title the document something like <code>Ancestry data</code>. - [ ] Click the “Create” button on the bottom right. - [ ] Review how to work with <a href="https://quarto.org/docs/computations/r.html#code-blocks">code blocks in a Quarto document</a></p>
 <p>Functions are the primary way that you work with data in R. A group of related functions are packaged together into “packages”. While R provides many core packages that are automatically available when using R (including R in RStudio), additional helpful packages are often needed or preferred by R users. These packages need to be installed (once) and loaded (every new R session). The <code>library()</code> function is used to load a specific package. For example, we would load the package <code>ggplot2</code> for plotting using <code>library(ggplot2)</code>.</p>
-<p>We will begin by installing and loading the additional packages that we will need:</p>
+<ul class="task-list">
+<li><label><input type="checkbox">Run this code to install and load the additional packages that we will need:</label></li>
+</ul>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(here)</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(readr)</span>
@@ -3168,7 +3170,7 @@ Yudell, Michael, Dorothy Roberts, Rob DeSalle, and Sarah Tishkoff. 2016. <span>�
  collate  en_US.UTF-8
  ctype    en_US.UTF-8
  tz       Etc/UTC
- date     2026-12-17
+ date     2026-12-18
  pandoc   3.1.1 @ /usr/local/bin/ (via rmarkdown)
 
 ─ Packages ───────────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -3712,7 +3714,7 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
     </div>
   </div>
 </footer>
-<script>var lightboxQuarto = GLightbox({"loop":false,"selector":".lightbox","descPosition":"bottom","openEffect":"zoom","closeEffect":"zoom"});
+<script>var lightboxQuarto = GLightbox({"loop":false,"selector":".lightbox","closeEffect":"zoom","descPosition":"bottom","openEffect":"zoom"});
 (function() {
   let previousOnload = window.onload;
   window.onload = () => {
