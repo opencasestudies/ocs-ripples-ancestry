@@ -1663,7 +1663,15 @@ We want the names of our populations to match that of the paper, we know from th
 </details>
 
 
-This is really powerful because instead of going in and replacing every value where these occurred by hand, we can do it very quickly in R and we have a record of how we changed the data.
+This is really powerful because instead of going in and replacing every value where these occurred by hand, we can do it very quickly in R and we have a record of how we changed the data. 
+
+This process will also
+
+* make multiple substitutions (e.g., replacing MSL with Mende and ESN with Esan).
+* make each substitution every time it is encountered within the specified column (`pop`) (e.g., every time MSL is encountered, Mende will be used as a substitution).
+* only make the substitutions we've specified and leave everything else in the column the way it was. 
+
+\
 
 - [ ] To do this we need to use the `mutate` function to change the variable and we need the `case_when` function to help us recode those abbreviated values to the full name. We will also include a .default = pop statement so that anything we don't specify stays as it was. 
 
@@ -2099,7 +2107,7 @@ Does the order of the wrangling steps matter?
 
 <details><summary>Hint</summary>
 
-Especially when thinking about the steps in R, ss there one step that you did that impacted another step?
+Especially when thinking about the steps in R, is there one step that you did that impacted another step?
 
 </details>
 
@@ -2124,7 +2132,7 @@ As a reminder our goal is to recreate the following figure:
 This plot appears to be a stacked bar graph.
 
 <!--
-Explain more about the plot
+avocado Explain more about the plot
 -->
 
 :::{.panel-tabset}
