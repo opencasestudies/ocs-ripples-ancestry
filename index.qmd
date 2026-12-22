@@ -1411,7 +1411,7 @@ The dataset we are using for the Google Sheets activities doesn't have any missi
 
 ### R
 
-We can check whether there are any `NA` values within our dataset using the `is.na` function.
+- [ ] We can check whether there are any `NA` values within our dataset using the `is.na` function.
 
 ```{r, eval = FALSE}
 is.na(ancestry_props)
@@ -1421,25 +1421,25 @@ This returns a TRUE or FALSE for every entry in `ancestry_props`:
   * A TRUE means yes that entry is NA/missing data
   * A FALSE means no that entry is not NA/missing data
   
-Because it returns so much data, we need to combine it with the `sum` function to see if there are any TRUEs and how many.
+- [ ] Because it returns so much data, we need to combine it with the `sum` function to see if there are any TRUEs and how many.
 
 ```{r}
 sum(is.na(ancestry_props))
 ```
 
-When we have tabular data like `ancestry_props` with rows and columns, to see where (which rows) the missing data is, then the function `complete.cases` can more helpful. It looks to see if rows are complete or have missing data. By putting an exclamation point (`!`) in front of the function we will see rows that don't have complete data. (i.e., rows with missing data)
+- [ ] When we have tabular data like `ancestry_props` with rows and columns, to see where (which rows) the missing data is, then the function `complete.cases` can more helpful. It looks to see if rows are complete or have missing data. By putting an exclamation point (`!`) in front of the function we will see rows that don't have complete data. (i.e., rows with missing data)
 
 ```{r, eval = FALSE}
 !complete.cases(ancestry_props)
 ```
 
-Much like using `is.na` it returns a lot of data! Instead of a TRUE or FALSE for every entry, it returns a TRUE or FALSE for every row. So again, we can combine that function together with `sum` and then see how many rows have missing data:
+- [ ] Much like using `is.na` it returns a lot of data! Instead of a TRUE or FALSE for every entry, it returns a TRUE or FALSE for every row. So again, we can combine that function together with `sum` and then see how many rows have missing data:
 
 ```{r}
 sum(!complete.cases(ancestry_props))
 ```
 
-Instead of using `sum`, we can combine `complete.cases` with the `which` function to specifically see the rows with missing data. And use the row numbers to subset the overall dataset to view only those rows.
+- [ ] Instead of using `sum`, we can combine `complete.cases` with the `which` function to specifically see the rows with missing data. And use the row numbers to subset the overall dataset to view only those rows.
 
 ```{r}
 ancestry_props[which(!complete.cases(ancestry_props)),]
@@ -2162,6 +2162,7 @@ ottrpal::include_slide('https://docs.google.com/presentation/d/1fmPgoGk8KCZvRQx9
 - [ ] Switch the "Stacking" selection from "None" to "100%". 
 
 Now the vertical white stripes are not visible in the chart and the Chart type was automatically updated to "100% stacked column chart". Every sample has a single vertical line where the proportions for each of the ancestry clusters is represented in that vertical line.
+
 - [ ] The X-axis shows "pop" with an additional label for "id". Click the circled "x" next to the "id" label to remove it. 
 
 Now the chart doesn't have that white bar in the middle with the sample IDs. 
