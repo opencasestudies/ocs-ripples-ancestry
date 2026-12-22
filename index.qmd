@@ -989,13 +989,14 @@ Formulas and menu options are the primary way that you work with data in Google 
 ## R
 
 When working with R it can be very helpful to work with what are called [scientific notebooks](https://hutchdatascience.org/Tools_for_Reproducible_Workflows_in_R/setting-up-your-project.html#scientific-notebooks-rmd-or-qmd) to help you see the output of your code as you write it. Check out [this course](https://hutchdatascience.org/Tools_for_Reproducible_Workflows_in_R/setting-up-your-project.html#scientific-notebooks-rmd-or-qmd) for more information on how these are used to help make data analyses transparent. We will have you do your work in one type of notebook called [Quarto](https://quarto.org/). 
+
 - [ ] Within RStudio, [create a new Quarto document](https://quarto.org/docs/computations/r.html#creating-documents).
   - [ ] [Install the `rmarkdown` package first, if you need it](https://quarto.org/docs/computations/r.html#installation)
   - [ ] Title the document something like `Ancestry data`.
   - [ ] Click the "Create" button on the bottom right.
 - [ ] Review how to work with [code blocks in a Quarto document](https://quarto.org/docs/computations/r.html#code-blocks)
 
-Functions are the primary way that you work with data in R. A group of related functions are packaged together into "packages". While R provides many core packages that are automatically available when using R (including R in RStudio), additional helpful packages are often needed or preferred by R users. These packages need to be installed (once) and loaded (every new R session). The `library()` function is used to load a specific package. For example, we would load the package `ggplot2` for plotting using `library(ggplot2)`.
+Functions are the primary way that you work with data in R. A group of related functions are packaged together into "packages". While R provides many core packages that are automatically available when using R (including R in RStudio), additional helpful packages are often needed or preferred by R users. These packages need to be installed (once) and loaded (every new R session). The `library` function is used to load a specific package. For example, we would load the package `ggplot2` for plotting using `library(ggplot2)`.
 
 We will begin by installing and loading the additional packages that we will need:
 
@@ -1123,30 +1124,15 @@ This code specifies that the column names should be "pop" for column 1, "id" for
 
 </details>
 
-- [ ] Let's take a look at a few rows now. We can use the `slice` function to get the data for a single row. Say we want the 500th row, we can do so like this:
-
-```{r}
-dplyr::slice(ancestry_props, 500) 
-```
-
-
-We can see that most of the genomic variation appears to match up with clusters 3 and 5. These have the largest numbers, with k5 showing a much higher proportion that is pretty close to 1. Therefore most of the genetic variation of this individual is mostly attributable to the 5th cluster, or in other words, this person would fit pretty well with that group based on genetic variation, however, other individuals do not group as easily.
-
-- [ ] Let's take a look at another row; let's look at the 20th row using the code below:
-
-```{r}
-slice(ancestry_props, 20) 
-```
-
-Now this individual groups more with 2 clusters, with .38 for k3, and .62 for K6. In this case this person doesn't fit as well within an individual cluster, however, the proportion for each of these clusters, still allows us to identify their genetic variation relative to the other individuals. You can see that we could identify more ancestral groups than just 7 based on how much variation each individual has within these groups.
-
 :::
 
 ***
 
-# **Data Wrangling**
+# **Data Exploration**
 
 ------------------------------------------------------------------------
+
+Often Data Exploration steps help researchers understand their data and plan out what they will need to do with their data in order to work with it, visualize it, or analyze it.
 
 As a reminder our goal is to recreate the following figure:
 
@@ -1154,15 +1140,19 @@ As a reminder our goal is to recreate the following figure:
 
 We therefore, need to see if the data matches what we need to make this figure.
 
+## Preview data
+
+First let's take a look at our data generally: how is it structured?
+
 :::{.panel-tabset}
 
-## Google Sheets
-
-First let's take a look at our data. 
+### Google Sheets
 
 ```{r, echo = FALSE}
 ottrpal::include_slide("https://docs.google.com/presentation/d/1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8/edit?slide=id.g3fa5dc926b3_0_96#slide=id.g3fa5dc926b3_0_96")
 ```
+
+#### General structure
 
 * In the first row, we see the column names `pop`, `id`, `k1`, `k2`, `k3`, `k4`, `k5`, `k6`, and `k7`.
   * The labeled population is in column A
@@ -1170,6 +1160,31 @@ ottrpal::include_slide("https://docs.google.com/presentation/d/1fmPgoGk8KCZvRQx9
   * The ancestry proportions are in columns C through I.
 * By scrolling, we see that there are 1914 rows of data (including the header), meaning there is data for 1913 individuals.
   * If you didn't want to scroll to see how much data there is, you could enter `=COUNTA(A:A)` into a spreadsheet cell off to the side and it would return the same number. The [`COUNTA` function in Google sheets](https://support.google.com/docs/answer/3093991?hl=en) returns how many values are in a dataset, in this case the A column. 
+
+##### Specific row entries or individuals
+
+Let's take a look at a few rows now.
+
+- [ ] Scroll to row 501. 
+
+We can see that most of the genomic variation appears to match up with clusters 3 and 5. These have the largest numbers, with k5 (column G) showing a much higher proportion that is pretty close to 1.
+
+:::{.notice}
+::::{.notice_header}
+Note
+::::
+::::{.inner_block}
+1.00E-05 is a very small number. Specifically this is scientific notation being within Google Sheets, meaning that we need to move the decimal 5 places to the left: 0.00001
+::::
+:::
+
+\
+
+Therefore most of the genetic variation of this individual is mostly attributable to the 5th cluster, or in other words, this person would fit pretty well with that group based on genetic variation, however, other individuals do not group as easily.
+
+- [ ] Scroll back up to row 21.
+
+Now this individual groups more with 2 clusters, with .38 for k3 (column E), and .62 for K6 (column H). In this case this person doesn't fit as well within an individual cluster, however, the proportion for each of these clusters, still allows us to identify their genetic variation relative to the other individuals. You can see that we could identify more ancestral groups than just 7 based on how much variation each individual has within these groups.
 
 ::: {.emphasis_block}
 
@@ -1181,7 +1196,10 @@ Using Google Sheets, to work with data instead of just visually inspecting it re
 
 <details><summary>How to build a formula for Google Sheets</summary>
 
+<!--
 avocado Add some basic tips about writing Google Sheets Formulas
+-->
+
 
 * Uses functions
 * Starts with `=`
@@ -1207,25 +1225,93 @@ ottrpal::include_slide("https://docs.google.com/presentation/d/1fmPgoGk8KCZvRQx9
 
 </details>
 
+### R
 
-- [ ] To see the unique population names in the `pop` column, in another spreadsheet cell off to side, enter `=UNIQUE(A:A)` and it will list the unique population names in that column. 
+#### General structure
+
+- [ ] In R we can do that by using the `head` function which shows us the top 6 lines of the data. Or we can click on the data from the Environment pane of R Studio if we are using R Studio:
+
+```{r}
+head(ancestry_props)
+```
+
+- [ ] The column names are listed on the top row there, but we can view the column names themselves using the `colnames` function:
+
+```{r}
+colnames(ancestry_props)
+```
+
+:::{.think_question}
+::::{.think_question_header}
+Question opportunity
+::::
+:::: {.inner_block}
+
+What data is stored in each column?
+
+<details><summary>Answer</summary>
+
+* The labeled population is in the first column.
+* The sample ID is in the second column.
+* The ancestry proportions are in the remaining columns.
+
+</details>
+::::
+:::
+
+- [ ] There is data for 1923 individuals. We can see this using the `nrow` function that reports the number of rows of data:
+
+```{r}
+nrow(ancestry_props)
+```
+
+
+#### Specific row entries or individuals
+
+- [ ] Let's take a look at a few rows now. We can use the `slice` function to get the data for a single row. Say we want the 500th row, we can do so like this:
+
+```{r}
+dplyr::slice(ancestry_props, 500) 
+```
+
+We can see that most of the genomic variation appears to match up with clusters 3 and 5. These have the largest numbers, with k5 showing a much higher proportion that is pretty close to 1. Therefore most of the genetic variation of this individual is mostly attributable to the 5th cluster, or in other words, this person would fit pretty well with that group based on genetic variation, however, other individuals do not group as easily.
+
+- [ ] Let's take a look at another row; let's look at the 20th row using the code below:
+
+```{r}
+slice(ancestry_props, 20) 
+```
+
+Now this individual groups more with 2 clusters, with .38 for k3, and .62 for K6. In this case this person doesn't fit as well within an individual cluster, however, the proportion for each of these clusters, still allows us to identify their genetic variation relative to the other individuals. You can see that we could identify more ancestral groups than just 7 based on how much variation each individual has within these groups.
+
+:::
+
+## Population labels
+
+Next, let's explore the column with the population labels more deeply. The commentary visualization used 26 population labels, all of which were complete words -- no abbreviations.
+
+::: {.panel-tabset}
+
+### Google Sheets
+
+- [ ] To see the unique population names in the `pop` column, in another spreadsheet cell off to the side, enter `=UNIQUE(A:A)` and it will list the unique population names in column A. 
 
 ::: {.think_question}
 :::: {.think_question_header}
 Question Opportunity
 ::::
 :::: {.inner_block}
-How would you change the `=UNIQUE(A:A)` function to show the number of unique populations in the dataset?
+How would you change the `=UNIQUE(A:A)` formula to show the number of unique populations in the dataset?
 
 <details><summary>Hint</summary>
 
-You can put a spreadsheet function inside another spreadsheet function. The function on the outside (the outer function), will be used or evaluated after the function on the inside.
+In creating a formula, you can put a spreadsheet function inside another spreadsheet function. The function on the outside (the outer function), will be used or evaluated after the function on the inside.
 
 </details>
 
 <details><summary>Answer</summary>
 
-Use `=COUNTA(UNIQUE(A:A))` and that will return the number of unique populations within that column + 1 because it is also counting the `pop` header as a unique value in the A column.
+Use `=COUNTA(UNIQUE(A:A))` and that will return the number of unique populations within column A + 1 because it is also counting the `pop` header as a unique value in the A column. `=COUNTA(UNIQUE(A:A)) - 1` will return the number of unique populations within column A.
 
 </details>
 ::::
@@ -1233,7 +1319,152 @@ Use `=COUNTA(UNIQUE(A:A))` and that will return the number of unique populations
 
 :::{.emphasis_block}
 
-The **wrangling steps that are being performed in the R version of this case study have already been done for the dataset that was imported into Google Sheets**. However, we will discuss the options you have for performing those sorts of wrangling steps in Google Sheets. 
+These 26 population labels match those used in the commentary visualization.
+
+:::
+
+### R
+
+- [ ] Let's use the `distinct` function to check that we have all the distinct populations we expect:
+
+```{r}
+dplyr::distinct(ancestry_props, pop) 
+```
+
+- [ ] This shows only some of the names, and we can see that there are 29 values, so let's add a print statement to show more.
+
+```{r}
+distinct(ancestry_props, pop) %>% print(n = 29)
+```
+
+:::{.emphasis_block}
+
+These 29 population labels will need some wrangling to match those used in the commentary visualization.
+
+:::
+
+We want the names of our populations to match that of the paper. Here we see that we have more labels than the commentary used and many seem to be abbreviations. Some are just slightly different like `Egyptians` vs `Egyptian`. We will need to modify the values later so that they line up with the ones used in the paper. We may also have to drop data for a few individuals if they don't have corresponding population labels.
+
+<details><summary>Table showing how the population labels compare</summary>
+
+| Commentary Label | Raw Data Label(s) | Needs wrangled? (y/n) |
+| :--------------- | :---------------: | :-------------------: |
+| Nama             | Nama/Khoe-San     | y (mod) |
+| Zulu             | Zulu              | n |
+| Mende            | MSL               | y (mod) |
+| Esan             | ESN               | y (mod) |
+| Yoruba           | YRI               | y (mod) |
+| Mandinka         | GWD               | y (mod) |
+| African Caribbean| ACB               | y (mod) |
+| African American | ASW               | y (mod) |
+| Banyarwanda      | Banyarwanda       | n |
+| Banyankole       | Banyankole        | n |
+| Bakiga           | Bakiga            | n |
+| Barundi          | Barundi           | n |
+| Rwandese         | RwandeseUgandan   | y (mod) |
+| Baganda          | Baganda           | n |
+| Luhya            | LWK               | y (mod) |
+| Gumuz            | Gumuz             | n |
+| Somali           | Somali            | n |
+| Wolayta          | Wolayta           | n |
+| Oromo            | Oromo             | n |
+| Amhara           | Amhara            | n |                  
+| Egyptian         | Egyptians         | y (mod) |
+| Gujarati         | GIH               | y (mod) |
+| Mexican          | MXL               | y (mod) |
+| British          | GBR               | y (mod) |
+| Italian          | TSI               | y (mod) |
+| Han Chinese      | CHB               | y (mod) |
+| --               | uganda_gwas_unknown, Batooro, Nyanjiro(Tanzania) | y (drop) |
+
+
+</details>
+
+:::
+
+
+## Missing Data
+
+Sometimes a dataset is incomplete or has missing data if an observation isn't available or wasn't recorded: 
+
+* a patient may not have answered every question
+* someone may have skipped some values during data entry
+* a time point may have been missed when collecting or processing samples
+* the quality of the data may not have been high enough to include
+* a sequencing experiment might not have sufficient input material or depth and produce sparse observations
+
+It's important to identify missing data within a dataset so that a researcher can handle it whether that means excluding it or trying to impute (mathematically figure out) what the data should be.
+
+Typically, missing data is represented by `NA` values.
+
+::: {.panel-tabset}
+
+### Google Sheets
+
+In addition to `NA` values, in Google Sheets, missing data could just be blank cells. Therefore looking for missing data in Google Sheets often relies on formulas using the functions [`ISNA`](https://support.google.com/docs/answer/3093293?hl=en) or [`COUNTBLANK`](https://support.google.com/docs/answer/3093403?hl=en) to identify or count cells with missing data.
+
+:::{.emphasis_block}
+
+The dataset we are using for the Google Sheets activities doesn't have any missing data. Identifying and removing the missing data has already been handled. 
+
+:::
+
+### R
+
+We can check whether there are any `NA` values within our dataset using the `is.na` function.
+
+```{r, eval = FALSE}
+is.na(ancestry_props)
+```
+
+This returns a TRUE or FALSE for every entry in `ancestry_props`:
+  * A TRUE means yes that entry is NA/missing data
+  * A FALSE means no that entry is not NA/missing data
+  
+Because it returns so much data, we need to combine it with the `sum` function to see if there are any TRUEs and how many.
+
+```{r}
+sum(is.na(ancestry_props))
+```
+
+When we have tabular data like `ancestry_props` with rows and columns, to see where (which rows) the missing data is, then the function `complete.cases` can more helpful. It looks to see if rows are complete or have missing data. By putting an exclamation point (`!`) in front of the function we will see rows that don't have complete data. (i.e., rows with missing data)
+
+```{r, eval = FALSE}
+!complete.cases(ancestry_props)
+```
+
+Much like using `is.na` it returns a lot of data! Instead of a TRUE or FALSE for every entry, it returns a TRUE or FALSE for every row. So again, we can combine that function together with `sum` and then see how many rows have missing data:
+
+```{r}
+sum(!complete.cases(ancestry_props))
+```
+
+Instead of using `sum`, we can combine `complete.cases` with the `which` function to specifically see the rows with missing data. And use the row numbers to subset the overall dataset to view only those rows.
+
+```{r}
+ancestry_props[which(!complete.cases(ancestry_props)),]
+```
+
+We see that the missing data is the ancestry proportions for 5 individuals. It will be best for us to drop those individuals during our Data Wrangling steps since there is no data for us to visualize.
+
+:::
+
+# **Data Wrangling**
+
+------------------------------------------------------------------------
+
+:::{.emphasis_block}
+
+The **wrangling steps that are being performed in the R version of this case study have already been done for the dataset that was imported into Google Sheets**. However, we will discuss the options you have for performing those sorts of wrangling steps in Google Sheets and provide a way to practice them. 
+
+:::
+
+## Setup
+
+::: {.panel-tabset}
+
+### Google Sheets
+
 
 - [ ] Click the downward facing arrow next to the Google Sheet name `ADMIXTURE_ancestry_props` on the bottom banner and click "Duplicate". 
 
@@ -1247,11 +1478,37 @@ The ultimate goal is to recreate the figure from this motivating [Nature Comment
 
 :::
 
-### Mutating or Substituting Values
+## Mutating or Substituting Values
 
-If you needed to "mutate" values in a spreadsheet (in other words, switching out a value / specific pattern that is in the sheet with another value or specific pattern), you could use a combination of spreadsheet functions that enact the "substitute" function for the column and multiple substitutions (but this will not perform an in-place substitution), or you can use the built-in "Find and replace" (from the `Edit` menu) functionality of Google Sheets. The former is complex, both to build and understand, but more reproducible for other people to see what was done. The latter is much easier to implement, but would have to be repeated manually for every needed substitution, and is not reproducible / a set of formulas that you or others can reference / review later.
+While wrangling data, researchers often have to "mutate" or "substitute" data in order to
 
-First, the method using the [`substitute` function](https://support.google.com/docs/answer/3094215?hl=en) is described below:
+* correct data entry errors
+* synchronize or normalize data that has been entered slightly differently by different people (but represents the same thing)
+* make the data clearer to others (e.g., spell out abbreviations)
+
+<!--
+Include some tangible examples of data that may have been entered slightly differently but represent the same thing:
+
+* different date formats
+* misspellings
+* abbreviations mixed with full words 
+
+(connect to bead activity)?
+-->
+
+This is done to maintain consistency or clarity, not to obscure data or mislead others. It is important to be transparent and record how data is mutated since these actions are changing the raw data.
+
+In this section, we will explore ways to mutate or substitute data.
+
+::: {.panel-tabset}
+
+### Google Sheets
+
+If you needed to "mutate" values in a spreadsheet (in other words, switching out a value / specific pattern that is in the sheet with another value or specific pattern), you could use a combination of spreadsheet formula that enact the "substitute" formula for the column and multiple substitutions (but this will not perform an in-place substitution), or you can use the built-in "Find and replace" (from the `Edit` menu) functionality of Google Sheets. The former is complex, both to build and understand, but more reproducible for other people to see what was done. The latter is much easier to implement, but would have to be repeated manually for every needed substitution, and is not reproducible / a set of formulas that you or others can reference / review later.
+
+#### `substitute` formula
+
+First, the method using the [`substitute` formula](https://support.google.com/docs/answer/3094215?hl=en) is described below:
 
   * `=SUBSTITUTE(text_to_search, search_for, replace_with)` searches a specific Google Sheet cell or range of cells (`text_to_search`) for a specific value or text pattern  (`search_for`) that it will then replace (`replace_with`). While it can search a range, unless combined with [`=ARRAYFORMULA()`](https://support.google.com/docs/answer/3093275?hl=en) or used multiple times, it [will only make a replacement for one cell using "implicit intersection"](https://support.google.com/docs/thread/338433380?hl=en&msgid=338456425) (e.g., by looking at the row in the `text_to_search` range that intersects with the row where the `=SUBSTITUTE` call is).
   * `=ARRAYFORMULA(SUBSTITUTE(text_to_search, search_for, replace_with))` will make replacements for the whole `text_to_search` range.
@@ -1261,7 +1518,7 @@ First, the method using the [`substitute` function](https://support.google.com/d
 
 :::{.panel-tabset}
 
-#### Single Substitution
+##### Single Substitution
 
 **Instructions for trying `SUBSTITUTE` for a single substitution:**
 
@@ -1287,9 +1544,9 @@ ottrpal::include_slide("https://docs.google.com/presentation/d/1fmPgoGk8KCZvRQx9
 ottrpal::include_slide("https://docs.google.com/presentation/d/1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8/edit?slide=id.g3fa5dc926b3_0_125#slide=id.g3fa5dc926b3_0_125")
 ```
 
-#### Single across a range
+##### Single across a range
 
-**Instructions for trying `ARRAYFORMULA` & `SUBSTITUTE` for a single substitution**:
+Instructions for using `ARRAYFORMULA` & `SUBSTITUTE` for a single substitution across a range of data:
 
 - [ ] In the `Copy of ADMIXTURE_ancestry_props` sheet, click the down arrow next to the "A" for the "A" column and select `"+ Insert 1 column right"`. 
 - [ ] Enter `=ARRAYFORMULA(SUBSTITUTE(A1:A1914, "pop", "Test"))` in B1. 
@@ -1301,9 +1558,9 @@ ottrpal::include_slide("https://docs.google.com/presentation/d/1fmPgoGk8KCZvRQx9
 ottrpal::include_slide("https://docs.google.com/presentation/d/1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8/edit?slide=id.g3fa5dc926b3_0_133#slide=id.g3fa5dc926b3_0_133")
 ```
 
-#### Multiple across a range
+##### Multiple across a range
 
-Instructions for combining several more functions allows you to make multiple substitutions across a range of data:
+Instructions for combining several more functions that allow you to make multiple substitutions across a range of data:
 
 - [ ] Click the `+` (Add Sheet) button on the bottom left of the Google Sheet.
 - [ ] Name the new sheet "Pop Index".
@@ -1355,6 +1612,8 @@ ottrpal::include_slide("https://docs.google.com/presentation/d/1fmPgoGk8KCZvRQx9
 
 :::
 
+#### `Find and replace` functionality
+
 Second, using `Find and replace` from the Edit menu:
 
   - [ ] Try it out in your `COPY of ADMIXTURE_ancestry_props` sheet and see how the manual process is. Note that there's not a record of any changes it makes, while at least with the formulas above other people can look at the formulas after the fact. If you tried to record what you did manually, it would take time and you could easily miss writing down a step.
@@ -1363,13 +1622,97 @@ Second, using `Find and replace` from the Edit menu:
 ottrpal::include_slide("https://docs.google.com/presentation/d/1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8/edit?slide=id.g3fa5dc926b3_0_152#slide=id.g3fa5dc926b3_0_152")
 ```
 
+### R
+
+We want the names of our populations to match that of the paper, we know from the authors what some of these abbreviations stand for and we can tell that some are just slightly different like `Egyptians` vs `Egyptian`. (We will also set 3 of them to be an NA instead because they don't align with any of the population labels from the figure we are recreating.) Here we will modify the pop column (also known as variable) to reflect the full name. 
+
+<details><summary>Table showing how the population labels compare</summary>
+
+(Note this is the table that was included in the Data Wrangling section of the case study earlier.)
+
+| Commentary Label | Raw Data Label(s) | Needs wrangled? (y/n) |
+| :--------------- | :---------------: | :-------------------: |
+| Nama             | Nama/Khoe-San     | y (mod) |
+| Zulu             | Zulu              | n |
+| Mende            | MSL               | y (mod) |
+| Esan             | ESN               | y (mod) |
+| Yoruba           | YRI               | y (mod) |
+| Mandinka         | GWD               | y (mod) |
+| African Caribbean| ACB               | y (mod) |
+| African American | ASW               | y (mod) |
+| Banyarwanda      | Banyarwanda       | n |
+| Banyankole       | Banyankole        | n |
+| Bakiga           | Bakiga            | n |
+| Barundi          | Barundi           | n |
+| Rwandese         | RwandeseUgandan   | y (mod) |
+| Baganda          | Baganda           | n |
+| Luhya            | LWK               | y (mod) |
+| Gumuz            | Gumuz             | n |
+| Somali           | Somali            | n |
+| Wolayta          | Wolayta           | n |
+| Oromo            | Oromo             | n |
+| Amhara           | Amhara            | n |                  
+| Egyptian         | Egyptians         | y (mod) |
+| Gujarati         | GIH               | y (mod) |
+| Mexican          | MXL               | y (mod) |
+| British          | GBR               | y (mod) |
+| Italian          | TSI               | y (mod) |
+| Han Chinese      | CHB               | y (mod) |
+| --               | uganda_gwas_unknown, Batooro, Nyanjiro(Tanzania) | y (drop) |
+
+</details>
+
+
+This is really powerful because instead of going in and replacing every value where these occurred by hand, we can do it very quickly in R and we have a record of how we changed the data.
+
+- [ ] To do this we need to use the `mutate` function to change the variable and we need the `case_when` function to help us recode those abbreviated values to the full name. We will also include a .default = pop statement so that anything we don't specify stays as it was. 
+
+```{r}
+ancestry_props <- ancestry_props %>%
+         dplyr::mutate(pop = case_when(
+                         pop == "ACB" ~ "African Caribbean",
+                         pop == "ASW" ~ "African American",
+                         pop == "CHB" ~ "Han Chinese",
+                         pop == "Egyptians" ~ "Egyptian",
+                         pop == "ESN" ~ "Esan",
+                         pop == "GBR" ~ "British",
+                         pop == "GIH" ~ "Gujarati",
+                         pop == "GWD" ~ "Mandinka",
+                         pop == "LWK" ~ "Luhya",
+                         pop == "MSL" ~ "Mende",
+                         pop == "MXL" ~ "Mexican",
+                         pop == "Nama/Khoe-San" ~ "Nama",
+                         pop == "RwandeseUgandan" ~ "Rwandese",
+                         pop == "uganda_gwas_unknown" ~ NA_character_,
+                         pop == "Batooro" ~ NA_character_,
+                         pop == "Nyanjiro(Tanzania)" ~ NA_character_,
+                         pop == "TSI" ~ "Italian",
+                         pop == "YRI" ~ "Yoruba",
+                         .default = pop))
+
+
+```
+
+- [ ] We can check our work by using the `distinct` function again to see how many and what unique values for `pop` we have now:
+
+```{r}
+distinct(ancestry_props, pop)
+```
+
+:::
+
 ::: {.emphasis_block}
 
 Mutating or substituting values is important for changing the appearance of the population labels when working with the data in R. However, this step has been handled for learners already when working with the data in Google Sheets.
 
 :::
 
-### Filtering out values
+
+## Filtering out values
+
+::: {.panel-tabset}
+
+### Google Sheets
 
 If you needed to filter out rows, you can again use a formula. The [`FILTER` function](https://support.google.com/docs/answer/3093197?hl=en) takes a range of data to copy (and filter while copying). Any parameters after that specify the conditions to evaluate to decide if a row of data is included or filtered out in the copy. So specifying something like `A:A = "Value"` will copy the data for rows where the A column has the value "Value". 
 
@@ -1413,6 +1756,21 @@ ottrpal::include_slide("https://docs.google.com/presentation/d/1fmPgoGk8KCZvRQx9
 ottrpal::include_slide("https://docs.google.com/presentation/d/1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8/edit?slide=id.g3fa5dc926b3_0_173#slide=id.g3fa5dc926b3_0_173")
 ```
 
+<details><summary>Removing rows with missing data</summary>
+
+If your Google Sheets data had rows with missing data and you needed to filter out or remove that data, there are a few options:
+
+| Action | Pros | Cons |
+|:-------|:---:|:---:|
+| Manually delete each row | Quick | Not transparent or reproducible; original raw data is not retained |
+| Make a copy of the sheet and manually delete the rows there | Still fairly quick | Not transparent or reproducible; original raw data is retained but more data / sheets overall |
+| Create a new sheet and use the `FILTER` function to bring over the original data excluding rows with missing data in specific column(s) | More transparent; less manual / less prone to error | Have to write a somewhat complex formula; original raw data is retained but more data / sheets overall |
+| Use the "Create a filter" Data Menu Functionality | Doesn't require a formula; can be undone with "Remove filter" functionality | Not transparent or easily reproducible; original raw data is not retained |
+
+Note "hiding" rows with missing data is not sufficient because hidden rows are included in the evaluation of any formulas looking at full columns unless the row is explicitly excluded.
+
+</details>
+
 ::: {.emphasis_block}
 
 Filtering out values was necessary for removing NAs when working with the data in R. Specifically in R, we were removing a few samples that weren't included in the original plot and we had recoded those sample populations to be NA. The data for these Google Sheets activities have already removed those populations. 
@@ -1421,7 +1779,73 @@ However, using this filtering function will be useful within the Data Visualizat
 
 :::
 
-### Ordering or Sorting
+### R
+
+#### Filtering datasets to select or leave out specific population(s)
+
+We can use the `filter()` function to filter our data. We need to specify that we are looking for a specific string value such as "Amhara" for the rows of the `pop` column. Note that we're showing how to use this function, not storing its results in a variable.  This will be a useful skill for the Continued Learning section of the case study, but is not required to build the visualization.
+
+- [ ] We use a double equal sign (`==`) to tell R that we need a value exactly equal to the string.
+
+
+```{r}
+ancestry_props %>%
+  dplyr::filter(pop == "Amhara")
+```
+
+This will be fewer rows than the original dataset, and if add a call to the `distinct` function, we will see that it only includes individuals from the "Amhara" population.
+
+- [ ] We use an exclamation point followed by an equal sign (`!=`) to tell R to find data where it is *not* equal to the string. 
+
+```{r}
+ancestry_props %>%
+  filter(pop != "Amhara")
+```
+
+This will be fewer rows than the original dataset, and if add a call to the `distinct` function, we will see that it **doesn't** include individuals from the "Amhara" population.
+
+- [ ] We can specify that multiple populations should be included or excluded. For example, this will exclude both Amhara **and** Zulu.
+
+```{r}
+ancestry_props %>%
+  filter(pop != "Amhara" & pop != "Zulu")
+```
+
+- [ ] This will include only populations that are Amhara **or** Zulu.
+
+```{r}
+ancestry_props %>%
+  filter(pop == "Amhara" | pop == "Zulu")
+```
+
+#### Removing rows with missing data
+
+ Now we want to remove rows where we had NA values. We always want to be careful about what these mean and if we should remove them. In our case these are the rows that we saw earlier where we didn't have ancestry proportions and also the rows where we set the population label to be NA because the population label didn't reflect a population in the plot we are recreating.
+
+- [ ] Therefore, since we can't use these rows to recreate the plot, we will drop them. ( We are storing the result of this in a variable.):
+
+```{r}
+
+ancestry_props <- ancestry_props %>%
+  tidyr::drop_na() # dropping a few samples that had no data
+```
+
+- [ ] Let's check our work with `nrow` to see if we have fewer rows than we originally did.
+
+```{r}
+nrow(ancestry_props)
+
+```
+
+This step could take quite a bit of time in Excel or Google Sheets (depending on how manually we did it) and we could accidentally remove rows that we don't want to remove!
+
+:::
+
+## Ordering or Sorting
+
+::: {.panel-tabset}
+
+### Google Sheets
 
 If you needed to order or sort values in a dataset, Google Sheets provides the built-in functionality of a menu tool as well as a function for formulas.
 
@@ -1528,7 +1952,40 @@ If you scroll, you'll see that the populations are now in the specified order. Y
 Ordering or sorting data was valuable for making the populations appear in the order we wanted for the plot in R, and this specific example in `Testing Sort 2` will be useful in building the plot in the next section of the Case Study.
 :::
 
-### Wide to Long Transformation
+### R
+
+We want to make our data a class called factor because this allows us to order our data in a specific way. This sorting will impact the order in which the populations are displayed in our visualization later.
+
+- [ ] We can do so using the `factor` function and we can specify the order of our levels for the populations. 
+
+```{r}
+
+ancestry_props <- ancestry_props %>%
+         mutate(pop = factor(pop,
+                      levels = c("Nama", "Zulu", 
+                                 "Mende", "Esan", 
+                                 "Yoruba", "Mandinka", 
+                                 "African Caribbean", "African American", 
+                                 "Banyarwanda", "Banyankole", 
+                                 "Bakiga", "Barundi", 
+                                 "Rwandese", "Baganda", 
+                                 "Luhya", "Gumuz", 
+                                 "Somali", "Wolayta", 
+                                 "Oromo", "Amhara", 
+                                 "Egyptian", "Gujarati", 
+                                 "Mexican", "British", 
+                                 "Italian", "Han Chinese"))
+            ) 
+
+```
+
+:::
+
+## Wide to Long Transformation
+
+:::{.panel-tabset}
+
+### Google Sheets
 
 Unlike in R, Google Sheets uses data from a wide format when making graphs, so transforming wide data to long data is not necessary for the data visualization steps of this case study. 
 
@@ -1569,87 +2026,49 @@ The column names were not brought over. If you wanted to add them:
 
 </details>
 
-## R
+### R
 
-First let's take a look at our data. 
+The Continued Learning section of the case study will use the package `ggplot2` to plot the data in a way that we have detailed control over the aesthetics. In order for `ggplot2` to work well with the data, we will first need to make it into a form called long form. 
 
-- [ ] In R we can do that by using the `head` function which shows us the top 6 lines of the data. Or we can click on the data from the Environment pane of R Studio if we are using R Studio:
-
-```{r}
-head(ancestry_props)
+```{r, echo = FALSE}
+ottrpal::include_slide("https://docs.google.com/presentation/d/1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8/edit?slide=id.g3fa5dc926b3_0_36#slide=id.g3fa5dc926b3_0_36")
 ```
 
-- [ ] Let's use the `distinct` function to check that we have all the distinct populations we expect:
+In the example above, each sample originally had a single row for its data with different columns having different k proportions. Rows summed to 1. However, looking at the same data transformed to be long form, each sample now has multiple rows with only one column having proportions, but the corresponding value in the "subcategory" column tells you which k proportion that is.
+
+This long form will allow us to work with all of the k columns at once. 
+
+- [ ] To do so we will use a function called `pivot_longer`. We need to specify (1: `cols`) what columns to pivot, (2: `values_to`) what to name the new column where the values will go, and (3: `names_to`) what to name the column were the original column names will be used as values. 
+
 
 ```{r}
-dplyr::distinct(ancestry_props, pop) 
-```
-
-- [ ] This shows only some of the names, and we can see that there are 29 values, so let's add a print statement to show more.
-
-```{r}
-distinct(ancestry_props, pop) %>% print(n = 29)
-```
-
-
-We want the names of our populations to match that of the paper, we know from the authors what some of these abbreviations stand for and we can tell that some are just slightly different like `Egyptians` vs `Egyptian`. Here we will modify the pop column (also known as variable) to reflect the full name. 
-
-This is really powerful because instead of going in and replacing every value where these occurred by hand, we can do it very quickly in R and we have a record of how we changed the data.
-
-- [ ] To do this we need to use the `mutate` function to change the variable and we need the `case_when` function to help us recode those abbreviated values to the full name. We will also include a .default = pop statement so that anything we don't specify stays as it was. 
-
-```{r}
-ancestry_props <- ancestry_props %>%
-         dplyr::mutate(pop = case_when(
-                         pop == "ACB" ~ "African Caribbean",
-                         pop == "ASW" ~ "African American",
-                         pop == "CHB" ~ "Han Chinese",
-                         pop == "Egyptians" ~ "Egyptian",
-                         pop == "ESN" ~ "Esan",
-                         pop == "GBR" ~ "British",
-                         pop == "GIH" ~ "Gujarati",
-                         pop == "GWD" ~ "Mandinka",
-                         pop == "LWK" ~ "Luhya",
-                         pop == "MSL" ~ "Mende",
-                         pop == "MXL" ~ "Mexican",
-                         pop == "Nama/Khoe-San" ~ "Nama",
-                         pop == "RwandeseUgandan" ~ "Rwandese",
-                         pop == "uganda_gwas_unknown" ~ NA_character_,
-                         pop == "Batooro" ~ NA_character_,
-                         pop == "Nyanjiro(Tanzania)" ~ NA_character_,
-                         pop == "TSI" ~ "Italian",
-                         pop == "YRI" ~ "Yoruba",
-                         .default = pop))
-
+ancestry_long <- ancestry_props %>%
+  tidyr::pivot_longer(cols = starts_with("k"), values_to = "prop", names_to = "which_k")
 
 ```
 
-- [ ] We can check our work by using the `distinct` function again to see how many and what unique values for `pop` we have now:
+- [ ] Let's check our work with `head` again.
 
 ```{r}
-distinct(ancestry_props, pop)
-```
-
-- [ ] Next, we want to make our data a class called factor because this allows us to order our data in a specific way. We can do so using the `factor` function and we can specify the order of our levels for the populations. 
-
-```{r}
-
-ancestry_props <- ancestry_props %>%
-         mutate(pop = factor(pop,
-                      levels = c("Nama", "Zulu", "Mende", "Esan", "Yoruba", "Mandinka", "African Caribbean", "African American", "Banyarwanda", "Banyankole", "Bakiga", "Barundi", "Rwandese", "Baganda", "Luhya", "Gumuz", "Somali", "Wolayta", "Oromo", "Amhara", "Egyptian", "Gujarati", "Mexican", "British", "Italian", "Han Chinese"))
-            ) 
+head(ancestry_long)
 
 ```
 
-- [ ] Next we want to remove rows where we had NA values. We always want to be careful about what these mean and if we should remove them. In our case we can't use them to recreate the plot, so we will drop them. Again this step could take quite a bit of time in Excel or Google Sheets (depending on how manually we did it) and we could accidentally remove rows that we don't want to remove!
+Nice! Now we have all our k values in one column and another column indicating what k it came from. 
 
-```{r}
+:::
 
-ancestry_props <- ancestry_props %>%
-  tidyr::drop_na() # dropping a few samples that had no data
-```
+## Saving the data
 
-- [ ] Now let's save our clean data using the write.table function. 
+:::{.panel-tabset}
+
+### R
+
+We want to save both of the datasets that we've wrangled so far: the wide data (`ancestry_props`) and the long data (`ancestry_long`).
+
+#### Wide data: `ancestry_props`
+
+- [ ] Now let's save our clean, wide data using the `write.table` function. 
 
 ```{r}
 write.table(ancestry_props, file = here("data/wrangled/ADMIXTURE_ancestry_props.Q"),
@@ -1658,6 +2077,38 @@ write.table(ancestry_props, file = here("data/wrangled/ADMIXTURE_ancestry_props.
             sep = "\t")
 ```
 
+#### Long data: `ancestry_long`
+
+- [ ] Next, let's save our clean, long data using the `write.table` function. We'll change both which variable we are saving and the file name for where we're saving it.
+
+```{r}
+write.table(ancestry_long, file = here("data/wrangled/ADMIXTURE_ancestry_props_long.Q"),
+            row.names = FALSE,
+            quote = FALSE,
+            sep = "\t")
+```
+
+:::
+
+:::{.think_question}
+::::{.think_question_header}
+Question Opportunity
+::::
+::::{.inner_block}
+Does the order of the wrangling steps matter?
+
+<details><summary>Hint</summary>
+
+Especially when thinking about the steps in R, ss there one step that you did that impacted another step?
+
+</details>
+
+<details><summary>Answer</summary>
+
+Yes, often the order of wrangling steps matters. In this specific case, we set some population labels to NA within the "Mutating or Substituting Values" section. The rows with these NAs were then filtered out within the "Filtering out values" section later. If we had switched the order of these sections, we would have some rows with NAs values still in the dataset at the end of the section.
+
+</details>
+::::
 :::
 
 ***
@@ -1669,6 +2120,12 @@ write.table(ancestry_props, file = here("data/wrangled/ADMIXTURE_ancestry_props.
 As a reminder our goal is to recreate the following figure:
 
 <img src="resources/images/nat_com_fig.png" alt="Nat Comm image to replicate">
+
+This plot appears to be a stacked bar graph.
+
+<!--
+Explain more about the plot
+-->
 
 :::{.panel-tabset}
 
@@ -1776,6 +2233,8 @@ To visualize our data, we can use an R package called `xadmix` that is meant spe
     * We will specify `FALSE` so that these are **not** shown in the plot. 
 * The color palette that we would like to use to represent each k (`palette`).
 
+\
+
 - [ ] Run this code to create the plot:
 
 ```{r}
@@ -1794,11 +2253,13 @@ xadmix::admix_barplot(ancestry_props,
                     )
 ```
 
+<!--
 avocado: 
 * Show that `sortkey` argument will sort within the facets for that one column. 
 * Show that setting `noclip = TRUE` would make it so population labels are not cut-off, however they overlap.
   * Because this means it no longer returns an object, there's nothing we can do about it.
   * However, we can instead use that the function is [splitting out and labeling these groups with `facet_grid`](https://github.com/lschoenm/xadmix/blob/3a59aac05a919208e21a2392d0a9076128d57bee/R/plots.R#L151-L154) and we can edit how those facet labels look by adding: `theme(strip.text.x = element_text(angle=90, hjust=1))` to the end, so they will be angled, but visible.
+-->
 
 :::
 
@@ -1844,7 +2305,10 @@ We want to find the average proportion of ancestry for each of the clusters for 
 
 ## R
 
+<!--
 avocado Explain use of anonymous functions and link to the style guide: https://style.tidyverse.org/functions.html#anonymous-functions
+-->
+
 
 - [ ] Here we will apply these functions to preform the analysis in R:
 
@@ -1913,35 +2377,7 @@ Add question opportunity box describing use of ggplot and steps.
 
 <details><summary>Steps for solution</summary>
 
-However, for `ggplot` to work well with the data, we will first need to make it into a form called long form. 
-
-```{r, echo = FALSE}
-ottrpal::include_slide("https://docs.google.com/presentation/d/1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8/edit?slide=id.g3fa5dc926b3_0_36#slide=id.g3fa5dc926b3_0_36")
-```
-
-In the example above, each sample originally had a single row for its data with different columns having different k proportions. Rows summed to 1. However, looking at the same data transformed to be long form, each sample now has multiple rows with only one column having proportions, but the corresponding value in the "subcategory" column tells you which k proportion that is.
-
-This long form will allow us to work with all of the k columns at once. 
-
-- [ ] To do so we will use a function called `pivot_longer`. We need to specify (1: `cols`) what columns to pivot, (2: `values_to`) what to name the new column where the values will go, and (3: `names_to`) what to name the column were the original column names will be used as values. 
-
-
-```{r}
-ancestry_long <- ancestry_props %>%
-  tidyr::pivot_longer(cols = starts_with("k"), values_to = "prop", names_to = "which_k")
-
-```
-
-- [ ] Let's check our work with `head` again.
-
-```{r}
-head(ancestry_long)
-
-```
-
-Nice! Now we have all our k values in one column and another column indicating what k it came from. 
-
-Now we will use this to make a plot like the one in the paper. We will use the `ggplot` function of the `ggplot2` package. This is a famous R package for making visualizations. First we need to specify our aesthetics with the `aes` function to indicate what data will be on what axis and how we might color or group our data. In our case we want `id`(which is the gene name)  on the y axis, `prop` on the x axis, and we want to color by what k it came from (`which_k`).  
+Now we will use the long form data we saved earlier to make a plot like the one in the paper. We will use the `ggplot` function of the `ggplot2` package. This is a famous R package for making visualizations. First we need to specify our aesthetics with the `aes` function to indicate what data will be on what axis and how we might color or group our data. In our case we want `id`(which is the gene name)  on the y axis, `prop` on the x axis, and we want to color by what k it came from (`which_k`).  
 
 - [ ] We will create a bar plot so we need to specify that with the `geom_bar` function. We need to tell R to plot the raw values of y, and we can do that using the `stat = "identity"` argument. Otherwise, it would count the number of rows for unique values in x. 
 
@@ -1960,7 +2396,7 @@ OK not bad! We have made a plot that kinda looks like what we are trying to recr
 - Our y-axis isn't readable. 
 - We have different colors than the original plot.  
 
-OK first let's try to tackle those white lines. If we add an argument of `width = 1` to our `geom_bar()` function, this will allow all the bars to touch each other with no space between them. In other words they will take up the full space (up to 1). We can see how this looks compared to a plot with a smaller width argument. 
+OK first let's try to tackle those white lines. If we add an argument of `width = 1` to our `geom_bar` function, this will allow all the bars to touch each other with no space between them. In other words they will take up the full space (up to 1). We can see how this looks compared to a plot with a smaller width argument. 
 
 - [ ] First let's try a much smaller width of .1. Here we can see that this makes a large amount of gray or white space between all the groups. 
   
@@ -1983,7 +2419,7 @@ ancestry_long %>%
 ```
 Nice, that is looking more like the plot we are aiming for.
 
-Ok now let's try to tackle that y-axis - it is basically impossible to see what is happening right now. Let's try filtering our data first to just one population to make sure we are seeing what we expect and then we will clean it up. We can use the `filter()` function to filter our data. We need to specify that we are looking for a specific string value such as "Amhara" for the rows of the `pop` column. Therefore we can use `filter(pop == "Amhara")`. We need a double equal sign to tell R that we need a value exactly equal to the string. A single equal sign is often used to indicate values for arguments like when we used `width = 1`. So when R needs to know about a condition of equality or that a value needs to equal something specific, we need use two equal signs. 
+Ok now let's try to tackle that y-axis - it is basically impossible to see what is happening right now. Let's try filtering our data first to just one population to make sure we are seeing what we expect and then we will clean it up. We can use the `filter` function to filter our data. We need to specify that we are looking for a specific string value such as "Amhara" for the rows of the `pop` column. Therefore we can use `filter(pop == "Amhara")`. We need a double equal sign to tell R that we need a value exactly equal to the string. A single equal sign is often used to indicate values for arguments like when we used `width = 1`. So when R needs to know about a condition of equality or that a value needs to equal something specific, we need use two equal signs. 
 
 - [ ] Now let's try that out:
 
@@ -1999,10 +2435,10 @@ ancestry_long %>% dplyr::filter(pop == "Amhara" ) %>%
 
 We can see from this that the y-axis is the value for the `id` column. We would instead like to have a label for the population.  
 
-Let's stick with filtering to just this one population so we can really see what is happening. Let's remove the ID label and then we can add a label for the full population. To remove the current y-axis, we can use the `theme()` function and use the `axis.text.y = element_blank()` argument to remove the values. This is a bit of a more complicated function. It has some specific requirements for how it is used, but it can change the look of nearly every aspect of a plot. See the [documentation for this function](https://ggplot2.tidyverse.org/reference/theme.html) to learn more. Basically, it can take many different options as things to modify, such as `axis.text.y`, which indicates that we want to modify the text of the y-axis and `element_blank()` is used to remove it.  We can also remove our legend for the clusters as we don't have that in the plot we are trying to replicate. We can use `legend.position = "none"` for that. This may seem a bit tricky but programmers and scientists would look up what the documentation suggests to know how to do this. 
+Let's stick with filtering to just this one population so we can really see what is happening. Let's remove the ID label and then we can add a label for the full population. To remove the current y-axis, we can use the `theme` function and use the `axis.text.y = element_blank()` argument to remove the values. This is a bit of a more complicated function. It has some specific requirements for how it is used, but it can change the look of nearly every aspect of a plot. See the [documentation for this function](https://ggplot2.tidyverse.org/reference/theme.html) to learn more. Basically, it can take many different options as things to modify, such as `axis.text.y`, which indicates that we want to modify the text of the y-axis and `element_blank()` is used to remove it.  We can also remove our legend for the clusters as we don't have that in the plot we are trying to replicate. We can use `legend.position = "none"` for that. This may seem a bit tricky but programmers and scientists would look up what the documentation suggests to know how to do this. 
 
 
-- [ ] Now let's add the `theme()` function here:
+- [ ] Now let's add the `theme` function here:
 
 ```{r}
 ancestry_long %>% filter(pop == "Amhara") %>%
@@ -2136,7 +2572,7 @@ Now let's take a look at the figure we are trying to replicate again.
 
 <img src="resources/images/nat_com_fig.png" alt="Nat Comm image to replicate">
 
-Looks like the major thing left now is the color. We can adjust it and make it match by using something called hex codes. These are very specific codes for colors. We can use the `scale_fill_manual()` function to color each of our clusters with the colors used in the original plot. We already figured out what these were, but you can check them using websites like https://imagecolorpicker.com/ to identify the original color hex codes. 
+Looks like the major thing left now is the color. We can adjust it and make it match by using something called hex codes. These are very specific codes for colors. We can use the `scale_fill_manual` function to color each of our clusters with the colors used in the original plot. We already figured out what these were, but you can check them using websites like https://imagecolorpicker.com/ to identify the original color hex codes. 
 
 - [ ] Now let's implement these ideas in R: We have also figured out which k matches which color by trying this out a bit, but here we add this to our plot code. 
 
@@ -2195,17 +2631,13 @@ ancestry_long %>%
 
 </details>
 
-:::{.column-margin}
-Use the output from Data Analysis section instead now.
-:::
-
 <details>
 
 <summary>We took this a step further to add the majority cluster column for the geographical regions that was shown in the original figure. Click here to learn how we did this. </summary>
 
 One more thing that the original plot has that our plot doesn't have is a bar on the far side for each population. This bar is showing which cluster represents the greatest amount of ancestry for that population group of individuals in the sample. We can use our results from the Data Analysis section of the case study to add this.
 
-To do this we need to figure out what the top k cluster is for each population and region.
+To do this we need our results from the Data Analysis section of the case study where we found what the top k cluster is for each population and region: storing that in the `max_k_for_pop` column of the `avg_props` variable / data frame. 
 
 - [ ] Now let's implement these ideas in R: First let's save our original plot to an object so we can refer to it and add our new plot to it. Let's call it `plot1`. 
 
@@ -2233,9 +2665,9 @@ plot1 <- ancestry_long %>%
 plot1
 ```
 
-We already found the top k for each population earlier in the Data Analysis section, storing that in the `avg_props` variable / data frame and the `max_k_for_pop` column. 
+Now, let's work on the side color bar for each population. 
 
-Now, let's plot this, specifically we just want to have a color bar for each population, but to make sure we're sizing it properly, we should join the `avg_props` data frame to the `ancestry_long` data frame. Otherwise the facet panel sizes won't align well. However, we don't need all of the columns from `avg_props`. We really just want the `max_k_for_pop` and `pop` columns.
+To make sure we're sizing it properly, we should join the `avg_props` data frame to the `ancestry_long` data frame. Otherwise the facet panel sizes won't align well. (Because in `avg_props` each population has one value / line associated with it, but in `ancestry_long` each population has many lines associated with it.) However, we don't need to keep all of the columns from `avg_props`. We really just want the `max_k_for_pop` and `pop` columns.
 
 
 - [ ] Now let's implement these ideas in R: 
@@ -2276,7 +2708,7 @@ plot2 <- to_plot2 %>%
 ```
 
 
-- [ ] Now let's put our plots together. We can do so using the `patchwork` package. This allows us to combine plots with the plus sign. We can also specify how much width each should take up with the `plot_layout()` function. 
+- [ ] Now let's put our plots together. We can do so using the `patchwork` package. This allows us to combine plots with the plus sign. We can also specify how much width each should take up with the `plot_layout` function. 
 
 ```{r fig.width = 5.5, fig.height = 12}
 plot1 + plot2 +
@@ -2352,7 +2784,7 @@ glossary_table("glossary.yml")
 
 ***
 
-This section is to help others identify what version of R we used, what packages and the versions of those packages. The helps others in case they have any challenges reproducing our work. Here we use the `session_info()` function of the `sessioninfo` package to display this information. We specify a width for the output so it fits nicely.
+This section is to help others identify what version of R we used, what packages and the versions of those packages. The helps others in case they have any challenges reproducing our work. Here we use the `session_info` function of the `sessioninfo` package to display this information. We specify a width for the output so it fits nicely.
 
 :::{.panel-tabset}
 
