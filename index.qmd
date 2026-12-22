@@ -1875,7 +1875,10 @@ avg_props %>%
 
 ------------------------------------------------------------------------
 
-Synopsis of what we've done
+In this case study, we have learned about how defining ancestry groups using clustering can be tricky. We've learned that making such groups can be greatly impacted by the number of groups we decide to define and by the representativeness of our samples. We saw this in action through activities and through the motivating articles for this case study. These showed that if a small amount of samples are taken from Africa, genetically it appears to be a distinct and unified population. However, when a larger amount of samples are taken from the continent, we see that there are many different ancestral populations just within Africa. We also see that the genetic information overlaps with other populations around the world. This is important as self-reported ancestry is often used to help define populations for various reasons including identifying individuals for potential disease risk.  We can see that self-reported ancestry could result in obscuring very important information about an individual's genetic background that may not otherwise be captured. Furthermore, as we read earlier, physical traits such as skin tone are also not very informative for identifying a individual's genetic background. For example, although many people from Africa or those with dark skin tones may be good candidates for screening for sickle cell, there may be other people from other parts of the world with lighter skin tones who are also more likely to have sickle cell or sickle cell trait. If we simply screened only for individuals from Africa or those with dark skin, we would miss diagnosing people who need assistance [@Gebremeskel2026]. Conversely for diseases like cystic fibrosis which was thought to mainly effect people of European backgrounds and light skin tone, we now know that there are individuals from all over the world including those with dark skin tone who may be at risk and thus require screening at birth to avoid delayed diagnosis [@Wikipedia-cystic-fibrosis2026]. 
+
+We also learned about the process of working with genetic data. We learned that although we can manually modify data in programs like Excel or Google Sheets, this can be error prone and doesn't allow us to show others how the data has changed overtime. Alternatively, functions can help us to make changes in a more automatic way that reduces accidental errors and we can more easily show what was done to the data. This is especially true when using options like R where we can write out each step of what we did. This can help others to reproduce and verify our work. This helps build trust in the scientific process. 
+
 
 ***
 
@@ -1883,7 +1886,21 @@ Synopsis of what we've done
 
 ------------------------------------------------------------------------
 
-Repeat Main Image
+Here is an image that summarizes the case study. We see that in the original article there was only 13.5% of the samples from Africa, and in the commentary afterwards there 85% of the samples were from Africa. We saw that both articles divided the genetic data into 7 groups. However, because of the change in sampling, we can see that these genetic groups showed up in individuals from different locations. In the original paper with low sampling from Africa, we see that people from Africa had genetic information that appeared to be distinct from the other locations and only one ancestral group was found in Africa. In contrast, when there was high sampling from individuals from Africa, we saw that many of the ancestral 7 groups were found in Africa alone. We also see that some of these ancestral groups are found in other locations such as India or Mexico. Overall this shows that defining ancestral groups is very challenging and depends greatly on who gets sampled to be included in the study. As one [article](https://link.springer.com/article/10.1186/s12874-026-02917-x) puts it, "Genetic ancestry is, however, a continuum and making categories out of this continuum is like “slicing soup;” no matter where you cut, the soup stays mixed" [@Gebremeskel2026]. The commentary authors note that, "In an ideal world, all populations would be represented equally. Until that happens, we geneticists should think more carefully about what data we select for our analysis" [@Carlson_Henn_Al-Hindi_Ramachandran_2022].
+
+
+
+```{r, fig.alt="image shows that sampling 13.5% vs 85% from Africa yeilds very different clustering results for 7 populations, with 13.5% Africa appears as a distinct single population, with 85%, Africa appears richly diverse with overlap with many other populations like europe, America, and parts of India.", echo = FALSE, fig.align = "center"}
+ottrpal::include_slide("https://docs.google.com/presentation/d/18W_gsu21yp4Fl2BV9_EPrpJ-3kUuYeVXG6I6QHp23DE/edit?slide=id.h4da30fa6b6982c5_0_0#slide=id.h4da30fa6b6982c5_0_0")
+```
+
+<details><summary> Check out this paper that has more even sampling globally </summary>
+
+In this [paper samples were taken more evenly](https://www.nature.com/articles/s41586-024-07708-2) across the globe, you can see that [their plot in 1D](https://www.nature.com/articles/s41586-024-07708-2/figures/1) (which is basically the same as our plot but rotated) shows something in between the two plots we discussed. We still see more than one population in Africa.
+
+</details>
+
+
 
 ***
 
