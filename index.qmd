@@ -764,6 +764,11 @@ Check out this [resource, "Human Genetic Diversity is Biologically Continuous", 
 ::::
 :::
 
+@Gebremeskel_Meeks_Cnossen_Mcharek_Rijneveld_2026 describes this idea in the following way:
+
+> Genetic ancestry is, however, a continuum and making categories out of this continuum is like "slicing soup;" no matter where you cut, the soup stays mixed.
+
+
 Given the subjective nature of population definitions, as well as the ability to group populations on different scales and the biologically continuous nature of genetic variation, many categorizations would be possible for populations within the human species. There are a large number of ways to divide humans into populations, depending on what metric or category you use to make these groups. Grouping is very subjective.
 
 If you asked on person to make a grouping of people based on census categories, it's very likely their groups will look different from those of the next person. It would be like taking a spectrum of colors and making someone decide where red ends and orange begins.
@@ -856,7 +861,11 @@ Note that clusters are determined by the algorithm based on how to best describe
 
 ------------------------------------------------------------------------
 
-Ancestry research is complex and often misunderstood or used as evidence in substantiating myths. 
+Ancestry research is complex and often misunderstood. It can be misused as evidence in substantiating myths or misinformation about people or groups. In some extreme cases, like the example in the Nature Commentary, this misconception can be used to back violent and harmful actions. 
+
+Beyond busting the myths used to fuel hate crimes and violence, it’s important to understand the nuance of race and ancestry for many reasons. Ancestry can be a powerful tool in more personalized medical care, but race cannot be used as a crude proxy for ancestry, as it does not accurately reflect ancestry. But race is an important factor in our social determinants of health: especially in the medical or clinical sense, as certain populations may be more at risk for certain diseases or face different challenges in terms of exposures or access to care. Race is not the same as ancestry, and there is no genetic research that backs the idea of genetically significant differences across racial groups, but race does impact the access and quality of resources an individual has access to.
+
+However, caution must be exercised for a number of reasons when using ancestry for medical research and care. The connections among ancestral or other social groups, genes or genotypes, and overall health are not straightforwardexact: diseases may be underdiagnosed or missed because they’re not expected to occur frequently for certain populations, self-reported ancestry may not correlate with an individual’s genetic ancestry, or there may be a need for more or better annotated data [@Colombatti_Hegemann_Medici_Birkegård_2023].
 
 ***
 
