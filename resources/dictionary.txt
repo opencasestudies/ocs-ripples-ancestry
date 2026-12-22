@@ -11,6 +11,7 @@ autofill
 automations
 Baganda
 Bakiga
+Banyankole
 Banyarwanda
 Barundi
 Batooro

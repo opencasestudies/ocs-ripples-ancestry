@@ -2380,9 +2380,13 @@ While we have created an admixture bar graph in the Data Visualization section o
 
 To visualize our data in a way that more closely resembles the plot from the commentary, we will use `ggplot` to create the stacked bar graph from our data. This way, we'll have more control over the aesthetics of the plot. 
 
-:::{.column-margin}
-Add question opportunity box describing use of ggplot and steps.
-:::
+:::{.think_question}
+::::{.think_question_header}
+Question Opportunity
+::::
+::::{.inner_block}
+
+How would you use the `ggplot2` package to create a stacked bar graph that more closely resembles the [plot from the commentary](https://www.nature.com/articles/d41586-022-03252-z) (than the plot from the Data Visualization section of the case study does)?
 
 <details><summary>Steps for solution</summary>
 
@@ -2726,6 +2730,9 @@ plot1 + plot2 +
 plot1 
 ```
 </details>
+
+::::
+:::
 
 ***
 
