@@ -998,7 +998,7 @@ When working with R it can be very helpful to work with what are called [scienti
   - [ ] Click the "Create" button on the bottom right.
 - [ ] Review how to work with [code blocks in a Quarto document](https://quarto.org/docs/computations/r.html#code-blocks)
 
-Functions are the primary way that you work with data in R. A group of related functions are packaged together into "packages". While R provides many core packages that are automatically available when using R (including R in RStudio), additional helpful packages are often needed or preferred by R users. These packages need to be installed (once) and loaded (every new R session). The `library` function is used to load a specific package. For example, we would load the package `ggplot2` for plotting using `library(ggplot2)`.
+Functions are the primary way that you work with data in R. A group of related functions are packaged together into "packages". While R provides many core packages that are automatically available when using R (including R in RStudio), additional helpful packages are often needed or preferred by R users. These packages need to be installed (once per installation of R) and loaded (every new R session). The `library` function is used to load a specific package. For example, we would load the package `ggplot2` for plotting using `library(ggplot2)`.
 
  - [ ] Run this code to install and load the additional packages that we will need:
 
@@ -1400,7 +1400,7 @@ Sometimes a dataset is incomplete or has missing data if an observation isn't av
 * the quality of the data may not have been high enough to include
 * a sequencing experiment might not have sufficient input material or depth and produce sparse observations
 
-It's important to identify missing data within a dataset so that a researcher can handle it whether that means excluding it or trying to impute (mathematically figure out) what the data should be.
+It's important to identify missing data within a dataset so that a researcher can handle it whether that means excluding it, recoding it to something more meaningful like zero (depending on the context), or trying to impute (mathematically figure out) what the data should be.
 
 Typically, missing data is represented by `NA` values.
 
@@ -1424,7 +1424,7 @@ The dataset we are using for the Google Sheets activities doesn't have any missi
 naniar::vis_miss(ancestry_props)
 ```
 
-- [ ] Note that the legend shows that 0.2% of the whole data frame is missing data or NAs. Based on where the thin black line is in the visualization, it looks like the missing data is localized to the k1-k7 columns. It also seems like a small subset of individuals have missing data.
+- [ ] Note that the legend shows that 0.2% of the whole data frame is missing data or NAs. Based on where the thin black line is in the visualization, it looks like the missing data is localized to the k1-k7 columns. It also seems like a small subset (but unknown number) of individuals have missing data.
 
 - [ ] We can confirm that the missing data is localized to the k1-k7 columns by using the `gg_miss_var` function to visualize which columns of data specifically have missing data.
 
@@ -1439,21 +1439,19 @@ How do we know if this missing data impacts many individuals (each missing only 
 - [ ] We can confirm how many individuals or cases have missing data using the `miss_case_summary` function. Specifically, we will filter to only include cases where the number missing (`n_miss`) is greater than zero.
 
 ```{r}
-naniar::miss_case_summary(ancestry_props) %>% 
-                  filter(n_miss > 0)
+naniar::miss_case_summary(ancestry_props)
+   
 ```
 
-- [ ] Ok, cool. This shows us that only 5 individuals are impacted by the missing data. They appear to be at the end of the dataset which is also what `vis_miss` showed us earlier. 
+- [ ]  Ok, cool. This shows us that only 5 individuals are impacted by the missing data. They appear to be at the end of the dataset (rows 1919-1923) which is also what `vis_miss` showed us earlier. It shows that they have 7 missing values each.
 
-- [ ] We can select just the `case` column from that result to get the locations of those individuals in our dataset and use those indices to subselect the larger dataset to view the data for these rows:
+- [ ] We can take a deeper look at these rows by using the `tail` function since all of these rows  happen to be at the end of the dataset.  This function  is just like the `head` function except that instead of showing the top 6 rows (unless we specify a different number of rows), it shows us the last 6 rows.
 
 ```{r}
-ancestry_props[miss_case_summary(ancestry_props) %>% 
-                  filter(n_miss > 0) %>% 
-                  select(case) %>% 
-                  unlist(),
-               ]
+tail(ancestry_props)
 ```
+
+Indeed we can see that the k1-7 columns have missing values for these samples.
 
 
 :::{.emphasis_block}
@@ -1687,7 +1685,7 @@ This process will also
 \
 
 - [ ] To do this we need to use the `mutate` function to change the variable and we need the `case_when` function to help us recode those abbreviated values to the full name. We will also include a .default = pop statement so that anything we don't specify stays as it was. 
-
+ The mutate function helps us to modify or create a new variable. In this case we will update our existing `pop` variable.  The `case_when` function helps us specify new values for existing values for a column by using conditions. In this case, we will use the "exactly equal to" double equal sign for the current values. These values need quotes since these are made up of character values. We then use the `~` to signify what we want to replace the existing value with. 
 ```{r}
 ancestry_props <- ancestry_props %>%
          dplyr::mutate(pop = case_when(
@@ -1806,7 +1804,7 @@ However, using this filtering function will be useful within the Data Visualizat
 
 We can use the `filter()` function to filter our data. We need to specify that we are looking for a specific string value such as "Amhara" for the rows of the `pop` column. Note that we're showing how to use this function, not storing its results in a variable.  This will be a useful skill for the Continued Learning section of the case study, but is not required to build the visualization.
 
-- [ ] We use a double equal sign (`==`) to tell R that we need a value exactly equal to the string.
+- [ ] We use a double equal sign (`==`) to tell R that we need a value exactly equal to the string, as we saw earlier.
 
 
 ```{r}
@@ -2049,7 +2047,7 @@ The column names were not brought over. If you wanted to add them:
 
 ### R
 
-The Continued Learning section of the case study will use the package `ggplot2` to plot the data in a way that we have detailed control over the aesthetics. In order for `ggplot2` to work well with the data, we will first need to make it into a form called long form. 
+The [Continued Learning section](https://www.opencasestudies.org/ocs-ripples-ancestry/#continued-learning) of the case study will use the package `ggplot2` to plot the data in a way that we have detailed control over the aesthetics. In order for `ggplot2` to work well with the data, we will first need to make it into a form called long form. 
 
 ```{r, echo = FALSE}
 ottrpal::include_slide("https://docs.google.com/presentation/d/1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8/edit?slide=id.g3fa5dc926b3_0_36#slide=id.g3fa5dc926b3_0_36")
@@ -2688,7 +2686,7 @@ Ok now let's try to tackle that y-axis - it is basically impossible to see what 
 - [ ] Now let's try that out:
 
 ```{r}
-ancestry_long %>% dplyr::filter(pop == "Amhara" ) %>%
+ancestry_long %>% filter(pop == "Amhara" ) %>%
   ggplot(aes(y=id,
              x=prop,
              fill = factor(which_k))) +
