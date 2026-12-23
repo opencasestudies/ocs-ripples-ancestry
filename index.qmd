@@ -2307,7 +2307,7 @@ xadmix::admix_barplot(ancestry_props,
 
 However, now they overlap. 
 
-If we read the documenation, we see that by adding `noclip = TRUE`, the function no longer returns a ggplot object and so we can't add any customizations to it if we're using that argument. Let's not use that argument and just try to adjust the population labels.
+If we read the documentation, we see that by adding `noclip = TRUE`, the function no longer returns a ggplot object and so we can't add any customizations to it if we're using that argument. Let's not use that argument and just try to adjust the population labels.
 
 ```{r}
 admix_barplot(ancestry_props, 
