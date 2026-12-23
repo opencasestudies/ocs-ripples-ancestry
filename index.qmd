@@ -1422,9 +1422,9 @@ The dataset we are using for the Google Sheets activities doesn't have any missi
 naniar::vis_miss(ancestry_props)
 ```
 
-- [ ] Note that this shows that 0.2% of the whole data frame is missing data or NAs. It looks like the missing data is localized to the k1-k7 columns. It also seems like very few individuals have missing data.
+- [ ] Note that the legend shows that 0.2% of the whole data frame is missing data or NAs. Based on where the thin black line is in the visualization, it looks like the missing data is localized to the k1-k7 columns. It also seems like a small subset of individuals have missing data.
 
-- [ ] We can confirm that the missing data is localized to the k1-k7 columns by using the using `gg_miss_var` function to visualize which columns of data specifically have missing data.
+- [ ] We can confirm that the missing data is localized to the k1-k7 columns by using the `gg_miss_var` function to visualize which columns of data specifically have missing data.
 
 ```{r}
 naniar::gg_miss_var(ancestry_props)
@@ -1432,7 +1432,7 @@ naniar::gg_miss_var(ancestry_props)
 
 - [ ] Yes, this confirms that the k1-k7 columns each have 5 missing data points but the `pop` and `id` columns have no missing data.
 
-How do we know if this missing data impacts many individuals (each is missing only one or 2 ancestry proportion estimates) or only 5 individuals (each mising all 7 ancestry proportion estimates)?
+How do we know if this missing data impacts many individuals (each missing only 1 or 2 ancestry proportion estimates) or only 5 individuals (each missing all 7 ancestry proportion estimates)?
 
 - [ ] We can confirm how many individuals or cases have missing data using the `miss_case_summary` function. Specifically, we will filter to only include cases where the number missing (`n_miss`) is greater than zero.
 

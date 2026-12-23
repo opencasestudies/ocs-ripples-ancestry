@@ -84,6 +84,7 @@ Mende
 MSL
 MXL
 Nama
+naniar
 NIGMS
 Nyanjiro
 missense
@@ -121,10 +122,12 @@ RStudio
 Rwandese
 RwandeseUgandan
 SEPA
+sessioninfo
 Starostik
 stochasticity
 subdir
 subpopulation
+subselect
 superpopulations
 Superpopulations
 tabset
