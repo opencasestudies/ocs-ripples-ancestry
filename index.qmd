@@ -794,11 +794,13 @@ To group different items together, we should answer the following two questions 
 
 We've already discussed that different people will likely group the same set of things differently. @Dhaeseleer_2005 notes that different people answer the two previous questions differently leading to different algorithms or methods for clustering.
 
+<!--
 <details><summary>Different clustering algorithms</summary>
 
 Avocado briefly explain splitting vs joining in hierarchical clustering or finding distance metrics and then partitioning them into a predetermined number of subsets
 
 </details>
+-->
 
 Consider a bag of Halloween candy. There are actually many ways you could divide the candy by similar features. For example, you could consider whether the candy contains chocolate or has a fruit flavor, or you could consider the texture -- is each candy crunchy or chewy. Here we're using features (flavor or texture) to decide what is similar. Then, we would divide or split each candy out of the large bag based on the feature we chose: chocolate in one pile and fruit flavor in another. Perhaps we would subdivide the chocolate pile to put crunchy chocolate candy in a subgroup and chewy chocolate candy in another subgroup.
 
@@ -814,7 +816,7 @@ How do we know that we have divided the individuals (or candy) into the correct 
 
 Going back to our candy example, perhaps you want to divide the candy so that you can vary what kinds of candy you eat over time -- taking one piece out of a pile and then another piece out of another pile -- until you run out. Or perhaps you want to share the candy with a sibling or aunt who has specific candy preferences. Both of these considerations could impact the number of clusters or groups you want. Thinking back to how we divide the candy, we might find that a cherry flavor often co-occurs with chewy textures. We may have some candy that has a cherry flavor that are not chewy, but the two features together may help to create the optimal number of groups that we are trying to achieve for our candy sharing and pacing problems. 
 
-We can use math to help us identify a more optimal number of population groups based on our SNPs. Clustering algorithms help us to reduce the mathematical distances of individuals within our groups or in other words, find clusters that have more similar individuals, without the clusters overlapping too much. So the data that we have in this case study has been used to identify that 7 clusters generally distinguishes the individuals into groups quite well. Since humans are quite genetically similar, allowing for individuals to overlap across the clusters is helpful. Therefore, as we will see an individual could have a portion of its SNPs overlap more closely with more than one cluster. Rather than returning a single assignment for ancestry, ancestry analysis tools return estimates for proportions of different ancestries or groups for each individual (these proportions are related to how much genetic variation can be attributed to a source population). 
+We can use math to help us identify a more optimal number of population groups based on our SNPs. Clustering algorithms help us to reduce the mathematical distances of individuals within our groups or in other words, find clusters that have more similar individuals, without the clusters overlapping too much. So the data that we have in this case study has been used to identify that 7 clusters generally distinguishes the individuals into groups quite well. Since humans are quite genetically similar, allowing for individuals to overlap across the clusters is helpful. Therefore, as we will see an individual could have a portion of its SNPs overlap more closely with more than one cluster. Rather than returning a single assignment for ancestry, ancestry analysis tools return estimates for proportions of different ancestries or groups **for each individual** (these proportions are related to how much genetic variation can be attributed to a source population). 
 
 <details><summary>Strict vs Soft Cluster Assignment</summary>
 Strict or rigid cluster assignment assigns one object or individual to one and only one cluster. 
@@ -831,13 +833,13 @@ Users of tools that implement these cluster algorithms (for example, ADMIXTURE o
 
 The number of clusters (K) that ADMIXTURE is told to expect, together with the samples that are being considered will greatly impact the results of the clustering. It may push to overemphasize similarities in an unexpected way to get that many groups. Additionally, the user may have expected certain ancestries to align with those groups prior to using the tool, but the actual groups from the tool may not match that expectation. Perhaps we would suggest 7 groups for 7 continents, but unless we provide data from all 7 continents at similar proportions, certain continents may have more than one group associated with it and some continents would have no groups. The number of clusters requested and the representativeness of the data can greatly impact the associations or grouping that is found.
 
-The commentary that this case study uses as our motivating resource shows how a clustering result changes when the proportion of different categories within the sample is changed. It illustrates what happens when the study sample size changes to be more or less representative of actual population structures.
+The [commentary](https://www.nature.com/articles/d41586-022-03252-z) that this case study uses as our motivating resource shows how a clustering result changes when the proportion of different categories within the sample is changed. It illustrates what happens when the study sample size changes to be more or less representative of actual population structures.
 
 ## What does this all mean?
 
 To summarize, each individual's genetic material contains a history of their ancestry. Ancestry is a combination of the individual's direct ancestors and the thousands of generations that came before them. It is an important concept, especially in medicine, but cannot be captured completely by self-reported ancestry. Self-reported ancestry often differs from genetic ancestry because it intersects with social, religious, and political identities beyond the genetic material someone has inherited. 
 
-When studying human genetic variation, two individuals who are biologically related will share more genetic material than two individuals who are not closely related. However, even those who are not closely related share genetic material. In fact, within human populations there is a great amount of genetic variation, occurring on a spectrum with large amounts of variation observed within local populations. 
+When studying human genetic variation, two individuals who are biologically related will share more genetic material than two individuals who are not closely related. However, even those who are not closely related share genetic material. Yet, within human populations there is a great amount of genetic variation, occurring on a spectrum with large amounts of variation observed within local populations. 
 
 # **Clustering activities**
 
@@ -845,7 +847,7 @@ When studying human genetic variation, two individuals who are biologically rela
 
 ## Candy
 
-Consider that you have a bag of Halloween candy. As discussed in the Context section of the case study, perhaps you want to figure out a way to divide that candy into groups so that you vary the kind of candy you eat until you are out of candy. Perhaps you also want to share with your Aunt who only likes candy that isn't too sweet or with your cousin who really likes sour candy or a sibling that wants mostly chocolate. Split up the candy into groups.
+Consider that you have a bag of Halloween candy. As discussed in the Context section of the case study, perhaps you want to figure out a way to divide that candy into groups so that you vary the kind of candy you eat until you are out of candy. Perhaps you also want to share with your aunt who only likes candy that isn't too sweet or with your cousin who really likes sour candy or a sibling that wants mostly chocolate. Split up the candy into groups.
 
 <!--
 avocado Add figure showing candy/what is in the bag.
@@ -998,7 +1000,7 @@ When working with R it can be very helpful to work with what are called [scienti
 
 Functions are the primary way that you work with data in R. A group of related functions are packaged together into "packages". While R provides many core packages that are automatically available when using R (including R in RStudio), additional helpful packages are often needed or preferred by R users. These packages need to be installed (once) and loaded (every new R session). The `library` function is used to load a specific package. For example, we would load the package `ggplot2` for plotting using `library(ggplot2)`.
 
-We will begin by installing and loading the additional packages that we will need:
+ - [ ] Run this code to install and load the additional packages that we will need:
 
 ```{r, message = FALSE, warning = FALSE}
 library(here)
@@ -2273,13 +2275,190 @@ xadmix::admix_barplot(ancestry_props,
                     )
 ```
 
-<!--
-avocado: 
-* Show that `sortkey` argument will sort within the facets for that one column. 
-* Show that setting `noclip = TRUE` would make it so population labels are not cut-off, however they overlap.
-  * Because this means it no longer returns an object, there's nothing we can do about it.
-  * However, we can instead use that the function is [splitting out and labeling these groups with `facet_grid`](https://github.com/lschoenm/xadmix/blob/3a59aac05a919208e21a2392d0a9076128d57bee/R/plots.R#L151-L154) and we can edit how those facet labels look by adding: `theme(strip.text.x = element_text(angle=90, hjust=1))` to the end, so they will be angled, but visible.
--->
+This plot doesn't quite match the plot we're trying to recreate from the commentary, but it's not bad -- especially considering how few lines of code we needed to make it!
+
+Some differences between this plot and the commentary plot include:
+
+1. Population labels are cutoff / hard to read.
+1. Plot is horizontal instead of vertical.
+1. The bars within each facet aren't sorted in the same way.
+
+
+<details><summary>Making the population labels more readable</summary>
+
+Adding `noclip = TRUE` to the `admix_barplot` function makes it so that the population labels are no longer cutoff.
+
+```{r}
+xadmix::admix_barplot(ancestry_props, 
+                      K = 3:ncol(ancestry_props), 
+                      grouping = "pop", 
+                      individuals = 2, 
+                      names = FALSE, 
+                      palette = rev(c("#30A9E1",
+                                  "#A41252",
+                                  "#EC5D25", 
+                                  "#056EB5", 
+                                  "#2BA06A", 
+                                  "#2B284B", 
+                                  "#FFE6AD")),
+                      noclip = TRUE
+                    )
+```
+
+However, now they overlap. 
+
+If we read the documentation, we see that by adding `noclip = TRUE`, the function no longer returns a ggplot object and so we can't add any customizations to it if we're using that argument. Let's not use that argument and just try to adjust the population labels.
+
+```{r}
+admix_barplot(ancestry_props, 
+              K = 3:ncol(ancestry_props), 
+              grouping = "pop", 
+              individuals = 2, 
+              names = FALSE, 
+              palette = rev(c("#30A9E1",
+                              "#A41252",
+                              "#EC5D25", 
+                              "#056EB5", 
+                              "#2BA06A", 
+                              "#2B284B", 
+                              "#FFE6AD"))) + 
+  ggplot2::theme(strip.text.x = ggplot2::element_text(angle=90, 
+                                                      hjust=1))
+```
+
+Now the labels are angled, but visible and readable.
+
+</details>
+
+<details><summary>Making the plot horizontal</summary>
+
+Let's save this plot to a variable so we don't have to repeat the code over and over again:
+
+```{r}
+xadmix_plot <- admix_barplot(ancestry_props, 
+                      K = 3:ncol(ancestry_props), 
+                      grouping = "pop", 
+                      individuals = 2, 
+                      names = FALSE, 
+                      palette = rev(c("#30A9E1",
+                                  "#A41252",
+                                  "#EC5D25", 
+                                  "#056EB5", 
+                                  "#2BA06A", 
+                                  "#2B284B", 
+                                  "#FFE6AD"))
+                    )
+```
+
+First to make the plot horizontal instead of vertical, we can use the `coord_flip` function from the `ggplot2` package. However, without extra customizations, the plot does not appear how we would expect: the facets are messed up and the individual IDs are back
+
+```{r}
+xadmix_plot +
+    ggplot2::coord_flip()
+```
+
+With some additional customizations, it looks better:
+
+```{r}
+xadmix_plot +
+    coord_flip() +
+    ggplot2::facet_grid(
+        rows = ggplot2::vars(pop),
+        scales = "free_y",
+        space = "free_y",
+        switch = "y"
+    ) +
+    theme(
+        axis.text.y = ggplot2::element_blank(),
+        axis.ticks.y = element_blank()
+    )
+```
+
+With one more addition the population labels are easier to read too:
+
+```{r}
+xadmix_plot +
+    coord_flip() +
+    facet_grid(
+        rows = vars(pop),
+        scales = "free_y",
+        space = "free_y",
+        switch = "y"
+    ) +
+    theme(
+        axis.text.y = element_blank(),
+        axis.ticks.y = element_blank(), 
+        strip.text.y.left = element_text(angle = 0, 
+                                                  hjust = 1)
+    )
+```
+
+With this much additional code, it may be easier to just use the ggplot2 package completely -- something that we explore in the Continued Learning section of the case study.
+
+</details>
+
+<details><summary>Sorting the bars</summary>
+
+The `sortkey` argument can be used to sort the bars within each facet. However, you can only provide one column name. Observe how the plots changes for a few different options:
+
+The `k3` (orange) cluster:
+
+```{r}
+admix_barplot(ancestry_props, 
+              K = 3:ncol(ancestry_props), 
+              grouping = "pop", 
+              individuals = 2, 
+              names = FALSE, 
+              palette = rev(c("#30A9E1",
+                              "#A41252",
+                              "#EC5D25", 
+                              "#056EB5", 
+                              "#2BA06A", 
+                              "#2B284B", 
+                              "#FFE6AD")),
+              sortkey = "k3"
+                    )
+```
+
+The `k5` (green) cluster:
+
+```{r}
+admix_barplot(ancestry_props, 
+              K = 3:ncol(ancestry_props), 
+              grouping = "pop", 
+              individuals = 2, 
+              names = FALSE, 
+              palette = rev(c("#30A9E1",
+                              "#A41252",
+                              "#EC5D25", 
+                              "#056EB5", 
+                              "#2BA06A", 
+                              "#2B284B", 
+                              "#FFE6AD")),
+                      sortkey = "k5"
+                    )
+```
+
+The `k1` (sky blue) cluster:
+
+```{r}
+admix_barplot(ancestry_props, 
+              K = 3:ncol(ancestry_props), 
+              grouping = "pop", 
+              individuals = 2, 
+              names = FALSE, 
+              palette = rev(c("#30A9E1",
+                              "#A41252",
+                              "#EC5D25", 
+                              "#056EB5", 
+                              "#2BA06A", 
+                              "#2B284B", 
+                              "#FFE6AD")),
+                      sortkey = "k1"
+                    )
+```
+
+</details>
 
 :::
 
@@ -2291,9 +2470,13 @@ avocado:
 
 We want to find the average proportion of ancestry for each of the clusters for individuals within each population. Once we've done this, we can find which cluster represents the greatest proportion of ancestry for individuals within each population.
 
+## Average proportions
+
+We want to find the average proportions of ancestry within each population. Rather than having >1900 rows for each individual and 7 columns (one for each cluster), we will have 26 rows (one for each population) and 7 columns (one for each cluster). The value within a cell will represent the average proportion of ancestry for all individuals in that population for that cluster. The averages in each row should sum to 1 (or nearly 1). 
+
 ::: {.panel-tabset}
 
-## Google Sheets
+### Google Sheets
 
 - [ ] Click the `+` (Add Sheet) button on the bottom left of the Google Sheet.
 - [ ] Name the new sheet "Averages".
@@ -2303,8 +2486,10 @@ We want to find the average proportion of ancestry for each of the clusters for 
 =QUERY(ADMIXTURE_ancestry_props!A2:I1914, "Select A, AVG(C), AVG(D), AVG(E), AVG(F), AVG(G), AVG(H), AVG(I) WHERE A IS NOT NULL GROUP BY A")
 ```
 
+This formula uses the [QUERY function](https://support.google.com/docs/answer/3093343?hl=en) to select the populations in column A and group by the values in that column. Then to find the averages within each column (for the clusters) for each of those groups.
+
 - [ ] In I1 of the sheet "Averages", enter a column name like "Sum"
-- [ ] In I2 of the sheet "Averages", paste the following formula:
+- [ ] In I2 of the sheet "Averages", paste the following formula that uses the [SUM function](https://support.google.com/docs/answer/3093669?hl=en):
 
 ```{.default}
 =SUM(B2:H2)
@@ -2314,6 +2499,39 @@ We want to find the average proportion of ancestry for each of the clusters for 
   - [ ] Copy/paste or drag
 - [ ] Notice that the sums should be 1, really close to 1, or would at least reasonably round to 1.
 
+### R
+
+Here we will apply various functions to preform the analysis in R:
+
+- [ ] First, we want to group the individuals by their population and then within each group summarize the mean for each cluster / k column.
+
+```{r}
+ancestry_props %>% 
+  dplyr::group_by(pop) %>% 
+  dplyr::summarize(dplyr::across(starts_with("k"), mean)) %>%
+  print(n=26, width = Inf)
+```
+
+- [ ] We can confirm that these averages sum to about 1 using the `rowSums` function:
+
+```{r}
+ancestry_props %>% 
+  group_by(pop) %>% 
+  summarize(across(starts_with("k"), mean)) %>%
+  mutate(sumProps = rowSums(pick(starts_with("k")))) %>%
+  print(n=26, width = Inf)
+```
+
+:::
+
+## Max proportion
+
+Which cluster represents the greatest proportion of ancestry? In this case, for each population, we want to know which cluster has the highest proportion of ancestry. 
+
+:::{.panel-tabset}
+
+### Google Sheets
+
 - [ ] In J1 of the sheet "Averages", enter a column name like "Which Max"
 - [ ] In J2 of the sheet "Averages", paste the following formula:
 
@@ -2321,30 +2539,52 @@ We want to find the average proportion of ancestry for each of the clusters for 
 =XLOOKUP(MAX(B2:H2), B2:H2, ADMIXTURE_ancestry_props!C$1:I$1)
 ```
 
+This formula utilizes the [XLOOKUP function](https://support.google.com/docs/answer/12405947?hl=en) together with the [MAX function](https://support.google.com/docs/answer/3094013?hl=en) to return which column has the maximum value across a range.
+
 - [ ] Propagate this formula to the other 25 rows in the column.
 
-## R
+### R
 
-<!--
-avocado Explain use of anonymous functions and link to the style guide: https://style.tidyverse.org/functions.html#anonymous-functions
--->
+- [ ] To figure out which cluster has the highest proportion of ancestry for each population, we look at which of the cluster columns has the maximum average value (for each row):
 
+```{r}
+ancestry_props %>% 
+  group_by(pop) %>% 
+  summarize(across(starts_with("k"), mean)) %>%
+  mutate(sumProps = rowSums(pick(starts_with("k")))) %>%
+  dplyr::rowwise() %>%
+  mutate(max_k_for_pop = which.max(dplyr::c_across(starts_with("k")))) %>%
+  print(n=26, width = Inf)
+```
 
-- [ ] Here we will apply these functions to preform the analysis in R:
+- [ ] To make this more understandable, we can add a "k" in front of the numbers so they directly relate to cluster names:
+
+```{r}
+ancestry_props %>% 
+  group_by(pop) %>% 
+  summarize(across(starts_with("k"), mean)) %>%
+  mutate(sumProps = rowSums(pick(starts_with("k")))) %>%
+  rowwise() %>%
+  mutate(max_k_for_pop = which.max(c_across(starts_with("k")))) %>%
+  mutate(max_k_for_pop = paste0("k", max_k_for_pop)) %>%
+  print(n=26, width = Inf)
+```
+
+- [ ] Putting it all together and storing the results in a variable:
 
 ```{r}
 avg_props <- ancestry_props %>% 
-  dplyr::group_by(pop) %>% 
-  dplyr::summarize(dplyr::across(starts_with("k"), \(x) mean(x))) %>% 
-  dplyr::rowwise() %>%
-  mutate(max_k_for_pop = which.max(dplyr::c_across(starts_with("k")))) %>%
-  mutate(max_k_for_pop = paste0("k", max_k_for_pop)) %>%
-  mutate(sumProps = rowSums(pick(starts_with("k"))))
+  group_by(pop) %>% 
+  summarize(across(starts_with("k"), mean)) %>% 
+  mutate(sumProps = rowSums(pick(starts_with("k")))) %>%
+  rowwise() %>%
+  mutate(max_k_for_pop = which.max(c_across(starts_with("k")))) %>%
+  mutate(max_k_for_pop = paste0("k", max_k_for_pop))
 
 avg_props %>% 
   print(n=nrow(avg_props), width = Inf)
 ```
-
+ 
 :::
 
 ***

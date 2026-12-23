@@ -27,7 +27,7 @@ Collado
 Coriell
 coursera
 css
-custimization
+customizations
 cwrigh
 DaSEH
 Dockerfile
@@ -143,5 +143,6 @@ VCF
 Wolayta
 www
 xadmix
+XLOOKUP
 Yan
 YRI
