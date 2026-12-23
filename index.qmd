@@ -794,11 +794,13 @@ To group different items together, we should answer the following two questions 
 
 We've already discussed that different people will likely group the same set of things differently. @Dhaeseleer_2005 notes that different people answer the two previous questions differently leading to different algorithms or methods for clustering.
 
+<!--
 <details><summary>Different clustering algorithms</summary>
 
 Avocado briefly explain splitting vs joining in hierarchical clustering or finding distance metrics and then partitioning them into a predetermined number of subsets
 
 </details>
+-->
 
 Consider a bag of Halloween candy. There are actually many ways you could divide the candy by similar features. For example, you could consider whether the candy contains chocolate or has a fruit flavor, or you could consider the texture -- is each candy crunchy or chewy. Here we're using features (flavor or texture) to decide what is similar. Then, we would divide or split each candy out of the large bag based on the feature we chose: chocolate in one pile and fruit flavor in another. Perhaps we would subdivide the chocolate pile to put crunchy chocolate candy in a subgroup and chewy chocolate candy in another subgroup.
 
@@ -814,7 +816,7 @@ How do we know that we have divided the individuals (or candy) into the correct 
 
 Going back to our candy example, perhaps you want to divide the candy so that you can vary what kinds of candy you eat over time -- taking one piece out of a pile and then another piece out of another pile -- until you run out. Or perhaps you want to share the candy with a sibling or aunt who has specific candy preferences. Both of these considerations could impact the number of clusters or groups you want. Thinking back to how we divide the candy, we might find that a cherry flavor often co-occurs with chewy textures. We may have some candy that has a cherry flavor that are not chewy, but the two features together may help to create the optimal number of groups that we are trying to achieve for our candy sharing and pacing problems. 
 
-We can use math to help us identify a more optimal number of population groups based on our SNPs. Clustering algorithms help us to reduce the mathematical distances of individuals within our groups or in other words, find clusters that have more similar individuals, without the clusters overlapping too much. So the data that we have in this case study has been used to identify that 7 clusters generally distinguishes the individuals into groups quite well. Since humans are quite genetically similar, allowing for individuals to overlap across the clusters is helpful. Therefore, as we will see an individual could have a portion of its SNPs overlap more closely with more than one cluster. Rather than returning a single assignment for ancestry, ancestry analysis tools return estimates for proportions of different ancestries or groups for each individual (these proportions are related to how much genetic variation can be attributed to a source population). 
+We can use math to help us identify a more optimal number of population groups based on our SNPs. Clustering algorithms help us to reduce the mathematical distances of individuals within our groups or in other words, find clusters that have more similar individuals, without the clusters overlapping too much. So the data that we have in this case study has been used to identify that 7 clusters generally distinguishes the individuals into groups quite well. Since humans are quite genetically similar, allowing for individuals to overlap across the clusters is helpful. Therefore, as we will see an individual could have a portion of its SNPs overlap more closely with more than one cluster. Rather than returning a single assignment for ancestry, ancestry analysis tools return estimates for proportions of different ancestries or groups **for each individual** (these proportions are related to how much genetic variation can be attributed to a source population). 
 
 <details><summary>Strict vs Soft Cluster Assignment</summary>
 Strict or rigid cluster assignment assigns one object or individual to one and only one cluster. 
@@ -831,13 +833,13 @@ Users of tools that implement these cluster algorithms (for example, ADMIXTURE o
 
 The number of clusters (K) that ADMIXTURE is told to expect, together with the samples that are being considered will greatly impact the results of the clustering. It may push to overemphasize similarities in an unexpected way to get that many groups. Additionally, the user may have expected certain ancestries to align with those groups prior to using the tool, but the actual groups from the tool may not match that expectation. Perhaps we would suggest 7 groups for 7 continents, but unless we provide data from all 7 continents at similar proportions, certain continents may have more than one group associated with it and some continents would have no groups. The number of clusters requested and the representativeness of the data can greatly impact the associations or grouping that is found.
 
-The commentary that this case study uses as our motivating resource shows how a clustering result changes when the proportion of different categories within the sample is changed. It illustrates what happens when the study sample size changes to be more or less representative of actual population structures.
+The [commentary](https://www.nature.com/articles/d41586-022-03252-z) that this case study uses as our motivating resource shows how a clustering result changes when the proportion of different categories within the sample is changed. It illustrates what happens when the study sample size changes to be more or less representative of actual population structures.
 
 ## What does this all mean?
 
 To summarize, each individual's genetic material contains a history of their ancestry. Ancestry is a combination of the individual's direct ancestors and the thousands of generations that came before them. It is an important concept, especially in medicine, but cannot be captured completely by self-reported ancestry. Self-reported ancestry often differs from genetic ancestry because it intersects with social, religious, and political identities beyond the genetic material someone has inherited. 
 
-When studying human genetic variation, two individuals who are biologically related will share more genetic material than two individuals who are not closely related. However, even those who are not closely related share genetic material. In fact, within human populations there is a great amount of genetic variation, occurring on a spectrum with large amounts of variation observed within local populations. 
+When studying human genetic variation, two individuals who are biologically related will share more genetic material than two individuals who are not closely related. However, even those who are not closely related share genetic material. Yet, within human populations there is a great amount of genetic variation, occurring on a spectrum with large amounts of variation observed within local populations. 
 
 # **Clustering activities**
 
@@ -845,7 +847,7 @@ When studying human genetic variation, two individuals who are biologically rela
 
 ## Candy
 
-Consider that you have a bag of Halloween candy. As discussed in the Context section of the case study, perhaps you want to figure out a way to divide that candy into groups so that you vary the kind of candy you eat until you are out of candy. Perhaps you also want to share with your Aunt who only likes candy that isn't too sweet or with your cousin who really likes sour candy or a sibling that wants mostly chocolate. Split up the candy into groups.
+Consider that you have a bag of Halloween candy. As discussed in the Context section of the case study, perhaps you want to figure out a way to divide that candy into groups so that you vary the kind of candy you eat until you are out of candy. Perhaps you also want to share with your aunt who only likes candy that isn't too sweet or with your cousin who really likes sour candy or a sibling that wants mostly chocolate. Split up the candy into groups.
 
 <!--
 avocado Add figure showing candy/what is in the bag.
@@ -998,7 +1000,7 @@ When working with R it can be very helpful to work with what are called [scienti
 
 Functions are the primary way that you work with data in R. A group of related functions are packaged together into "packages". While R provides many core packages that are automatically available when using R (including R in RStudio), additional helpful packages are often needed or preferred by R users. These packages need to be installed (once) and loaded (every new R session). The `library` function is used to load a specific package. For example, we would load the package `ggplot2` for plotting using `library(ggplot2)`.
 
-We will begin by installing and loading the additional packages that we will need:
+ - [ ] Run this code to install and load the additional packages that we will need:
 
 ```{r, message = FALSE, warning = FALSE}
 library(here)
