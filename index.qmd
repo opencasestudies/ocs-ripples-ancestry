@@ -1005,12 +1005,14 @@ library(here)
 library(readr)
 library(dplyr)
 library(tidyr)
+install.packages("naniar", repos = "https://cloud.r-project.org")
+library(naniar)
 install.packages("xadmix", repos = "https://cloud.r-project.org")
 library(xadmix)
 library(ggplot2)
-library(patchwork)
 install.packages("ggforce", repos="https://cloud.r-project.org/")
 library(ggforce)
+library(patchwork)
 ```
 
 :::{.troubleshooting}
@@ -1051,10 +1053,12 @@ if (!requireNamespace("packageName", quietly = TRUE)) {
 | [readr](https://readr.tidyverse.org/){target="_blank"} | to import data files |
 | [dplyr](https://dplyr.tidyverse.org/){target="_blank"} | to work with data (the contents); also provides the `%>%` (pipe) to string functions together |
 | [tidyr](https://tidyr.tidyverse.org/){target="_blank"} | to work with data (the shape or structure) |
+| [naniar](https://naniar.njtierney.com/){target="_blank"} | to identify, count, and visualize missing data |
 | [xadmix](https://cran.r-project.org/web/packages/xadmix/index.html){target="_blank"} | to create an admixture stacked bar chart |
 | [ggplot2](https://ggplot2.tidyverse.org){target="_blank"} | to visualize data |
-| [patchwork](https://patchwork.data-imaginist.com/){target="_blank"} | to combine plots |
 | [ggforce](https://ggforce.data-imaginist.com/){target="_blank"} | to extend the plotting capabilities of ggplot2 |
+| [patchwork](https://patchwork.data-imaginist.com/){target="_blank"} | to combine plots |
+| [sessioninfo](https://doi.org/10.32614/CRAN.package.sessioninfo){target="_blank"} | Provides information about the current R session, including package versions | 
 
 The first time we use a function, we will use the `::` to indicate which package we are using. Unless we have overlapping function names, this is not necessary, but we will include it here to be informative about where the functions we will use come from.
 
@@ -1411,41 +1415,47 @@ The dataset we are using for the Google Sheets activities doesn't have any missi
 
 ### R
 
-- [ ] We can check whether there are any `NA` values within our dataset using the `is.na` function.
-
-```{r, eval = FALSE}
-is.na(ancestry_props)
-```
-
-This returns a TRUE or FALSE for every entry in `ancestry_props`:
-  * A TRUE means yes that entry is NA/missing data
-  * A FALSE means no that entry is not NA/missing data
-  
-- [ ] Because it returns so much data, we need to combine it with the `sum` function to see if there are any TRUEs and how many.
+- [ ] We can check whether there are any `NA` values within our dataset using the the package `naniar` which provides functions for identifying, counting, and visualizing missing data. The `vis_miss` function provides a global look at how much missing data there is and where it generally is in the dataset.
 
 ```{r}
-sum(is.na(ancestry_props))
+naniar::vis_miss(ancestry_props)
 ```
 
-- [ ] When we have tabular data like `ancestry_props` with rows and columns, to see where (which rows) the missing data is, then the function `complete.cases` can more helpful. It looks to see if rows are complete or have missing data. By putting an exclamation point (`!`) in front of the function we will see rows that don't have complete data. (i.e., rows with missing data)
+- [ ] Note that this shows that 0.2% of the whole data frame is missing data or NAs. It looks like the missing data is localized to the k1-k7 columns. It also seems like very few individuals have missing data.
 
-```{r, eval = FALSE}
-!complete.cases(ancestry_props)
-```
-
-- [ ] Much like using `is.na` it returns a lot of data! Instead of a TRUE or FALSE for every entry, it returns a TRUE or FALSE for every row. So again, we can combine that function together with `sum` and then see how many rows have missing data:
+- [ ] We can confirm that the missing data is localized to the k1-k7 columns by using the using `gg_miss_var` function to visualize which columns of data specifically have missing data.
 
 ```{r}
-sum(!complete.cases(ancestry_props))
+naniar::gg_miss_var(ancestry_props)
 ```
 
-- [ ] Instead of using `sum`, we can combine `complete.cases` with the `which` function to specifically see the rows with missing data. And use the row numbers to subset the overall dataset to view only those rows.
+- [ ] Yes, this confirms that the k1-k7 columns each have 5 missing data points but the `pop` and `id` columns have no missing data.
+
+How do we know if this missing data impacts many individuals (each is missing only one or 2 ancestry proportion estimates) or only 5 individuals (each mising all 7 ancestry proportion estimates)?
+
+- [ ] We can confirm how many individuals or cases have missing data using the `miss_case_summary` function. Specifically, we will filter to only include cases where the number missing (`n_miss`) is greater than zero.
 
 ```{r}
-ancestry_props[which(!complete.cases(ancestry_props)),]
+naniar::miss_case_summary(ancestry_props) %>% 
+                  filter(n_miss > 0)
 ```
 
-We see that the missing data is the ancestry proportions for 5 individuals. It will be best for us to drop those individuals during our Data Wrangling steps since there is no data for us to visualize.
+- [ ] Ok, cool. This shows us that only 5 individuals are impacted by the missing data. They appear to be at the end of the dataset which is also what `vis_miss` showed us earlier. 
+
+- [ ] We can select just the `case` column from that result to get the locations of those individuals in our dataset and use those indices to subselect the larger dataset to view the data for these rows:
+
+```{r}
+ancestry_props[miss_case_summary(ancestry_props) %>% 
+                  filter(n_miss > 0) %>% 
+                  select(case) %>% 
+                  unlist(),
+               ]
+```
+
+
+:::{.emphasis_block}
+Using `naniar`, we see that the missing data is the ancestry proportions for 5 individuals. It will be best for us to drop those individuals during our Data Wrangling steps since there is no data for us to visualize.
+:::
 
 :::
 
