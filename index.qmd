@@ -794,13 +794,15 @@ To group different items together, we should answer the following two questions 
 
 We've already discussed that different people will likely group the same set of things differently. @Dhaeseleer_2005 notes that different people answer the two previous questions differently leading to different algorithms or methods for clustering.
 
-<!--
 <details><summary>Different clustering algorithms</summary>
 
-Avocado briefly explain splitting vs joining in hierarchical clustering or finding distance metrics and then partitioning them into a predetermined number of subsets
+There are several types of clustering algorithms. One overarching type is hierarchical clustering. In hierarchical clustering, you can start with all of the data together and split it into smaller groups. This is also termed "divisive" or "top down" clustering. Alternatively, you can start with all of the data separated (one data point per group) and join it together into larger groups. This is also termed "agglomerative" or "bottom up" clustering. 
+
+Other algorithms use a pre-determined number of clusters and partition similar data into those clusters based on their similarities/distances from the "center" of the cluster. K-means clustering is an example of this.
+
+This [IBM resource on clustering](https://www.ibm.com/think/topics/clustering) explains several different clustering algorithms.
 
 </details>
--->
 
 Consider a bag of Halloween candy. There are actually many ways you could divide the candy by similar features. For example, you could consider whether the candy contains chocolate or has a fruit flavor, or you could consider the texture -- is each candy crunchy or chewy. Here we're using features (flavor or texture) to decide what is similar. Then, we would divide or split each candy out of the large bag based on the feature we chose: chocolate in one pile and fruit flavor in another. Perhaps we would subdivide the chocolate pile to put crunchy chocolate candy in a subgroup and chewy chocolate candy in another subgroup.
 
@@ -847,7 +849,7 @@ When studying human genetic variation, two individuals who are biologically rela
 
 ## Candy
 
-Consider that you have a bag of Halloween candy. As discussed in the Context section of the case study, perhaps you want to figure out a way to divide that candy into groups so that you vary the kind of candy you eat until you are out of candy. Perhaps you also want to share with your aunt who only likes candy that isn't too sweet or with your cousin who really likes sour candy or a sibling that wants mostly chocolate. Split up the candy into groups.
+Consider that you have a bag of Halloween candy. As discussed in the Context section of the case study, perhaps you want to figure out a way to divide that candy into groups so that you vary the kind of candy you eat until you are out of candy. Perhaps you also want to share with your aunt who only likes candy that isn't too sweet or with your cousin who really likes sour candy or a sibling that wants mostly chocolate. Split up the candy into groups considering its features or characteristics.
 
 <!--
 avocado Add figure showing candy/what is in the bag.
@@ -855,15 +857,27 @@ avocado Add figure showing candy/what is in the bag.
 
 ## Color strips
 
-avocado Link out to color strip activity
+This activity uses colored strips of paper to show how the both the data itself and the number of clusters can impact the clustering process.
+
+[Link to activity](https://docs.google.com/document/d/1wMg9utLH-49aBB8qQbpsdp8OHoKZ2120Kd3G541k3Zs/edit?tab=t.0#bookmark=id.6gcpmi8pj79l)
 
 ## Beads and other small objects
 
-avocado Link out to the bead activity
+This activity uses a greater variety of objects that share some commonalities, but also some vast differences to explore the concept of how similarity is decided.
+
+[Link to activity](https://docs.google.com/document/d/1wMg9utLH-49aBB8qQbpsdp8OHoKZ2120Kd3G541k3Zs/edit?tab=t.0#bookmark=id.9ntkspm2k4yo)
 
 ## Machine Learning application
 
-avocado Add Machine learning digit clustering and clothing classification examples
+Clustering is a machine learning task where unlabeled data is grouped based on similarities. Often, high dimensional data with a lot of characteristics or features is clustered with machine learning algorithms to find hidden patterns in the data. Sometimes dimensionality reduction will be used prior to or after this task so the data is less complex or easier to visualize. A common example dataset to show clustering with machine learning is the [handwritten digits dataset: "MNIST"](https://en.wikipedia.org/wiki/MNIST_database) (this dataset does include labels, but they're not used in training an algorithm).
+  
+Classification is another machine learning task that shares similarities with clustering, however it uses labeled data to first learn the patterns and then classifies new data into the groups based off of what it learned. A common example dataset to show classification with machine learning is the [fashion-MNIST dataset](https://en.wikipedia.org/wiki/Fashion-MNIST) with different images of clothing.
+
+<details><summary>Video showing the use of MNIST for clustering</summary>
+
+{{< video https://archive.ics.uci.edu/dataset/683/mnist+database+of+handwritten+digits >}}
+
+</details>
 
 ***
 
