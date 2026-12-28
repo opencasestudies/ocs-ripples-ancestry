@@ -1703,7 +1703,7 @@ This process will also
 
  The mutate function helps us to modify or create a new variable. In this case we will update our existing `pop` variable.  The `case_when` function helps us specify new values for existing values for a column by using conditions. In this case, we will use the "exactly equal to" double equal sign for the current values. These values need quotes since these are made up of character values. We then use the `~` to signify what we want to replace the existing value with. 
 
- - [ ] Use the following code that uses the `mutate` and `case_when` functions to subsitute population labels throughout the `pop` column.
+ - [ ] Use the following code that uses the `mutate` and `case_when` functions to substitute population labels throughout the `pop` column.
 
 ```{r}
 ancestry_props <- ancestry_props %>%
