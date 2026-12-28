@@ -1966,9 +1966,213 @@ Han Chinese
 =SORT(ADMIXTURE_ancestry_props!A2:I1914, MATCH(ADMIXTURE_ancestry_props!A2:A1914, A1:A26, 0), TRUE)
 ```
 
+```{r, echo = FALSE}
+ottrpal::include_slide("https://docs.google.com/presentation/d/1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8/edit?slide=id.g3fb3192cf44_0_57#slide=id.g3fb3192cf44_0_57")
+```
+
 The addition of the [`MATCH` function](https://support.google.com/docs/answer/3093378?hl=en) to this formula finds the order of the populations in the original dataset according to the order they appear in the A column in the new sheet, looking for exact matches (0) and uses that to sort the whole of the original dataset.
 
-If you scroll, you'll see that the populations are now in the specified order. You will need to bring the column names over for the data.
+If you scroll, you'll see that the populations are now in the specified order: 
+
+- [ ] Scroll to row 81.
+- [ ] Notice that the samples from the Nama population end on row 80 while the samples from the Zulu population begin on row 81.
+
+<details><summary>More rows to check</summary>
+
+<details><summary>Zulu -> Mende</summary>
+
+- [ ] Scroll to row 179.
+- [ ] Notice that the samples from the Zulu population end on row 178 while the samples from the Mende population begin on row 179.
+
+</details>
+
+<details><summary>Mende -> Esan</summary>
+
+- [ ] Scroll to row 264.
+- [ ] Notice that the samples from the Mende population end on row 263 while the samples from the Esan population begin on row 264.
+
+</details>
+
+<details><summary>Esan -> Yoruba</summary>
+
+- [ ] Scroll to row 361.
+- [ ] Notice that the samples from the Esan population end on row 360 while the samples from the Yoruba population begin on row 361.
+
+</details>
+
+<details><summary>Yoruba -> Mandinka</summary>
+
+- [ ] Scroll to row 469.
+- [ ] Notice that the samples from the Yoruba population end on row 468 while the samples from the Mandinka population begin on row 469.
+
+</details>
+
+<details><summary>Mandinka -> African Caribbean</summary>
+
+- [ ] Scroll to row 582.
+- [ ] Notice that the samples from the Mandinka population end on row 581 while the samples from the African Caribbean population begin on row 582.
+
+</details>
+
+<details><summary>African Caribbean -> African American</summary>
+
+- [ ] Scroll to row 678.
+- [ ] Notice that the samples from the African Caribbean population end on row 677 while the samples from the African American population begin on row 678. 
+
+</details>
+
+<details><summary>African American -> Banyarwanda</summary>
+
+- [ ] Scroll to row 738.
+- [ ] Notice that the samples from the African American population end on row 737 while the samples from the Banyarwanda population begin on row 738.
+
+</details>
+
+<details><summary>Banyarwanda -> Banyankole</summary>
+
+- [ ] Scroll to row 934.
+- [ ] Notice that the samples from the Banyarwanda population end on row 933 while the samples from the Banyankole population begin on row 934.
+
+</details>
+
+<details><summary>Banyankole -> Bakiga</summary>
+
+- [ ] Scroll to row 970.
+- [ ] Notice that the samples from the Banyankole population end on row 969 while the samples from the Bakiga population begin on row 970.
+
+</details>
+
+<details><summary>Bakiga -> Barundi</summary>
+
+- [ ] Scroll to row 1000.
+- [ ] Notice that the samples from the Bakiga population end on row 999 while the samples from the Barundi population begin on row 1000.
+
+</details>
+
+<details><summary>Barundi -> Rwandese</summary>
+
+- [ ] Scroll to row 1051.
+- [ ] Notice that the samples from the Barundi population end on row 1050 while the samples from the Rwandese population begin on row 1051.
+
+</details>
+
+<details><summary>Rwandese -> Baganda</summary>
+
+- [ ] Scroll to row 1124.
+- [ ] Notice that the samples from the Rwandese population end on row 1123 while the samples from the Baganda population begin on row 1124.
+
+</details>
+
+<details><summary>Baganda -> Luhya</summary>
+
+- [ ] Scroll to row 1199.
+- [ ] Notice that the samples from the Baganda population end on row 1198 while the samples from the Luhya population begin on row 1199.
+
+</details>
+
+<details><summary>Luhya -> Gumuz</summary>
+
+- [ ] Scroll to row 1297.
+- [ ] Notice that the samples from the Luhya population end on row 1296 while the samples from the Gumuz population begin on row 1297.
+
+</details>
+
+<details><summary>Gumuz -> Somali</summary>
+
+- [ ] Scroll to row 1320.
+- [ ] Notice that the samples from the Gumuz population end on row 1319 while the samples from the Somali population begin on row 1320.
+
+</details>
+
+<details><summary>Somali -> Wolayta</summary>
+
+- [ ] Scroll to row 1343.
+- [ ] Notice that the samples from the Somali population end on row 1342 while the samples from the Wolayta population begin on row 1343.
+
+</details>
+
+<details><summary>Wolayta -> Oromo</summary>
+
+- [ ] Scroll to row 1367.
+- [ ] Notice that the samples from the Wolayta population end on row 1366 while the samples from the Oromo population begin on row 1367.
+
+</details>
+
+<details><summary>Oromo -> Amhara</summary>
+
+- [ ] Scroll to row 1391.
+- [ ] Notice that the samples from the Oromo population end on row 1390 while the samples from the Amhara population begin on row 1391.
+
+</details>
+
+<details><summary>Amhara -> Egyptian</summary>
+
+- [ ] Scroll to row 1413.
+- [ ] Notice that the samples from the Amhara population end on row 1412 while the samples from the Egyptian population begin on row 1413.
+
+</details>
+
+<details><summary>Egyptian -> Gujarati</summary>
+
+- [ ] Scroll to row 1447.
+- [ ] Notice that the samples from the Egyptian population end on row 1446 while the samples from the Gujarati population begin on row 1447.
+
+</details>
+
+<details><summary>Gujarati -> Mexican</summary>
+
+- [ ] Scroll to row 1550.
+- [ ] Notice that the samples from the Gujarati population end on row 1549 while the samples from the Mexican population begin on row 1550.
+
+</details>
+
+<details><summary>Mexican -> British</summary>
+
+- [ ] Scroll to row 1614.
+- [ ] Notice that the samples from the Mexican population end on row 1613 while the samples from the British population begin on row 1614.
+
+</details>
+
+<details><summary>British -> Italian</summary>
+
+- [ ] Scroll to row 1705.
+- [ ] Notice that the samples from the British population end on row 1704 while the samples from the Italian population begin on row 1705.
+
+</details>
+
+<details><summary>Italian -> Han Chinese</summary>
+
+- [ ] Scroll to row 1812.
+- [ ] Notice that the samples from the Italian population end on row 1811 while the samples from the Han Chinese population begin on row 1812.
+
+</details>
+
+</details>
+
+You will need to bring the column names over for the data.
+
+<details><summary>How to bring over column names</summary>
+
+:::{.panel-tabset}
+
+#### Option 1
+
+- [ ] Copy the column names from row 1 in the `ADMIXTURE_ancestry_props` sheet.
+- [ ] Paste the column names starting at C1 in the `Testing Sort 2` sheet.
+
+#### Option 2
+
+- [ ] Insert the following formula at C1 in the `Testing Sort 2` sheet.
+
+```{.default}
+=ADMIXTURE_ancestry_props!A1
+```
+
+- [ ] Grab the bottom right corner of the cell with your cursor and drag to the right through cell K1 so that formula updates for each column.
+
+:::
+
+</details>
 
 ::: {.emphasis_block}
 
