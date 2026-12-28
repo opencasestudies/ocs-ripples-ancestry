@@ -1977,6 +1977,29 @@ If you scroll, you'll see that the populations are now in the specified order:
 - [ ] Scroll to row 81.
 - [ ] Notice that the samples from the Nama population end on row 80 while the samples from the Zulu population begin on row 81.
 
+:::{.think_question}
+::::{.think_question_header}
+Question Opportunity
+::::
+::::{.inner_block}
+
+Does this population order match our expectations?
+
+<details><summary>Hint</summary>
+
+Compare the observed order in column C to the specified order in column A.
+
+</details>
+
+<details><summary>Answer</summary>
+
+Yes, this matches the expected order for populations so far. We'd have to continue scrolling to compare to the specified order overall.
+
+</details>
+
+::::
+:::
+
 <details><summary>More rows to check</summary>
 
 <details><summary>Zulu -> Mende</summary>
