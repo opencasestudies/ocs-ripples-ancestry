@@ -1016,7 +1016,7 @@ When working with R it can be very helpful to work with what are called [scienti
   - [ ] Click the "Create" button on the bottom right.
 - [ ] Review how to work with [code blocks in a Quarto document](https://quarto.org/docs/computations/r.html#code-blocks)
 
-Functions are the primary way that you work with data in R. A group of related functions are packaged together into "packages". While R provides many core packages that are automatically available when using R (including R in RStudio), additional helpful packages are often needed or preferred by R users. These packages need to be installed (once) and loaded (every new R session). The `library` function is used to load a specific package. For example, we would load the package `ggplot2` for plotting using `library(ggplot2)`.
+Functions are the primary way that you work with data in R. A group of related functions are packaged together into "packages". While R provides many core packages that are automatically available when using R (including R in RStudio), additional helpful packages are often needed or preferred by R users. These packages need to be installed (once per installation of R) and loaded (every new R session). The `library` function is used to load a specific package. For example, we would load the package `ggplot2` for plotting using `library(ggplot2)`.
 
  - [ ] Run this code to install and load the additional packages that we will need:
 
@@ -1418,7 +1418,7 @@ Sometimes a dataset is incomplete or has missing data if an observation isn't av
 * the quality of the data may not have been high enough to include
 * a sequencing experiment might not have sufficient input material or depth and produce sparse observations
 
-It's important to identify missing data within a dataset so that a researcher can handle it whether that means excluding it or trying to impute (mathematically figure out) what the data should be.
+It's important to identify missing data within a dataset so that a researcher can handle it whether that means excluding it, recoding it to something more meaningful like zero (depending on the context), or trying to impute (mathematically figure out) what the data should be.
 
 Typically, missing data is represented by `NA` values.
 
@@ -1442,7 +1442,7 @@ The dataset we are using for the Google Sheets activities doesn't have any missi
 naniar::vis_miss(ancestry_props)
 ```
 
-- [ ] Note that the legend shows that 0.2% of the whole data frame is missing data or NAs. Based on where the thin black line is in the visualization, it looks like the missing data is localized to the k1-k7 columns. It also seems like a small subset of individuals have missing data.
+- [ ] Note that the legend shows that 0.2% of the whole data frame is missing data or NAs. Based on where the thin black line is in the visualization, it looks like the missing data is localized to the k1-k7 columns. It also seems like a small subset (but unknown number) of individuals have missing data.
 
 - [ ] We can confirm that the missing data is localized to the k1-k7 columns by using the `gg_miss_var` function to visualize which columns of data specifically have missing data.
 
