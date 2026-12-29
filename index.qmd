@@ -2051,7 +2051,13 @@ The column names were not brought over. If you wanted to add them:
 
 ### R
 
-The [Continued Learning section](https://www.opencasestudies.org/ocs-ripples-ancestry/#continued-learning) of the case study will use the package `ggplot2` to plot the data in a way that we have detailed control over the aesthetics. In order for `ggplot2` to work well with the data, we will first need to make it into a form called long form. 
+The [Data Analysis](https://www.opencasestudies.org/ocs-ripples-ancestry/#data-analysis) and the [Continued Learning](https://www.opencasestudies.org/ocs-ripples-ancestry/#continued-learning) sections of the case study will work with data in a "long form". 
+
+<details><summary>Why the long form?</summary>
+
+For the [Continued Learning section](https://www.opencasestudies.org/ocs-ripples-ancestry/#continued-learning), we will use the package `ggplot2` to plot the data in a way that we have detailed control over the aesthetics. In order for `ggplot2` to work well with the data, the data needs to be in the long form.
+
+ </details> 
 
 ```{r, echo = FALSE}
 ottrpal::include_slide("https://docs.google.com/presentation/d/1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8/edit?slide=id.g3fa5dc926b3_0_36#slide=id.g3fa5dc926b3_0_36")
@@ -2523,7 +2529,8 @@ ancestry_props %>%
   group_by(pop) %>% 
   summarize(across(starts_with("k"), mean)) %>%
   mutate(sumProps = rowSums(pick(starts_with("k")))) %>%
-  print(n=26, width = Inf)
+  select(c(pop, sumProps)) %>%
+  print(n=26)
 ```
 
 :::

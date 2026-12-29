@@ -134,6 +134,7 @@ Superpopulations
 tabset
 telomeres
 tidyr
+tidyselect
 tidyverse
 th
 tRNA
