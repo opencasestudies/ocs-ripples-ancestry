@@ -2954,7 +2954,7 @@ ottrpal::include_slide("https://docs.google.com/presentation/d/1OYlZHwDiMN3RzrjI
 ```
 
 
-Here is the image from the commentary with 85.5 % of samples from Africa, you can see from the heights of the sections that indeed most samples are from Africa:
+Here is the image from the commentary with 85.5 % of samples from Africa. You can see from the heights of the sections that indeed most samples are from Africa:
 
 ```{r, fig.alt="image shows the results with 85% of samples from Africa, Africa appears richly diverse with multiple population cluster colors that overlap with samples from europe, America, and parts of India.", echo = FALSE, fig.align = "center"}
 ottrpal::include_slide("https://docs.google.com/presentation/d/1OYlZHwDiMN3RzrjIenmY0dd6a0UWb3N9p_rNK5NNBaE/edit?slide=id.h1afc75b14facb263_0_1#slide=id.h1afc75b14facb263_0_1")
