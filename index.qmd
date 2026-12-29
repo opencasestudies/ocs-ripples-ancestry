@@ -794,13 +794,15 @@ To group different items together, we should answer the following two questions 
 
 We've already discussed that different people will likely group the same set of things differently. @Dhaeseleer_2005 notes that different people answer the two previous questions differently leading to different algorithms or methods for clustering.
 
-<!--
 <details><summary>Different clustering algorithms</summary>
 
-Avocado briefly explain splitting vs joining in hierarchical clustering or finding distance metrics and then partitioning them into a predetermined number of subsets
+There are several types of clustering algorithms. One overarching type is hierarchical clustering. In hierarchical clustering, you can start with all of the data together and split it into smaller groups. This is also termed "divisive" or "top down" clustering. Alternatively, you can start with all of the data separated (one data point per group) and join it together into larger groups. This kind of hierarchical clustering is also termed "agglomerative" or "bottom up" clustering. 
+
+Other algorithms use a predetermined number of clusters and partition similar data into those clusters based on their similarities/distances from the "center" of the cluster. K-means clustering is an example of this.
+
+This [IBM resource on clustering](https://www.ibm.com/think/topics/clustering) explains several different clustering algorithms.
 
 </details>
--->
 
 Consider a bag of Halloween candy. There are actually many ways you could divide the candy by similar features. For example, you could consider whether the candy contains chocolate or has a fruit flavor, or you could consider the texture -- is each candy crunchy or chewy. Here we're using features (flavor or texture) to decide what is similar. Then, we would divide or split each candy out of the large bag based on the feature we chose: chocolate in one pile and fruit flavor in another. Perhaps we would subdivide the chocolate pile to put crunchy chocolate candy in a subgroup and chewy chocolate candy in another subgroup.
 
@@ -847,7 +849,7 @@ When studying human genetic variation, two individuals who are biologically rela
 
 ## Candy
 
-Consider that you have a bag of Halloween candy. As discussed in the Context section of the case study, perhaps you want to figure out a way to divide that candy into groups so that you vary the kind of candy you eat until you are out of candy. Perhaps you also want to share with your aunt who only likes candy that isn't too sweet or with your cousin who really likes sour candy or a sibling that wants mostly chocolate. Split up the candy into groups.
+Consider that you have a bag of Halloween candy. As discussed in the [Context section](https://www.opencasestudies.org/ocs-ripples-ancestry/#clustering) of the case study, perhaps you want to figure out a way to divide that candy into groups so that you vary the kind of candy you eat until you are out of candy. Perhaps you also want to share with your aunt who only likes candy that isn't too sweet or with your cousin who really likes sour candy or a sibling that wants mostly chocolate. Split up the candy into groups considering its features or characteristics.
 
 <!--
 avocado Add figure showing candy/what is in the bag.
@@ -855,15 +857,27 @@ avocado Add figure showing candy/what is in the bag.
 
 ## Color strips
 
-avocado Link out to color strip activity
+This activity uses colored strips of paper to show how the both the data itself and the number of clusters can impact the clustering process.
+
+[Link to activity](https://docs.google.com/document/d/1wMg9utLH-49aBB8qQbpsdp8OHoKZ2120Kd3G541k3Zs/edit?tab=t.0#bookmark=id.6gcpmi8pj79l)
 
 ## Beads and other small objects
 
-avocado Link out to the bead activity
+This activity uses a greater variety of objects that share some commonalities, but also some vast differences to explore the concept of how similarity is decided.
+
+[Link to activity](https://docs.google.com/document/d/1wMg9utLH-49aBB8qQbpsdp8OHoKZ2120Kd3G541k3Zs/edit?tab=t.0#bookmark=id.9ntkspm2k4yo)
 
 ## Machine Learning application
 
-avocado Add Machine learning digit clustering and clothing classification examples
+Clustering is a machine learning task where unlabeled data is grouped based on similarities. Often, high dimensional data with a lot of characteristics or features is clustered with machine learning algorithms to find hidden patterns in the data. Sometimes dimensionality reduction will be used prior to or after this task so the data is less complex or easier to visualize. A common example dataset to show clustering with machine learning is the [handwritten digits dataset: "MNIST"](https://en.wikipedia.org/wiki/MNIST_database) (this dataset does include labels, but they're not used in training an algorithm).
+  
+Classification is another machine learning task that shares similarities with clustering, however it uses labeled data to first learn the patterns and then classifies new data into the groups based off of what it learned. A common example dataset to show classification with machine learning is the [fashion-MNIST dataset](https://en.wikipedia.org/wiki/Fashion-MNIST) with different images of clothing.
+
+<details><summary>Video showing the use of MNIST for clustering</summary>
+
+{{< video https://archive.ics.uci.edu/dataset/683/mnist+database+of+handwritten+digits >}}
+
+</details>
 
 ***
 
@@ -1444,10 +1458,9 @@ How do we know if this missing data impacts many individuals (each missing only 
 
 ```{r}
 naniar::miss_case_summary(ancestry_props)
-   
 ```
 
-- [ ]  Ok, cool. This shows us that only 5 individuals are impacted by the missing data. They appear to be at the end of the dataset (rows 1919-1923) which is also what `vis_miss` showed us earlier. It shows that they have 7 missing values each.
+- [ ] Ok, cool. This shows us that only 5 individuals are impacted by the missing data. They appear to be at the end of the dataset (rows 1919-1923) which is also what `vis_miss` showed us earlier. It shows that they have 7 missing values each.
 
 - [ ] We can take a deeper look at these rows by using the `tail` function since all of these rows  happen to be at the end of the dataset.  This function  is just like the `head` function except that instead of showing the top 6 rows (unless we specify a different number of rows), it shows us the last 6 rows.
 
@@ -1455,8 +1468,8 @@ naniar::miss_case_summary(ancestry_props)
 tail(ancestry_props)
 ```
 
-Indeed we can see that the k1-7 columns have missing values for these samples.
 
+Indeed we can see that the k1-7 columns have missing values for these samples.
 
 :::{.emphasis_block}
 Using `naniar`, we see that the missing data is the ancestry proportions for 5 individuals. It will be best for us to drop those individuals during our Data Wrangling steps since there is no data for us to visualize.
@@ -1489,7 +1502,7 @@ You can treat the new "Copy of ADMIXTURE_ancestry_props" like a sandbox where yo
 ottrpal::include_slide("https://docs.google.com/presentation/d/1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8/edit?slide=id.g3fa5dc926b3_0_104#slide=id.g3fa5dc926b3_0_104")
 ```
 
-The ultimate goal is to recreate the figure from this motivating [Nature Commentary](https://www-nature-com.fhcrc.idm.oclc.org/articles/d41586-022-03252-z). Some of the skills that can be practiced in this section will be useful for that goal when building the Data Visualization in the next section of the Case Study.
+The ultimate goal is to recreate the figure from this motivating [Nature Commentary](https://www-nature-com.fhcrc.idm.oclc.org/articles/d41586-022-03252-z). Some of the skills that can be practiced in this section will be useful for that goal when building the [Data Visualization in the next section](https://www.opencasestudies.org/ocs-ripples-ancestry/#data-visualization) of the Case Study.
 
 :::
 
@@ -1643,7 +1656,7 @@ We want the names of our populations to match that of the paper, we know from th
 
 <details><summary>Table showing how the population labels compare</summary>
 
-(Note this is the table that was included in the Data Wrangling section of the case study earlier.)
+(Note this is the table that was included in the [Data Wrangling section](https://www.opencasestudies.org/ocs-ripples-ancestry/#data-wrangling) of the case study earlier.)
 
 | Commentary Label | Raw Data Label(s) | Needs wrangled? (y/n) |
 | :--------------- | :---------------: | :-------------------: |
@@ -1688,8 +1701,10 @@ This process will also
 
 \
 
-- [ ] To do this we need to use the `mutate` function to change the variable and we need the `case_when` function to help us recode those abbreviated values to the full name. We will also include a .default = pop statement so that anything we don't specify stays as it was. 
  The mutate function helps us to modify or create a new variable. In this case we will update our existing `pop` variable.  The `case_when` function helps us specify new values for existing values for a column by using conditions. In this case, we will use the "exactly equal to" double equal sign for the current values. These values need quotes since these are made up of character values. We then use the `~` to signify what we want to replace the existing value with. 
+
+ - [ ] Use the following code that uses the `mutate` and `case_when` functions to substitute population labels throughout the `pop` column.
+
 ```{r}
 ancestry_props <- ancestry_props %>%
          dplyr::mutate(pop = case_when(
@@ -1806,7 +1821,7 @@ However, using this filtering function will be useful within the Data Visualizat
 
 #### Filtering datasets to select or leave out specific population(s)
 
-We can use the `filter()` function to filter our data. We need to specify that we are looking for a specific string value such as "Amhara" for the rows of the `pop` column. Note that we're showing how to use this function, not storing its results in a variable.  This will be a useful skill for the Continued Learning section of the case study, but is not required to build the visualization.
+We can use the `filter()` function to filter our data. We need to specify that we are looking for a specific string value such as "Amhara" for the rows of the `pop` column. Note that we're showing how to use this function, not storing its results in a variable.  This will be a useful skill for the [Continued Learning section](https://www.opencasestudies.org/ocs-ripples-ancestry/#continued-learning) of the case study, but is not required to build the visualization.
 
 - [ ] We use a double equal sign (`==`) to tell R that we need a value exactly equal to the string, as we saw earlier.
 
@@ -1972,7 +1987,7 @@ If you scroll, you'll see that the populations are now in the specified order. Y
 
 ::: {.emphasis_block}
 
-Ordering or sorting data was valuable for making the populations appear in the order we wanted for the plot in R, and this specific example in `Testing Sort 2` will be useful in building the plot in the next section of the Case Study.
+Ordering or sorting data was valuable for making the populations appear in the order we wanted for the plot in R, and this specific example in `Testing Sort 2` will be useful in building the plot in the [next section](https://www.opencasestudies.org/ocs-ripples-ancestry/#data-visualization) of the Case Study.
 :::
 
 ### R
@@ -2401,7 +2416,7 @@ xadmix_plot +
     )
 ```
 
-With this much additional code, it may be easier to just use the ggplot2 package completely -- something that we explore in the Continued Learning section of the case study.
+With this much additional code, it may be easier to just use the ggplot2 package completely -- something that we explore in the [Continued Learning section](https://www.opencasestudies.org/ocs-ripples-ancestry/#continued-learning) of the case study.
 
 </details>
 
@@ -2936,9 +2951,9 @@ ancestry_long %>%
 
 <summary>We took this a step further to add the majority cluster column for the geographical regions that was shown in the original figure. Click here to learn how we did this. </summary>
 
-One more thing that the original plot has that our plot doesn't have is a bar on the far side for each population. This bar is showing which cluster represents the greatest amount of ancestry for that population group of individuals in the sample. We can use our results from the Data Analysis section of the case study to add this.
+One more thing that the original plot has that our plot doesn't have is a bar on the far side for each population. This bar is showing which cluster represents the greatest amount of ancestry for that population group of individuals in the sample. 
 
-To do this we need our results from the Data Analysis section of the case study where we found what the top k cluster is for each population and region: storing that in the `max_k_for_pop` column of the `avg_props` variable / data frame. 
+To do this we need our results from the [Data Analysis section](https://www.opencasestudies.org/ocs-ripples-ancestry/#data-analysis) of the case study where we found what the top k cluster is for each population and region: storing that in the `max_k_for_pop` column of the `avg_props` variable / data frame. 
 
 - [ ] Now let's implement these ideas in R: First let's save our original plot to an object so we can refer to it and add our new plot to it. Let's call it `plot1`. 
 
