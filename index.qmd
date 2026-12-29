@@ -1820,7 +1820,9 @@ ottrpal::include_slide("https://docs.google.com/presentation/d/18W_gsu21yp4Fl2BV
 
 <details><summary> Check out this paper that has more even sampling globally </summary>
 
-In this [paper samples were taken more evenly](https://www.nature.com/articles/s41586-024-07708-2) across the globe, you can see that [their plot in 1D](https://www.nature.com/articles/s41586-024-07708-2/figures/1) (which is basically the same as our plot but rotated) shows something in between the two plots we discussed. We still see more than one population in Africa.
+In this [paper samples were taken more evenly](https://www.nature.com/articles/s41586-024-07708-2) across the globe, you can see that [their plot in 1D](https://www.nature.com/articles/s41586-024-07708-2/figures/1) (which is basically the same as our plot but rotated) shows something in between the two plots we discussed (for the original paper figure and the commentary figure. We still see more than one population in Africa.
+
+For comparison, the original paper had 938 samples, the commentary had 1918 (before removing some samples that didn't work out), and this paper has 731 samples with 27–30 individuals per population. It would be really interesting to look at how many samples there were for each population in the previous studies. 
 
 </details>
 
