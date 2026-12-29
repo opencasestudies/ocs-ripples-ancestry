@@ -1856,6 +1856,16 @@ We can see that indeed the sections appear to be more evenly sized for the 26 in
 
 ------------------------------------------------------------------------
 
+Here are some suggested activities to continue learning:
+
+- Learners could attempt to find the exact number of samples from each population in the commentary data. This could be done in Google Sheets or R.
+
+- Think about some other cases in our world where something is unevenly sampled.
+
+- Think of another case where using code instead of propgrams like Excel or Google Sheets could be helpful in reducing monotonous, manual tasks? How could this help allow others to see what was done with the data? 
+
+
+
 ## **Reinforcement Exercise**
 
 ------------------------------------------------------------------------
