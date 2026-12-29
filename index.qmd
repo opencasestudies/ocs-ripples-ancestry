@@ -965,7 +965,7 @@ Ultimately they both calculate the proportion of an individual's genetic ancestr
 |   | Original Analysis | Commentary Analysis |
 |:---------------------------------|:----------------:|:------------------:|
 | Reference | @Li_etal_2008 | @Carlson_Henn_Al-Hindi_Ramachandran_2022 |
-| Number of samples | 938 | 1918 |
+| Number of samples | 938 | 1913 |
 | Number of populations | 51 | 26 |
 | Reported ancestry outside of Africa | 86.5% | 15% |
 | Reported ancestry within Africa | 13.5% | 85% |
@@ -1069,7 +1069,7 @@ if (!requireNamespace("packageName", quietly = TRUE)) {
 
 
 | Package | Use |
-|-------------------------------|----------------------------------------|
+| ---------- |------------- |
 | [here](https://github.com/jennybc/here_here){target="_blank"} | to easily load and save data |
 | [readr](https://readr.tidyverse.org/){target="_blank"} | to import data files |
 | [dplyr](https://dplyr.tidyverse.org/){target="_blank"} | to work with data (the contents); also provides the `%>%` (pipe) to string functions together |
@@ -1574,7 +1574,7 @@ ottrpal::include_slide("https://docs.google.com/presentation/d/1fmPgoGk8KCZvRQx9
 
 ##### Single across a range
 
-Instructions for using `ARRAYFORMULA` & `SUBSTITUTE` for a single substitution across a range of data:
+**Instructions for using `ARRAYFORMULA` & `SUBSTITUTE` for a single substitution across a range of data:**
 
 - [ ] In the `Copy of ADMIXTURE_ancestry_props` sheet, click the down arrow next to the "A" for the "A" column and select `"+ Insert 1 column right"`. 
 - [ ] Enter `=ARRAYFORMULA(SUBSTITUTE(A1:A1914, "pop", "Test"))` in B1. 
@@ -1588,7 +1588,7 @@ ottrpal::include_slide("https://docs.google.com/presentation/d/1fmPgoGk8KCZvRQx9
 
 ##### Multiple across a range
 
-Instructions for combining several more functions that allow you to make multiple substitutions across a range of data:
+**Instructions for combining several more functions that allow you to make multiple substitutions across a range of data:**
 
 - [ ] Click the `+` (Add Sheet) button on the bottom left of the Google Sheet.
 - [ ] Name the new sheet "Pop Index".
