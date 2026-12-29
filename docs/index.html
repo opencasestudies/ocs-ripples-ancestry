@@ -464,7 +464,7 @@ Author information
 <h2 class="anchored" data-anchor-id="how-to-use-this-case-study">How to Use This Case Study</h2>
 <div style="border: 4px solid black; padding: 1em;">
 <p>The purpose of this collection of case studies is to provide experiential guides that demonstrate the process and decision-making involved in working with real data (or use of a data science best practice).</p>
-<p><strong>Estimated Reading Time: </strong> 128 minutes (Allow additional time to follow along and perform the activities.)</p>
+<p><strong>Estimated Reading Time: </strong> 130 minutes (Allow additional time to follow along and perform the activities.)</p>
 <details>
 <summary>
 <strong>How is this calculated?</strong>
@@ -1164,6 +1164,15 @@ A population is defined as a group of randomly mating (diploid) individuals. Dip
 <h3 class="anchored" data-anchor-id="how-do-you-group-humans">How do you group humans?</h3>
 <p>Because of the admixture that has been going on for multiple generations, how populations are partitioned into separate groups is subjective, with no definitive dividing line. An individual’s own view of their ancestors, genealogy, or family history will determine what population they identify as. This adds a cultural, religious, and sometimes geographical element to the biological concept; people may identify with a culture that is more dominant in their life (this can be around race, ethnicity, religion, etc.) as well as where they grew up, as opposed to where their ancestors are from. Due to this, research studies often specify if they are referring to genetic ancestry (strictly biological, based on patterns of shared genetic variation between individuals) or genealogical ancestry (more social, aware and based on ancestors or family history). <span class="citation" data-cites="Korunes_Goldberg_2021 Mathieson_Scally2020">(<a href="#ref-Korunes_Goldberg_2021" role="doc-biblioref">Korunes and Goldberg 2021</a>; <a href="#ref-Mathieson_Scally2020" role="doc-biblioref">Mathieson and Scally 2020</a>)</span></p>
 <p>Additionally, the definition of populations may also differ in scale. As mentioned earlier, ancestry can mean relationships across a couple of generations or tens of thousands of years. The 1000 Genome Project is an international research effort that previously aimed to create the most detailed reference of human genetic variation available at that time. Populations and superpopulations used by the 1000 Genomes Project that are both examples of creating population-esque categorizations. Superpopulations combine populations together, creating fewer overall categories. These categorizations don’t have a single genetic or biological characteristic driving them, but rather are subjectively and arbitrarily defined groups. There are 26 ethnically or geographically defined groups in the 1000 Genomes Project. However, there are only 5 superpopulations – each a composite grouping of the populations focusing on a broader continental definition - not based on an individual’s current location, but instead their genetic ancestry. Given the mixing of populations throughout time, there may not be a single clear categorization for an individual into one of these populations or superpopulations.</p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="index_files/figure-html//1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8_h1ef38caaeab61e95_0_0.png" class="lightbox" data-gallery="quarto-lightbox-gallery-8"><img src="index_files/figure-html//1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8_h1ef38caaeab61e95_0_0.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%"></a></p>
+</figure>
+</div>
+</div>
+</div>
 <details>
 <summary>
 Biologically continuous traits
@@ -1194,6 +1203,15 @@ Biologically continuous traits
 <li>How do we decide what is similar?</li>
 <li>How do we use whatever makes items similar to group them?</li>
 </ol>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="index_files/figure-html//1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8_h6ae4be29b086e5e_0_0.png" class="lightbox" data-gallery="quarto-lightbox-gallery-9"><img src="index_files/figure-html//1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8_h6ae4be29b086e5e_0_0.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%"></a></p>
+</figure>
+</div>
+</div>
+</div>
 <p>We’ve already discussed that different people will likely group the same set of things differently. <span class="citation" data-cites="Dhaeseleer_2005">D’haeseleer (<a href="#ref-Dhaeseleer_2005" role="doc-biblioref">2005</a>)</span> notes that different people answer the two previous questions differently leading to different algorithms or methods for clustering.</p>
 <details>
 <summary>
@@ -1204,7 +1222,25 @@ Different clustering algorithms
 <p>This <a href="https://www.ibm.com/think/topics/clustering">IBM resource on clustering</a> explains several different clustering algorithms.</p>
 </details>
 <p>Consider a bag of Halloween candy. There are actually many ways you could divide the candy by similar features. For example, you could consider whether the candy contains chocolate or has a fruit flavor, or you could consider the texture – is each candy crunchy or chewy. Here we’re using features (flavor or texture) to decide what is similar. Then, we would divide or split each candy out of the large bag based on the feature we chose: chocolate in one pile and fruit flavor in another. Perhaps we would subdivide the chocolate pile to put crunchy chocolate candy in a subgroup and chewy chocolate candy in another subgroup.</p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="index_files/figure-html//1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8_h6ae4be29b086e5e_0_5.png" class="lightbox" data-gallery="quarto-lightbox-gallery-10"><img src="index_files/figure-html//1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8_h6ae4be29b086e5e_0_5.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%"></a></p>
+</figure>
+</div>
+</div>
+</div>
 <p>Within the context of ancestry, we decide what is similar based on shared genetic variation, or SNPs. As discussed SNP variants may have been introduced through mutation and then may have continued to persist in a specific population or may have largely disappeared. We can try to group people by evaluating which SNP variants co-occur or seem to distinguish different groups.</p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="index_files/figure-html//1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8_h2da08ed5a7cde386_0_31.png" class="lightbox" data-gallery="quarto-lightbox-gallery-11"><img src="index_files/figure-html//1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8_h2da08ed5a7cde386_0_31.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%"></a></p>
+</figure>
+</div>
+</div>
+</div>
 <details>
 <summary>
 What could drive genetic variation to persist?
@@ -1220,9 +1256,16 @@ Strict vs Soft Cluster Assignment
 </summary>
 <p>Strict or rigid cluster assignment assigns one object or individual to one and only one cluster.</p>
 <p>Soft cluster assignment can assign one object or individual to multiple groups.</p>
-<!--
-Avocado add figure
--->
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="index_files/figure-html//1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8_h2da08ed5a7cde386_0_58.png" class="lightbox" data-gallery="quarto-lightbox-gallery-12"><img src="index_files/figure-html//1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8_h2da08ed5a7cde386_0_58.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%"></a></p>
+</figure>
+</div>
+</div>
+</div>
+<p>If we were trying to group fruits and vegetables, we might not know which group to put a tomato in. It is a fruit botanically because it has seeds, but typically in cooking it is considered a vegetable. Strict or rigid clustering would make us assign it to one and only one group (either fruit or vegetable, but not both). Soft clustering allows us to assign it to both groups, reflecting that it is associated with both.</p>
 </details>
 <p>Users of tools that implement these cluster algorithms (for example, ADMIXTURE or frappe) have to specify a number of clusters or ancestral populations (this number is known as “K”) by which the data could be represented or should be split into. The tools then consider the observed genetic variation and try to find the most likely combinations of SNPs from source populations given the data (though the tool doesn’t know what those source populations are in a strict sense, just how many there are).</p>
 <p>The number of clusters (K) that ADMIXTURE is told to expect, together with the samples that are being considered will greatly impact the results of the clustering. It may push to overemphasize similarities in an unexpected way to get that many groups. Additionally, the user may have expected certain ancestries to align with those groups prior to using the tool, but the actual groups from the tool may not match that expectation. Perhaps we would suggest 7 groups for 7 continents, but unless we provide data from all 7 continents at similar proportions, certain continents may have more than one group associated with it and some continents would have no groups. The number of clusters requested and the representativeness of the data can greatly impact the associations or grouping that is found.</p>
@@ -1242,7 +1285,7 @@ Avocado add figure
 <h2 class="anchored" data-anchor-id="candy">Candy</h2>
 <p>Consider that you have a bag of Halloween candy. As discussed in the <a href="https://www.opencasestudies.org/ocs-ripples-ancestry/#clustering">Context section</a> of the case study, perhaps you want to figure out a way to divide that candy into groups so that you vary the kind of candy you eat until you are out of candy. Perhaps you also want to share with your aunt who only likes candy that isn’t too sweet or with your cousin who really likes sour candy or a sibling that wants mostly chocolate. Split up the candy into groups considering its features or characteristics.</p>
 <!--
-avocado Add figure showing candy/what is in the bag.
+avocado List candy in the bag?
 -->
 </section>
 <section id="color-strips" class="level2">
@@ -1352,7 +1395,7 @@ Distribution of genetic similarities within and between populations
 <tr class="even">
 <td style="text-align: left;">Number of samples</td>
 <td style="text-align: center;">938</td>
-<td style="text-align: center;">1918</td>
+<td style="text-align: center;">1913</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Number of populations</td>
@@ -1549,7 +1592,7 @@ Distribution of genetic similarities within and between populations
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><a href="index_files/figure-html//1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8_g3fa5dc926b3_0_91.png" class="lightbox" data-gallery="quarto-lightbox-gallery-8"><img src="index_files/figure-html//1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8_g3fa5dc926b3_0_91.png" class="img-fluid figure-img" width="480"></a></p>
+<p><a href="index_files/figure-html//1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8_g3fa5dc926b3_0_91.png" class="lightbox" data-gallery="quarto-lightbox-gallery-13"><img src="index_files/figure-html//1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8_g3fa5dc926b3_0_91.png" class="img-fluid figure-img" width="480"></a></p>
 </figure>
 </div>
 </div>
@@ -1604,7 +1647,7 @@ Typical Q-matrix files
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><a href="index_files/figure-html//1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8_g3fa5dc926b3_0_96.png" class="lightbox" data-gallery="quarto-lightbox-gallery-9"><img src="index_files/figure-html//1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8_g3fa5dc926b3_0_96.png" class="img-fluid figure-img" width="480"></a></p>
+<p><a href="index_files/figure-html//1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8_g3fa5dc926b3_0_96.png" class="lightbox" data-gallery="quarto-lightbox-gallery-14"><img src="index_files/figure-html//1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8_g3fa5dc926b3_0_96.png" class="img-fluid figure-img" width="480"></a></p>
 </figure>
 </div>
 </div>
@@ -1669,7 +1712,7 @@ avocado Add some basic tips about writing Google Sheets Formulas
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><a href="index_files/figure-html//1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8_g3fa5dc926b3_0_50.png" class="lightbox" data-gallery="quarto-lightbox-gallery-10"><img src="index_files/figure-html//1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8_g3fa5dc926b3_0_50.png" class="img-fluid figure-img" width="480"></a></p>
+<p><a href="index_files/figure-html//1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8_g3fa5dc926b3_0_50.png" class="lightbox" data-gallery="quarto-lightbox-gallery-15"><img src="index_files/figure-html//1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8_g3fa5dc926b3_0_50.png" class="img-fluid figure-img" width="480"></a></p>
 </figure>
 </div>
 </div>
@@ -1681,7 +1724,7 @@ avocado Add some basic tips about writing Google Sheets Formulas
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><a href="index_files/figure-html//1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8_g3fa5dc926b3_0_76.png" class="lightbox" data-gallery="quarto-lightbox-gallery-11"><img src="index_files/figure-html//1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8_g3fa5dc926b3_0_76.png" class="img-fluid figure-img" width="480"></a></p>
+<p><a href="index_files/figure-html//1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8_g3fa5dc926b3_0_76.png" class="lightbox" data-gallery="quarto-lightbox-gallery-16"><img src="index_files/figure-html//1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8_g3fa5dc926b3_0_76.png" class="img-fluid figure-img" width="480"></a></p>
 </figure>
 </div>
 </div>
@@ -1690,7 +1733,7 @@ avocado Add some basic tips about writing Google Sheets Formulas
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><a href="index_files/figure-html//1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8_g3fa5dc926b3_0_63.png" class="lightbox" data-gallery="quarto-lightbox-gallery-12"><img src="index_files/figure-html//1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8_g3fa5dc926b3_0_63.png" class="img-fluid figure-img" width="480"></a></p>
+<p><a href="index_files/figure-html//1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8_g3fa5dc926b3_0_63.png" class="lightbox" data-gallery="quarto-lightbox-gallery-17"><img src="index_files/figure-html//1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8_g3fa5dc926b3_0_63.png" class="img-fluid figure-img" width="480"></a></p>
 </figure>
 </div>
 </div>
@@ -2080,7 +2123,7 @@ Table showing how the population labels compare
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><a href="index_files/figure-html/unnamed-chunk-28-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-13"><img src="index_files/figure-html/unnamed-chunk-28-1.png" class="img-fluid figure-img" width="672"></a></p>
+<p><a href="index_files/figure-html/unnamed-chunk-33-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-18"><img src="index_files/figure-html/unnamed-chunk-33-1.png" class="img-fluid figure-img" width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -2094,7 +2137,7 @@ Table showing how the population labels compare
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><a href="index_files/figure-html/unnamed-chunk-29-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-14"><img src="index_files/figure-html/unnamed-chunk-29-1.png" class="img-fluid figure-img" width="672"></a></p>
+<p><a href="index_files/figure-html/unnamed-chunk-34-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-19"><img src="index_files/figure-html/unnamed-chunk-34-1.png" class="img-fluid figure-img" width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -2172,7 +2215,7 @@ Table showing how the population labels compare
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><a href="index_files/figure-html//1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8_g3fa5dc926b3_0_104.png" class="lightbox" data-gallery="quarto-lightbox-gallery-15"><img src="index_files/figure-html//1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8_g3fa5dc926b3_0_104.png" class="img-fluid figure-img" width="480"></a></p>
+<p><a href="index_files/figure-html//1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8_g3fa5dc926b3_0_104.png" class="lightbox" data-gallery="quarto-lightbox-gallery-20"><img src="index_files/figure-html//1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8_g3fa5dc926b3_0_104.png" class="img-fluid figure-img" width="480"></a></p>
 </figure>
 </div>
 </div>
@@ -2227,7 +2270,7 @@ Include some tangible examples of data that may have been entered slightly diffe
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><a href="index_files/figure-html//1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8_g3fa5dc926b3_0_113.png" class="lightbox" data-gallery="quarto-lightbox-gallery-16"><img src="index_files/figure-html//1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8_g3fa5dc926b3_0_113.png" class="img-fluid figure-img" width="480"></a></p>
+<p><a href="index_files/figure-html//1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8_g3fa5dc926b3_0_113.png" class="lightbox" data-gallery="quarto-lightbox-gallery-21"><img src="index_files/figure-html//1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8_g3fa5dc926b3_0_113.png" class="img-fluid figure-img" width="480"></a></p>
 </figure>
 </div>
 </div>
@@ -2239,7 +2282,7 @@ Include some tangible examples of data that may have been entered slightly diffe
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><a href="index_files/figure-html//1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8_g3fa5dc926b3_0_119.png" class="lightbox" data-gallery="quarto-lightbox-gallery-17"><img src="index_files/figure-html//1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8_g3fa5dc926b3_0_119.png" class="img-fluid figure-img" width="480"></a></p>
+<p><a href="index_files/figure-html//1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8_g3fa5dc926b3_0_119.png" class="lightbox" data-gallery="quarto-lightbox-gallery-22"><img src="index_files/figure-html//1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8_g3fa5dc926b3_0_119.png" class="img-fluid figure-img" width="480"></a></p>
 </figure>
 </div>
 </div>
@@ -2255,14 +2298,14 @@ Include some tangible examples of data that may have been entered slightly diffe
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><a href="index_files/figure-html//1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8_g3fa5dc926b3_0_125.png" class="lightbox" data-gallery="quarto-lightbox-gallery-18"><img src="index_files/figure-html//1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8_g3fa5dc926b3_0_125.png" class="img-fluid figure-img" width="480"></a></p>
+<p><a href="index_files/figure-html//1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8_g3fa5dc926b3_0_125.png" class="lightbox" data-gallery="quarto-lightbox-gallery-23"><img src="index_files/figure-html//1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8_g3fa5dc926b3_0_125.png" class="img-fluid figure-img" width="480"></a></p>
 </figure>
 </div>
 </div>
 </div>
 </div>
 <div id="tabset-12-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-12-2-tab">
-<p>Instructions for using <code>ARRAYFORMULA</code> &amp; <code>SUBSTITUTE</code> for a single substitution across a range of data:</p>
+<p><strong>Instructions for using <code>ARRAYFORMULA</code> &amp; <code>SUBSTITUTE</code> for a single substitution across a range of data:</strong></p>
 <ul class="task-list">
 <li><label><input type="checkbox">In the <code>Copy of ADMIXTURE_ancestry_props</code> sheet, click the down arrow next to the “A” for the “A” column and select <code>"+ Insert 1 column right"</code>.</label></li>
 <li><label><input type="checkbox">Enter <code>=ARRAYFORMULA(SUBSTITUTE(A1:A1914, "pop", "Test"))</code> in B1.</label></li>
@@ -2274,14 +2317,14 @@ Include some tangible examples of data that may have been entered slightly diffe
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><a href="index_files/figure-html//1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8_g3fa5dc926b3_0_133.png" class="lightbox" data-gallery="quarto-lightbox-gallery-19"><img src="index_files/figure-html//1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8_g3fa5dc926b3_0_133.png" class="img-fluid figure-img" width="480"></a></p>
+<p><a href="index_files/figure-html//1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8_g3fa5dc926b3_0_133.png" class="lightbox" data-gallery="quarto-lightbox-gallery-24"><img src="index_files/figure-html//1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8_g3fa5dc926b3_0_133.png" class="img-fluid figure-img" width="480"></a></p>
 </figure>
 </div>
 </div>
 </div>
 </div>
 <div id="tabset-12-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-12-3-tab">
-<p>Instructions for combining several more functions that allow you to make multiple substitutions across a range of data:</p>
+<p><strong>Instructions for combining several more functions that allow you to make multiple substitutions across a range of data:</strong></p>
 <ul class="task-list">
 <li><label><input type="checkbox">Click the <code>+</code> (Add Sheet) button on the bottom left of the Google Sheet.</label></li>
 <li><label><input type="checkbox">Name the new sheet “Pop Index”.</label></li>
@@ -2309,7 +2352,7 @@ Include some tangible examples of data that may have been entered slightly diffe
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><a href="index_files/figure-html//1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8_g3fa5dc926b3_0_140.png" class="lightbox" data-gallery="quarto-lightbox-gallery-20"><img src="index_files/figure-html//1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8_g3fa5dc926b3_0_140.png" class="img-fluid figure-img" width="480"></a></p>
+<p><a href="index_files/figure-html//1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8_g3fa5dc926b3_0_140.png" class="lightbox" data-gallery="quarto-lightbox-gallery-25"><img src="index_files/figure-html//1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8_g3fa5dc926b3_0_140.png" class="img-fluid figure-img" width="480"></a></p>
 </figure>
 </div>
 </div>
@@ -2335,7 +2378,7 @@ Include some tangible examples of data that may have been entered slightly diffe
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><a href="index_files/figure-html//1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8_g3fa5dc926b3_0_146.png" class="lightbox" data-gallery="quarto-lightbox-gallery-21"><img src="index_files/figure-html//1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8_g3fa5dc926b3_0_146.png" class="img-fluid figure-img" width="480"></a></p>
+<p><a href="index_files/figure-html//1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8_g3fa5dc926b3_0_146.png" class="lightbox" data-gallery="quarto-lightbox-gallery-26"><img src="index_files/figure-html//1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8_g3fa5dc926b3_0_146.png" class="img-fluid figure-img" width="480"></a></p>
 </figure>
 </div>
 </div>
@@ -2358,7 +2401,7 @@ Include some tangible examples of data that may have been entered slightly diffe
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><a href="index_files/figure-html//1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8_g3fa5dc926b3_0_152.png" class="lightbox" data-gallery="quarto-lightbox-gallery-22"><img src="index_files/figure-html//1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8_g3fa5dc926b3_0_152.png" class="img-fluid figure-img" width="480"></a></p>
+<p><a href="index_files/figure-html//1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8_g3fa5dc926b3_0_152.png" class="lightbox" data-gallery="quarto-lightbox-gallery-27"><img src="index_files/figure-html//1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8_g3fa5dc926b3_0_152.png" class="img-fluid figure-img" width="480"></a></p>
 </figure>
 </div>
 </div>
@@ -2609,7 +2652,7 @@ Table showing how the population labels compare
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><a href="index_files/figure-html//1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8_g3fa5dc926b3_0_159.png" class="lightbox" data-gallery="quarto-lightbox-gallery-23"><img src="index_files/figure-html//1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8_g3fa5dc926b3_0_159.png" class="img-fluid figure-img" width="480"></a></p>
+<p><a href="index_files/figure-html//1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8_g3fa5dc926b3_0_159.png" class="lightbox" data-gallery="quarto-lightbox-gallery-28"><img src="index_files/figure-html//1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8_g3fa5dc926b3_0_159.png" class="img-fluid figure-img" width="480"></a></p>
 </figure>
 </div>
 </div>
@@ -2627,7 +2670,7 @@ Table showing how the population labels compare
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><a href="index_files/figure-html//1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8_g3fa5dc926b3_0_166.png" class="lightbox" data-gallery="quarto-lightbox-gallery-24"><img src="index_files/figure-html//1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8_g3fa5dc926b3_0_166.png" class="img-fluid figure-img" width="480"></a></p>
+<p><a href="index_files/figure-html//1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8_g3fa5dc926b3_0_166.png" class="lightbox" data-gallery="quarto-lightbox-gallery-29"><img src="index_files/figure-html//1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8_g3fa5dc926b3_0_166.png" class="img-fluid figure-img" width="480"></a></p>
 </figure>
 </div>
 </div>
@@ -2642,7 +2685,7 @@ Table showing how the population labels compare
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><a href="index_files/figure-html//1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8_g3fa5dc926b3_0_173.png" class="lightbox" data-gallery="quarto-lightbox-gallery-25"><img src="index_files/figure-html//1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8_g3fa5dc926b3_0_173.png" class="img-fluid figure-img" width="480"></a></p>
+<p><a href="index_files/figure-html//1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8_g3fa5dc926b3_0_173.png" class="lightbox" data-gallery="quarto-lightbox-gallery-30"><img src="index_files/figure-html//1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8_g3fa5dc926b3_0_173.png" class="img-fluid figure-img" width="480"></a></p>
 </figure>
 </div>
 </div>
@@ -2913,7 +2956,7 @@ Answer
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><a href="index_files/figure-html//1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8_g3fb3192cf44_0_57.png" class="lightbox" data-gallery="quarto-lightbox-gallery-26"><img src="index_files/figure-html//1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8_g3fb3192cf44_0_57.png" class="img-fluid figure-img" width="480"></a></p>
+<p><a href="index_files/figure-html//1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8_g3fb3192cf44_0_57.png" class="lightbox" data-gallery="quarto-lightbox-gallery-31"><img src="index_files/figure-html//1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8_g3fb3192cf44_0_57.png" class="img-fluid figure-img" width="480"></a></p>
 </figure>
 </div>
 </div>
@@ -3251,7 +3294,7 @@ How would you transform data from wide to long format in Google Sheets
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><a href="index_files/figure-html//1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8_g3fa5dc926b3_0_10.png" class="lightbox" data-gallery="quarto-lightbox-gallery-27"><img src="index_files/figure-html//1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8_g3fa5dc926b3_0_10.png" class="img-fluid figure-img" width="480"></a></p>
+<p><a href="index_files/figure-html//1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8_g3fa5dc926b3_0_10.png" class="lightbox" data-gallery="quarto-lightbox-gallery-32"><img src="index_files/figure-html//1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8_g3fa5dc926b3_0_10.png" class="img-fluid figure-img" width="480"></a></p>
 </figure>
 </div>
 </div>
@@ -3278,7 +3321,7 @@ Why the long form?
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><a href="index_files/figure-html//1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8_g3fa5dc926b3_0_36.png" class="lightbox" data-gallery="quarto-lightbox-gallery-28"><img src="index_files/figure-html//1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8_g3fa5dc926b3_0_36.png" class="img-fluid figure-img" width="480"></a></p>
+<p><a href="index_files/figure-html//1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8_g3fa5dc926b3_0_36.png" class="lightbox" data-gallery="quarto-lightbox-gallery-33"><img src="index_files/figure-html//1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8_g3fa5dc926b3_0_36.png" class="img-fluid figure-img" width="480"></a></p>
 </figure>
 </div>
 </div>
@@ -3401,7 +3444,7 @@ avocado Explain more about the plot
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><a href="index_files/figure-html//1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8_g3fa5dc926b3_0_20.png" class="lightbox" data-gallery="quarto-lightbox-gallery-29"><img src="index_files/figure-html//1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8_g3fa5dc926b3_0_20.png" class="img-fluid figure-img" width="480"></a></p>
+<p><a href="index_files/figure-html//1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8_g3fa5dc926b3_0_20.png" class="lightbox" data-gallery="quarto-lightbox-gallery-34"><img src="index_files/figure-html//1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8_g3fa5dc926b3_0_20.png" class="img-fluid figure-img" width="480"></a></p>
 </figure>
 </div>
 </div>
@@ -3544,7 +3587,7 @@ avocado Explain more about the plot
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><a href="index_files/figure-html/unnamed-chunk-61-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-30"><img src="index_files/figure-html/unnamed-chunk-61-1.png" class="img-fluid figure-img" width="672"></a></p>
+<p><a href="index_files/figure-html/unnamed-chunk-66-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-35"><img src="index_files/figure-html/unnamed-chunk-66-1.png" class="img-fluid figure-img" width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -3579,7 +3622,7 @@ Making the population labels more readable
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><a href="index_files/figure-html/unnamed-chunk-62-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-31"><img src="index_files/figure-html/unnamed-chunk-62-1.png" class="img-fluid figure-img" width="672"></a></p>
+<p><a href="index_files/figure-html/unnamed-chunk-67-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-36"><img src="index_files/figure-html/unnamed-chunk-67-1.png" class="img-fluid figure-img" width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -3604,7 +3647,7 @@ Making the population labels more readable
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><a href="index_files/figure-html/unnamed-chunk-63-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-32"><img src="index_files/figure-html/unnamed-chunk-63-1.png" class="img-fluid figure-img" width="672"></a></p>
+<p><a href="index_files/figure-html/unnamed-chunk-68-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-37"><img src="index_files/figure-html/unnamed-chunk-68-1.png" class="img-fluid figure-img" width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -3650,7 +3693,7 @@ Making the plot horizontal
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><a href="index_files/figure-html/unnamed-chunk-66-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-33"><img src="index_files/figure-html/unnamed-chunk-66-1.png" class="img-fluid figure-img" width="672"></a></p>
+<p><a href="index_files/figure-html/unnamed-chunk-71-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-38"><img src="index_files/figure-html/unnamed-chunk-71-1.png" class="img-fluid figure-img" width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -3672,7 +3715,7 @@ Making the plot horizontal
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><a href="index_files/figure-html/unnamed-chunk-67-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-34"><img src="index_files/figure-html/unnamed-chunk-67-1.png" class="img-fluid figure-img" width="672"></a></p>
+<p><a href="index_files/figure-html/unnamed-chunk-72-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-39"><img src="index_files/figure-html/unnamed-chunk-72-1.png" class="img-fluid figure-img" width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -3696,7 +3739,7 @@ Making the plot horizontal
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><a href="index_files/figure-html/unnamed-chunk-68-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-35"><img src="index_files/figure-html/unnamed-chunk-68-1.png" class="img-fluid figure-img" width="672"></a></p>
+<p><a href="index_files/figure-html/unnamed-chunk-73-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-40"><img src="index_files/figure-html/unnamed-chunk-73-1.png" class="img-fluid figure-img" width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -3727,7 +3770,7 @@ Sorting the bars
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><a href="index_files/figure-html/unnamed-chunk-69-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-36"><img src="index_files/figure-html/unnamed-chunk-69-1.png" class="img-fluid figure-img" width="672"></a></p>
+<p><a href="index_files/figure-html/unnamed-chunk-74-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-41"><img src="index_files/figure-html/unnamed-chunk-74-1.png" class="img-fluid figure-img" width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -3751,7 +3794,7 @@ Sorting the bars
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><a href="index_files/figure-html/unnamed-chunk-70-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-37"><img src="index_files/figure-html/unnamed-chunk-70-1.png" class="img-fluid figure-img" width="672"></a></p>
+<p><a href="index_files/figure-html/unnamed-chunk-75-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-42"><img src="index_files/figure-html/unnamed-chunk-75-1.png" class="img-fluid figure-img" width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -3775,7 +3818,7 @@ Sorting the bars
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><a href="index_files/figure-html/unnamed-chunk-71-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-38"><img src="index_files/figure-html/unnamed-chunk-71-1.png" class="img-fluid figure-img" width="672"></a></p>
+<p><a href="index_files/figure-html/unnamed-chunk-76-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-43"><img src="index_files/figure-html/unnamed-chunk-76-1.png" class="img-fluid figure-img" width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -3889,15 +3932,85 @@ Sorting the bars
 </div>
 </div>
 <ul class="task-list">
-<li><label><input type="checkbox">We can confirm that these averages sum to about 1 using the <code>rowSums</code> function. This function sums all of the values from each column in a row. We can make a new column called <code>sumProps</code> using the <code>mutate</code> function and apply the <code>rowSums</code> function to the columns that start with the letter “k”. In this case we need the <code>pick</code> function to tell the <code>rowSums</code> function to apply to all the columns starting with “k”. Here we can’t use <code>across</code> again to do what we want, because we don’t want to sum all the numbers in each column vertically, instead we want to sum the numbers across each column horizontally. We ultimately want one number per row instead of one number per column.</label></li>
+<li><label><input type="checkbox">We can confirm that these averages sum to about 1 by adding the proportions in the k1-k7 columns together. We will use the <code>mutate</code> function to create a new column where we add together the values from the k1-k7 columns.</label></li>
 </ul>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb73"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb73-1"><a href="#cb73-1" aria-hidden="true" tabindex="-1"></a>ancestry_props <span class="sc">%&gt;%</span> </span>
 <span id="cb73-2"><a href="#cb73-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(pop) <span class="sc">%&gt;%</span> </span>
-<span id="cb73-3"><a href="#cb73-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarize</span>(<span class="fu">across</span>(<span class="fu">starts_with</span>(<span class="st">"k"</span>), mean)) <span class="sc">%&gt;%</span></span>
-<span id="cb73-4"><a href="#cb73-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">sumProps =</span> <span class="fu">rowSums</span>(<span class="fu">pick</span>(<span class="fu">starts_with</span>(<span class="st">"k"</span>)))) <span class="sc">%&gt;%</span></span>
-<span id="cb73-5"><a href="#cb73-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(<span class="fu">c</span>(pop, sumProps)) <span class="sc">%&gt;%</span></span>
-<span id="cb73-6"><a href="#cb73-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">print</span>(<span class="at">n=</span><span class="dv">26</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb73-3"><a href="#cb73-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarize</span>(dplyr<span class="sc">::</span><span class="fu">across</span>(<span class="fu">starts_with</span>(<span class="st">"k"</span>), mean)) <span class="sc">%&gt;%</span></span>
+<span id="cb73-4"><a href="#cb73-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">sumProps =</span> k1 <span class="sc">+</span> k2 <span class="sc">+</span> k3 <span class="sc">+</span> k4 <span class="sc">+</span> k5 <span class="sc">+</span> k6 <span class="sc">+</span> k7) <span class="sc">%&gt;%</span></span>
+<span id="cb73-5"><a href="#cb73-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">print</span>(<span class="at">n=</span><span class="dv">26</span>, <span class="at">width =</span> <span class="cn">Inf</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 26 × 9
+   pop                      k1        k2        k3        k4        k5        k6
+   &lt;fct&gt;                 &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;
+ 1 Nama              0.00264   0.0475    0.115     0.786     0.0190    0.0000102
+ 2 Zulu              0.000155  0.997     0.00184   0.000489  0.0000102 0.0000101
+ 3 Mende             0.0000134 0.0000103 0.000511  0.00001   0.00001   0.0000338
+ 4 Esan              0.0000107 0.0000101 0.000617  0.00001   0.00001   0.000186 
+ 5 Yoruba            0.0463    0.0000101 0.000161  0.00001   0.0833    0.00149  
+ 6 Mandinka          0.0000107 0.0000100 0.0176    0.00001   0.0000818 0.000265 
+ 7 African Caribbean 0.000912  0.000207  0.109     0.00001   0.00200   0.0000348
+ 8 African American  0.0645    0.00386   0.298     0.00001   0.0389    0.00001  
+ 9 Banyarwanda       0.0000101 0.000682  0.00429   0.0000100 0.843     0.127    
+10 Banyankole        0.00001   0.00001   0.00683   0.00001   0.818     0.151    
+11 Bakiga            0.0000100 0.00152   0.0714    0.0000102 0.816     0.0886   
+12 Barundi           0.0000101 0.00142   0.00163   0.00107   0.876     0.0853   
+13 Rwandese          0.0000101 0.00109   0.00617   0.0000101 0.813     0.153    
+14 Baganda           0.0000101 0.00757   0.00103   0.0292    0.882     0.0378   
+15 Luhya             0.00936   0.000870  0.0340    0.00001   0.795     0.0362   
+16 Gumuz             0.00001   0.00001   0.00001   0.00001   0.00001   1.00     
+17 Somali            0.000275  0.00001   0.180     0.00001   0.00001   0.815    
+18 Wolayta           0.00001   0.00001   0.194     0.00001   0.00001   0.806    
+19 Oromo             0.00001   0.00001   0.294     0.00001   0.00001   0.706    
+20 Amhara            0.00001   0.00001   0.344     0.00001   0.00001   0.656    
+21 Egyptian          0.0000105 0.000811  0.776     0.00001   0.000859  0.181    
+22 Gujarati          0.320     0.00173   0.635     0.0434    0.0000101 0.0000100
+23 Mexican           0.370     0.000801  0.483     0.0000100 0.00961   0.00001  
+24 British           0.00217   0.0000232 0.943     0.00001   0.000614  0.0000100
+25 Italian           0.0148    0.00001   0.985     0.0000100 0.00001   0.0000101
+26 Han Chinese       0.951     0.0000104 0.0000544 0.00001   0.0000101 0.0000112
+          k7 sumProps
+       &lt;dbl&gt;    &lt;dbl&gt;
+ 1 0.0296        1.00
+ 2 0.0000468     1.00
+ 3 0.999         1.00
+ 4 0.999         1   
+ 5 0.869         1   
+ 6 0.982         1.00
+ 7 0.888         1.00
+ 8 0.595         1.00
+ 9 0.0250        1.00
+10 0.0240        1.00
+11 0.0226        1.00
+12 0.0343        1.00
+13 0.0258        1.00
+14 0.0421        1.00
+15 0.125         1.00
+16 0.00001       1   
+17 0.00455       1   
+18 0.00001       1   
+19 0.00001       1   
+20 0.00001       1   
+21 0.0413        1.00
+22 0.00001       1.00
+23 0.137         1.00
+24 0.0538        1   
+25 0.00001       1   
+26 0.0486        1.00</code></pre>
+</div>
+</div>
+<p>If we have a lot of columns we need to add together, this method that lists them explicitly isn’t efficient. Alternatively, we can utilize a pattern within the dataset to more efficiently select the columns we add together:</p>
+<ul class="task-list">
+<li><label><input type="checkbox">We can confirm that these averages sum to about 1 using the <code>rowSums</code> function. This function sums all of the values from each column in a row. We can make a new column called <code>sumProps</code> using the <code>mutate</code> function and apply the <code>rowSums</code> function to the columns that start with the letter “k”. In this case we need the <code>pick</code> function to tell the <code>rowSums</code> function to apply to all the columns starting with “k”. Here we can’t use <code>across</code> again to do what we want, because we don’t want to sum all the numbers in each column vertically, instead we want to sum the numbers across each column horizontally. We ultimately want one number per row instead of one number per column.</label></li>
+</ul>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb75"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb75-1"><a href="#cb75-1" aria-hidden="true" tabindex="-1"></a>ancestry_props <span class="sc">%&gt;%</span> </span>
+<span id="cb75-2"><a href="#cb75-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(pop) <span class="sc">%&gt;%</span> </span>
+<span id="cb75-3"><a href="#cb75-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarize</span>(<span class="fu">across</span>(<span class="fu">starts_with</span>(<span class="st">"k"</span>), mean)) <span class="sc">%&gt;%</span></span>
+<span id="cb75-4"><a href="#cb75-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">sumProps =</span> <span class="fu">rowSums</span>(<span class="fu">pick</span>(<span class="fu">starts_with</span>(<span class="st">"k"</span>)))) <span class="sc">%&gt;%</span></span>
+<span id="cb75-5"><a href="#cb75-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(<span class="fu">c</span>(pop, sumProps)) <span class="sc">%&gt;%</span></span>
+<span id="cb75-6"><a href="#cb75-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">print</span>(<span class="at">n=</span><span class="dv">26</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 26 × 2
    pop               sumProps
@@ -3945,7 +4058,7 @@ Sorting the bars
 <li><label><input type="checkbox">In J1 of the sheet “Averages”, enter a column name like “Which Max”</label></li>
 <li><label><input type="checkbox">In J2 of the sheet “Averages”, paste the following formula:</label></li>
 </ul>
-<div class="sourceCode" id="cb75"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb75-1"><a href="#cb75-1" aria-hidden="true" tabindex="-1"></a>=XLOOKUP(MAX(B2:H2), B2:H2, ADMIXTURE_ancestry_props!C$1:I$1)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode" id="cb77"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb77-1"><a href="#cb77-1" aria-hidden="true" tabindex="-1"></a>=XLOOKUP(MAX(B2:H2), B2:H2, ADMIXTURE_ancestry_props!C$1:I$1)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <p>This formula utilizes the <a href="https://support.google.com/docs/answer/12405947?hl=en">XLOOKUP function</a> together with the <a href="https://support.google.com/docs/answer/3094013?hl=en">MAX function</a> to return which column has the maximum value across a range.</p>
 <ul class="task-list">
 <li><label><input type="checkbox">Propagate this formula to the other 25 rows in the column.</label></li>
@@ -3956,10 +4069,10 @@ Sorting the bars
 <li><label><input type="checkbox">To figure out which cluster has the highest proportion of ancestry for each population, we look at which of the cluster columns has the maximum average value (for each row). One way to do this is to turn the data sideways so that all the cluster information for each population is in a single column, then we can find the maximum value. To do this we can use the <code>pivot_longer</code> function and tell R to pivot just the k columns. We can do this with <code>starts_with("k")</code> again.</label></li>
 </ul>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb76"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb76-1"><a href="#cb76-1" aria-hidden="true" tabindex="-1"></a>ancestry_props <span class="sc">%&gt;%</span> </span>
-<span id="cb76-2"><a href="#cb76-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(pop) <span class="sc">%&gt;%</span> </span>
-<span id="cb76-3"><a href="#cb76-3" aria-hidden="true" tabindex="-1"></a>   <span class="fu">summarize</span>(<span class="fu">across</span>(<span class="fu">starts_with</span>(<span class="st">"k"</span>), mean)) <span class="sc">%&gt;%</span> </span>
-<span id="cb76-4"><a href="#cb76-4" aria-hidden="true" tabindex="-1"></a>   <span class="fu">pivot_longer</span>(<span class="fu">starts_with</span>(<span class="st">"k"</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb78"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb78-1"><a href="#cb78-1" aria-hidden="true" tabindex="-1"></a>ancestry_props <span class="sc">%&gt;%</span> </span>
+<span id="cb78-2"><a href="#cb78-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(pop) <span class="sc">%&gt;%</span> </span>
+<span id="cb78-3"><a href="#cb78-3" aria-hidden="true" tabindex="-1"></a>   <span class="fu">summarize</span>(<span class="fu">across</span>(<span class="fu">starts_with</span>(<span class="st">"k"</span>), mean)) <span class="sc">%&gt;%</span> </span>
+<span id="cb78-4"><a href="#cb78-4" aria-hidden="true" tabindex="-1"></a>   <span class="fu">pivot_longer</span>(<span class="fu">starts_with</span>(<span class="st">"k"</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 182 × 3
    pop   name      value
@@ -3982,13 +4095,13 @@ Sorting the bars
 <li><label><input type="checkbox">We can now group by population pop column again and find the maximum value in the value column using the slice_max() function. Here we just add on to what we did before:</label></li>
 </ul>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb78"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb78-1"><a href="#cb78-1" aria-hidden="true" tabindex="-1"></a>ancestry_props <span class="sc">%&gt;%</span> </span>
-<span id="cb78-2"><a href="#cb78-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(pop) <span class="sc">%&gt;%</span> </span>
-<span id="cb78-3"><a href="#cb78-3" aria-hidden="true" tabindex="-1"></a>   <span class="fu">summarize</span>(<span class="fu">across</span>(<span class="fu">starts_with</span>(<span class="st">"k"</span>), mean)) <span class="sc">%&gt;%</span> </span>
-<span id="cb78-4"><a href="#cb78-4" aria-hidden="true" tabindex="-1"></a>   <span class="fu">pivot_longer</span>(<span class="fu">starts_with</span>(<span class="st">"k"</span>)) <span class="sc">%&gt;%</span> </span>
-<span id="cb78-5"><a href="#cb78-5" aria-hidden="true" tabindex="-1"></a>   <span class="fu">group_by</span>(pop) <span class="sc">%&gt;%</span> </span>
-<span id="cb78-6"><a href="#cb78-6" aria-hidden="true" tabindex="-1"></a>   <span class="fu">slice_max</span>(value) <span class="sc">%&gt;%</span> </span>
-<span id="cb78-7"><a href="#cb78-7" aria-hidden="true" tabindex="-1"></a>   <span class="fu">print</span>(<span class="at">n =</span> <span class="dv">26</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb80"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb80-1"><a href="#cb80-1" aria-hidden="true" tabindex="-1"></a>ancestry_props <span class="sc">%&gt;%</span> </span>
+<span id="cb80-2"><a href="#cb80-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(pop) <span class="sc">%&gt;%</span> </span>
+<span id="cb80-3"><a href="#cb80-3" aria-hidden="true" tabindex="-1"></a>   <span class="fu">summarize</span>(<span class="fu">across</span>(<span class="fu">starts_with</span>(<span class="st">"k"</span>), mean)) <span class="sc">%&gt;%</span> </span>
+<span id="cb80-4"><a href="#cb80-4" aria-hidden="true" tabindex="-1"></a>   <span class="fu">pivot_longer</span>(<span class="fu">starts_with</span>(<span class="st">"k"</span>)) <span class="sc">%&gt;%</span> </span>
+<span id="cb80-5"><a href="#cb80-5" aria-hidden="true" tabindex="-1"></a>   <span class="fu">group_by</span>(pop) <span class="sc">%&gt;%</span> </span>
+<span id="cb80-6"><a href="#cb80-6" aria-hidden="true" tabindex="-1"></a>   <span class="fu">slice_max</span>(value) <span class="sc">%&gt;%</span> </span>
+<span id="cb80-7"><a href="#cb80-7" aria-hidden="true" tabindex="-1"></a>   <span class="fu">print</span>(<span class="at">n =</span> <span class="dv">26</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 26 × 3
 # Groups:   pop [26]
@@ -4028,13 +4141,13 @@ Sorting the bars
 See another way of doing this without pivoting the data
 </summary>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb80"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb80-1"><a href="#cb80-1" aria-hidden="true" tabindex="-1"></a>ancestry_props <span class="sc">%&gt;%</span> </span>
-<span id="cb80-2"><a href="#cb80-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(pop) <span class="sc">%&gt;%</span> </span>
-<span id="cb80-3"><a href="#cb80-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarize</span>(<span class="fu">across</span>(<span class="fu">starts_with</span>(<span class="st">"k"</span>), mean)) <span class="sc">%&gt;%</span></span>
-<span id="cb80-4"><a href="#cb80-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">sumProps =</span> <span class="fu">rowSums</span>(<span class="fu">pick</span>(<span class="fu">starts_with</span>(<span class="st">"k"</span>)))) <span class="sc">%&gt;%</span></span>
-<span id="cb80-5"><a href="#cb80-5" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">rowwise</span>() <span class="sc">%&gt;%</span></span>
-<span id="cb80-6"><a href="#cb80-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">max_k_for_pop =</span> <span class="fu">which.max</span>(dplyr<span class="sc">::</span><span class="fu">c_across</span>(<span class="fu">starts_with</span>(<span class="st">"k"</span>)))) <span class="sc">%&gt;%</span></span>
-<span id="cb80-7"><a href="#cb80-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">print</span>(<span class="at">n=</span><span class="dv">26</span>, <span class="at">width =</span> <span class="cn">Inf</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb82"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb82-1"><a href="#cb82-1" aria-hidden="true" tabindex="-1"></a>ancestry_props <span class="sc">%&gt;%</span> </span>
+<span id="cb82-2"><a href="#cb82-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(pop) <span class="sc">%&gt;%</span> </span>
+<span id="cb82-3"><a href="#cb82-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarize</span>(<span class="fu">across</span>(<span class="fu">starts_with</span>(<span class="st">"k"</span>), mean)) <span class="sc">%&gt;%</span></span>
+<span id="cb82-4"><a href="#cb82-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">sumProps =</span> <span class="fu">rowSums</span>(<span class="fu">pick</span>(<span class="fu">starts_with</span>(<span class="st">"k"</span>)))) <span class="sc">%&gt;%</span></span>
+<span id="cb82-5"><a href="#cb82-5" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">rowwise</span>() <span class="sc">%&gt;%</span></span>
+<span id="cb82-6"><a href="#cb82-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">max_k_for_pop =</span> <span class="fu">which.max</span>(dplyr<span class="sc">::</span><span class="fu">c_across</span>(<span class="fu">starts_with</span>(<span class="st">"k"</span>)))) <span class="sc">%&gt;%</span></span>
+<span id="cb82-7"><a href="#cb82-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">print</span>(<span class="at">n=</span><span class="dv">26</span>, <span class="at">width =</span> <span class="cn">Inf</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 26 × 10
 # Rowwise: 
@@ -4100,14 +4213,14 @@ See another way of doing this without pivoting the data
 <li><label><input type="checkbox">To make this more understandable, we can add a “k” in front of the numbers so they directly relate to cluster names:</label></li>
 </ul>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb82"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb82-1"><a href="#cb82-1" aria-hidden="true" tabindex="-1"></a>ancestry_props <span class="sc">%&gt;%</span> </span>
-<span id="cb82-2"><a href="#cb82-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(pop) <span class="sc">%&gt;%</span> </span>
-<span id="cb82-3"><a href="#cb82-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarize</span>(<span class="fu">across</span>(<span class="fu">starts_with</span>(<span class="st">"k"</span>), mean)) <span class="sc">%&gt;%</span></span>
-<span id="cb82-4"><a href="#cb82-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">sumProps =</span> <span class="fu">rowSums</span>(<span class="fu">pick</span>(<span class="fu">starts_with</span>(<span class="st">"k"</span>)))) <span class="sc">%&gt;%</span></span>
-<span id="cb82-5"><a href="#cb82-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">rowwise</span>() <span class="sc">%&gt;%</span></span>
-<span id="cb82-6"><a href="#cb82-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">max_k_for_pop =</span> <span class="fu">which.max</span>(<span class="fu">c_across</span>(<span class="fu">starts_with</span>(<span class="st">"k"</span>)))) <span class="sc">%&gt;%</span></span>
-<span id="cb82-7"><a href="#cb82-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">max_k_for_pop =</span> <span class="fu">paste0</span>(<span class="st">"k"</span>, max_k_for_pop)) <span class="sc">%&gt;%</span></span>
-<span id="cb82-8"><a href="#cb82-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">print</span>(<span class="at">n=</span><span class="dv">26</span>, <span class="at">width =</span> <span class="cn">Inf</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb84"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb84-1"><a href="#cb84-1" aria-hidden="true" tabindex="-1"></a>ancestry_props <span class="sc">%&gt;%</span> </span>
+<span id="cb84-2"><a href="#cb84-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(pop) <span class="sc">%&gt;%</span> </span>
+<span id="cb84-3"><a href="#cb84-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarize</span>(<span class="fu">across</span>(<span class="fu">starts_with</span>(<span class="st">"k"</span>), mean)) <span class="sc">%&gt;%</span></span>
+<span id="cb84-4"><a href="#cb84-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">sumProps =</span> <span class="fu">rowSums</span>(<span class="fu">pick</span>(<span class="fu">starts_with</span>(<span class="st">"k"</span>)))) <span class="sc">%&gt;%</span></span>
+<span id="cb84-5"><a href="#cb84-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">rowwise</span>() <span class="sc">%&gt;%</span></span>
+<span id="cb84-6"><a href="#cb84-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">max_k_for_pop =</span> <span class="fu">which.max</span>(<span class="fu">c_across</span>(<span class="fu">starts_with</span>(<span class="st">"k"</span>)))) <span class="sc">%&gt;%</span></span>
+<span id="cb84-7"><a href="#cb84-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">max_k_for_pop =</span> <span class="fu">paste0</span>(<span class="st">"k"</span>, max_k_for_pop)) <span class="sc">%&gt;%</span></span>
+<span id="cb84-8"><a href="#cb84-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">print</span>(<span class="at">n=</span><span class="dv">26</span>, <span class="at">width =</span> <span class="cn">Inf</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 26 × 10
 # Rowwise: 
@@ -4173,16 +4286,16 @@ See another way of doing this without pivoting the data
 <li><label><input type="checkbox">Now we will put it all together and store the results in an object called <code>avg_props</code>. This is commonly done in analyses so that a full set of instructions for a piece of an analysis can be run together:</label></li>
 </ul>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb84"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb84-1"><a href="#cb84-1" aria-hidden="true" tabindex="-1"></a>avg_props <span class="ot">&lt;-</span> ancestry_props <span class="sc">%&gt;%</span> </span>
-<span id="cb84-2"><a href="#cb84-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(pop) <span class="sc">%&gt;%</span> </span>
-<span id="cb84-3"><a href="#cb84-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarize</span>(<span class="fu">across</span>(<span class="fu">starts_with</span>(<span class="st">"k"</span>), mean)) <span class="sc">%&gt;%</span> </span>
-<span id="cb84-4"><a href="#cb84-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">sumProps =</span> <span class="fu">rowSums</span>(<span class="fu">pick</span>(<span class="fu">starts_with</span>(<span class="st">"k"</span>)))) <span class="sc">%&gt;%</span></span>
-<span id="cb84-5"><a href="#cb84-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">rowwise</span>() <span class="sc">%&gt;%</span></span>
-<span id="cb84-6"><a href="#cb84-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">max_k_for_pop =</span> <span class="fu">which.max</span>(<span class="fu">c_across</span>(<span class="fu">starts_with</span>(<span class="st">"k"</span>)))) <span class="sc">%&gt;%</span></span>
-<span id="cb84-7"><a href="#cb84-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">max_k_for_pop =</span> <span class="fu">paste0</span>(<span class="st">"k"</span>, max_k_for_pop))</span>
-<span id="cb84-8"><a href="#cb84-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb84-9"><a href="#cb84-9" aria-hidden="true" tabindex="-1"></a>avg_props <span class="sc">%&gt;%</span> </span>
-<span id="cb84-10"><a href="#cb84-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">print</span>(<span class="at">n=</span><span class="fu">nrow</span>(avg_props), <span class="at">width =</span> <span class="cn">Inf</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb86"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb86-1"><a href="#cb86-1" aria-hidden="true" tabindex="-1"></a>avg_props <span class="ot">&lt;-</span> ancestry_props <span class="sc">%&gt;%</span> </span>
+<span id="cb86-2"><a href="#cb86-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(pop) <span class="sc">%&gt;%</span> </span>
+<span id="cb86-3"><a href="#cb86-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarize</span>(<span class="fu">across</span>(<span class="fu">starts_with</span>(<span class="st">"k"</span>), mean)) <span class="sc">%&gt;%</span> </span>
+<span id="cb86-4"><a href="#cb86-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">sumProps =</span> <span class="fu">rowSums</span>(<span class="fu">pick</span>(<span class="fu">starts_with</span>(<span class="st">"k"</span>)))) <span class="sc">%&gt;%</span></span>
+<span id="cb86-5"><a href="#cb86-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">rowwise</span>() <span class="sc">%&gt;%</span></span>
+<span id="cb86-6"><a href="#cb86-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">max_k_for_pop =</span> <span class="fu">which.max</span>(<span class="fu">c_across</span>(<span class="fu">starts_with</span>(<span class="st">"k"</span>)))) <span class="sc">%&gt;%</span></span>
+<span id="cb86-7"><a href="#cb86-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">max_k_for_pop =</span> <span class="fu">paste0</span>(<span class="st">"k"</span>, max_k_for_pop))</span>
+<span id="cb86-8"><a href="#cb86-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb86-9"><a href="#cb86-9" aria-hidden="true" tabindex="-1"></a>avg_props <span class="sc">%&gt;%</span> </span>
+<span id="cb86-10"><a href="#cb86-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">print</span>(<span class="at">n=</span><span class="fu">nrow</span>(avg_props), <span class="at">width =</span> <span class="cn">Inf</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 26 × 10
 # Rowwise: 
@@ -4298,15 +4411,15 @@ Steps for solution
 <li><label><input type="checkbox">We will create a bar plot so we need to specify that with the <code>geom_bar</code> function. We need to tell R to plot the raw values of y, and we can do that using the <code>stat = "identity"</code> argument. Otherwise, it would count the number of rows for unique values in x.</label></li>
 </ul>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb86"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb86-1"><a href="#cb86-1" aria-hidden="true" tabindex="-1"></a> ancestry_long <span class="sc">%&gt;%</span></span>
-<span id="cb86-2"><a href="#cb86-2" aria-hidden="true" tabindex="-1"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>(ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">y=</span>id,</span>
-<span id="cb86-3"><a href="#cb86-3" aria-hidden="true" tabindex="-1"></a>             <span class="at">x=</span>prop,</span>
-<span id="cb86-4"><a href="#cb86-4" aria-hidden="true" tabindex="-1"></a>             <span class="at">fill =</span> <span class="fu">factor</span>(which_k)))<span class="sc">+</span></span>
-<span id="cb86-5"><a href="#cb86-5" aria-hidden="true" tabindex="-1"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_bar</span>(<span class="at">stat =</span> <span class="st">"identity"</span>) </span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb88"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb88-1"><a href="#cb88-1" aria-hidden="true" tabindex="-1"></a> ancestry_long <span class="sc">%&gt;%</span></span>
+<span id="cb88-2"><a href="#cb88-2" aria-hidden="true" tabindex="-1"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>(ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">y=</span>id,</span>
+<span id="cb88-3"><a href="#cb88-3" aria-hidden="true" tabindex="-1"></a>             <span class="at">x=</span>prop,</span>
+<span id="cb88-4"><a href="#cb88-4" aria-hidden="true" tabindex="-1"></a>             <span class="at">fill =</span> <span class="fu">factor</span>(which_k)))<span class="sc">+</span></span>
+<span id="cb88-5"><a href="#cb88-5" aria-hidden="true" tabindex="-1"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_bar</span>(<span class="at">stat =</span> <span class="st">"identity"</span>) </span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><a href="index_files/figure-html/unnamed-chunk-79-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-39"><img src="index_files/figure-html/unnamed-chunk-79-1.png" class="img-fluid figure-img" width="672"></a></p>
+<p><a href="index_files/figure-html/unnamed-chunk-85-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-44"><img src="index_files/figure-html/unnamed-chunk-85-1.png" class="img-fluid figure-img" width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -4322,15 +4435,15 @@ Steps for solution
 <li><label><input type="checkbox">First let’s try a much smaller width of .1. Here we can see that this makes a large amount of gray or white space between all the groups.</label></li>
 </ul>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb87"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb87-1"><a href="#cb87-1" aria-hidden="true" tabindex="-1"></a>ancestry_long <span class="sc">%&gt;%</span></span>
-<span id="cb87-2"><a href="#cb87-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">y=</span>id,</span>
-<span id="cb87-3"><a href="#cb87-3" aria-hidden="true" tabindex="-1"></a>             <span class="at">x=</span>prop,</span>
-<span id="cb87-4"><a href="#cb87-4" aria-hidden="true" tabindex="-1"></a>             <span class="at">fill =</span> <span class="fu">factor</span>(which_k))) <span class="sc">+</span></span>
-<span id="cb87-5"><a href="#cb87-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_bar</span>(<span class="at">stat =</span> <span class="st">"identity"</span>, <span class="at">width =</span> .<span class="dv">1</span>) </span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb89"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb89-1"><a href="#cb89-1" aria-hidden="true" tabindex="-1"></a>ancestry_long <span class="sc">%&gt;%</span></span>
+<span id="cb89-2"><a href="#cb89-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">y=</span>id,</span>
+<span id="cb89-3"><a href="#cb89-3" aria-hidden="true" tabindex="-1"></a>             <span class="at">x=</span>prop,</span>
+<span id="cb89-4"><a href="#cb89-4" aria-hidden="true" tabindex="-1"></a>             <span class="at">fill =</span> <span class="fu">factor</span>(which_k))) <span class="sc">+</span></span>
+<span id="cb89-5"><a href="#cb89-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_bar</span>(<span class="at">stat =</span> <span class="st">"identity"</span>, <span class="at">width =</span> .<span class="dv">1</span>) </span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><a href="index_files/figure-html/unnamed-chunk-80-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-40"><img src="index_files/figure-html/unnamed-chunk-80-1.png" class="img-fluid figure-img" width="672"></a></p>
+<p><a href="index_files/figure-html/unnamed-chunk-86-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-45"><img src="index_files/figure-html/unnamed-chunk-86-1.png" class="img-fluid figure-img" width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -4339,15 +4452,15 @@ Steps for solution
 <li><label><input type="checkbox">Now we will use width of 1.</label></li>
 </ul>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb88"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb88-1"><a href="#cb88-1" aria-hidden="true" tabindex="-1"></a>ancestry_long <span class="sc">%&gt;%</span></span>
-<span id="cb88-2"><a href="#cb88-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">y=</span>id,</span>
-<span id="cb88-3"><a href="#cb88-3" aria-hidden="true" tabindex="-1"></a>             <span class="at">x=</span>prop,</span>
-<span id="cb88-4"><a href="#cb88-4" aria-hidden="true" tabindex="-1"></a>             <span class="at">fill =</span> <span class="fu">factor</span>(which_k))) <span class="sc">+</span></span>
-<span id="cb88-5"><a href="#cb88-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_bar</span>(<span class="at">stat =</span> <span class="st">"identity"</span>, <span class="at">width =</span> <span class="dv">1</span>) </span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb90"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb90-1"><a href="#cb90-1" aria-hidden="true" tabindex="-1"></a>ancestry_long <span class="sc">%&gt;%</span></span>
+<span id="cb90-2"><a href="#cb90-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">y=</span>id,</span>
+<span id="cb90-3"><a href="#cb90-3" aria-hidden="true" tabindex="-1"></a>             <span class="at">x=</span>prop,</span>
+<span id="cb90-4"><a href="#cb90-4" aria-hidden="true" tabindex="-1"></a>             <span class="at">fill =</span> <span class="fu">factor</span>(which_k))) <span class="sc">+</span></span>
+<span id="cb90-5"><a href="#cb90-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_bar</span>(<span class="at">stat =</span> <span class="st">"identity"</span>, <span class="at">width =</span> <span class="dv">1</span>) </span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><a href="index_files/figure-html/unnamed-chunk-81-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-41"><img src="index_files/figure-html/unnamed-chunk-81-1.png" class="img-fluid figure-img" width="672"></a></p>
+<p><a href="index_files/figure-html/unnamed-chunk-87-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-46"><img src="index_files/figure-html/unnamed-chunk-87-1.png" class="img-fluid figure-img" width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -4358,15 +4471,15 @@ Steps for solution
 <li><label><input type="checkbox">Now let’s try that out:</label></li>
 </ul>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb89"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb89-1"><a href="#cb89-1" aria-hidden="true" tabindex="-1"></a>ancestry_long <span class="sc">%&gt;%</span> <span class="fu">filter</span>(pop <span class="sc">==</span> <span class="st">"Amhara"</span> ) <span class="sc">%&gt;%</span></span>
-<span id="cb89-2"><a href="#cb89-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">y=</span>id,</span>
-<span id="cb89-3"><a href="#cb89-3" aria-hidden="true" tabindex="-1"></a>             <span class="at">x=</span>prop,</span>
-<span id="cb89-4"><a href="#cb89-4" aria-hidden="true" tabindex="-1"></a>             <span class="at">fill =</span> <span class="fu">factor</span>(which_k))) <span class="sc">+</span></span>
-<span id="cb89-5"><a href="#cb89-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_bar</span>(<span class="at">stat =</span> <span class="st">"identity"</span>, <span class="at">width =</span> <span class="dv">1</span>) </span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb91"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb91-1"><a href="#cb91-1" aria-hidden="true" tabindex="-1"></a>ancestry_long <span class="sc">%&gt;%</span> <span class="fu">filter</span>(pop <span class="sc">==</span> <span class="st">"Amhara"</span> ) <span class="sc">%&gt;%</span></span>
+<span id="cb91-2"><a href="#cb91-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">y=</span>id,</span>
+<span id="cb91-3"><a href="#cb91-3" aria-hidden="true" tabindex="-1"></a>             <span class="at">x=</span>prop,</span>
+<span id="cb91-4"><a href="#cb91-4" aria-hidden="true" tabindex="-1"></a>             <span class="at">fill =</span> <span class="fu">factor</span>(which_k))) <span class="sc">+</span></span>
+<span id="cb91-5"><a href="#cb91-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_bar</span>(<span class="at">stat =</span> <span class="st">"identity"</span>, <span class="at">width =</span> <span class="dv">1</span>) </span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><a href="index_files/figure-html/unnamed-chunk-82-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-42"><img src="index_files/figure-html/unnamed-chunk-82-1.png" class="img-fluid figure-img" width="672"></a></p>
+<p><a href="index_files/figure-html/unnamed-chunk-88-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-47"><img src="index_files/figure-html/unnamed-chunk-88-1.png" class="img-fluid figure-img" width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -4377,17 +4490,17 @@ Steps for solution
 <li><label><input type="checkbox">Now let’s add the <code>theme</code> function here:</label></li>
 </ul>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb90"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb90-1"><a href="#cb90-1" aria-hidden="true" tabindex="-1"></a>ancestry_long <span class="sc">%&gt;%</span> <span class="fu">filter</span>(pop <span class="sc">==</span> <span class="st">"Amhara"</span>) <span class="sc">%&gt;%</span></span>
-<span id="cb90-2"><a href="#cb90-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">y=</span>id,</span>
-<span id="cb90-3"><a href="#cb90-3" aria-hidden="true" tabindex="-1"></a>             <span class="at">x=</span>prop,</span>
-<span id="cb90-4"><a href="#cb90-4" aria-hidden="true" tabindex="-1"></a>             <span class="at">fill =</span> <span class="fu">factor</span>(which_k))) <span class="sc">+</span></span>
-<span id="cb90-5"><a href="#cb90-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_bar</span>(<span class="at">stat =</span> <span class="st">"identity"</span>, <span class="at">width =</span> <span class="dv">1</span>) <span class="sc">+</span> </span>
-<span id="cb90-6"><a href="#cb90-6" aria-hidden="true" tabindex="-1"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">axis.text.y =</span> ggplot2<span class="sc">::</span><span class="fu">element_blank</span>(),</span>
-<span id="cb90-7"><a href="#cb90-7" aria-hidden="true" tabindex="-1"></a>        <span class="at">legend.position =</span> <span class="st">"none"</span>) </span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb92"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb92-1"><a href="#cb92-1" aria-hidden="true" tabindex="-1"></a>ancestry_long <span class="sc">%&gt;%</span> <span class="fu">filter</span>(pop <span class="sc">==</span> <span class="st">"Amhara"</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb92-2"><a href="#cb92-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">y=</span>id,</span>
+<span id="cb92-3"><a href="#cb92-3" aria-hidden="true" tabindex="-1"></a>             <span class="at">x=</span>prop,</span>
+<span id="cb92-4"><a href="#cb92-4" aria-hidden="true" tabindex="-1"></a>             <span class="at">fill =</span> <span class="fu">factor</span>(which_k))) <span class="sc">+</span></span>
+<span id="cb92-5"><a href="#cb92-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_bar</span>(<span class="at">stat =</span> <span class="st">"identity"</span>, <span class="at">width =</span> <span class="dv">1</span>) <span class="sc">+</span> </span>
+<span id="cb92-6"><a href="#cb92-6" aria-hidden="true" tabindex="-1"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">axis.text.y =</span> ggplot2<span class="sc">::</span><span class="fu">element_blank</span>(),</span>
+<span id="cb92-7"><a href="#cb92-7" aria-hidden="true" tabindex="-1"></a>        <span class="at">legend.position =</span> <span class="st">"none"</span>) </span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><a href="index_files/figure-html/unnamed-chunk-83-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-43"><img src="index_files/figure-html/unnamed-chunk-83-1.png" class="img-fluid figure-img" width="672"></a></p>
+<p><a href="index_files/figure-html/unnamed-chunk-89-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-48"><img src="index_files/figure-html/unnamed-chunk-89-1.png" class="img-fluid figure-img" width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -4397,18 +4510,18 @@ Steps for solution
 <li><label><input type="checkbox">We can use <code>axis.ticks = element_blank()</code> to do so, similar to how we removed the y-axis text.</label></li>
 </ul>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb91"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb91-1"><a href="#cb91-1" aria-hidden="true" tabindex="-1"></a>ancestry_long <span class="sc">%&gt;%</span> <span class="fu">filter</span>(pop <span class="sc">==</span> <span class="st">"Amhara"</span>) <span class="sc">%&gt;%</span></span>
-<span id="cb91-2"><a href="#cb91-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">y=</span>id,</span>
-<span id="cb91-3"><a href="#cb91-3" aria-hidden="true" tabindex="-1"></a>             <span class="at">x=</span>prop,</span>
-<span id="cb91-4"><a href="#cb91-4" aria-hidden="true" tabindex="-1"></a>             <span class="at">fill =</span> <span class="fu">factor</span>(which_k))) <span class="sc">+</span></span>
-<span id="cb91-5"><a href="#cb91-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_bar</span>(<span class="at">stat =</span> <span class="st">"identity"</span>, <span class="at">width =</span> <span class="dv">1</span>) <span class="sc">+</span> </span>
-<span id="cb91-6"><a href="#cb91-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">axis.text.y =</span> <span class="fu">element_blank</span>(),</span>
-<span id="cb91-7"><a href="#cb91-7" aria-hidden="true" tabindex="-1"></a>        <span class="at">axis.ticks =</span> <span class="fu">element_blank</span>(),</span>
-<span id="cb91-8"><a href="#cb91-8" aria-hidden="true" tabindex="-1"></a>        <span class="at">legend.position =</span> <span class="st">"none"</span>) </span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb93"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb93-1"><a href="#cb93-1" aria-hidden="true" tabindex="-1"></a>ancestry_long <span class="sc">%&gt;%</span> <span class="fu">filter</span>(pop <span class="sc">==</span> <span class="st">"Amhara"</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb93-2"><a href="#cb93-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">y=</span>id,</span>
+<span id="cb93-3"><a href="#cb93-3" aria-hidden="true" tabindex="-1"></a>             <span class="at">x=</span>prop,</span>
+<span id="cb93-4"><a href="#cb93-4" aria-hidden="true" tabindex="-1"></a>             <span class="at">fill =</span> <span class="fu">factor</span>(which_k))) <span class="sc">+</span></span>
+<span id="cb93-5"><a href="#cb93-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_bar</span>(<span class="at">stat =</span> <span class="st">"identity"</span>, <span class="at">width =</span> <span class="dv">1</span>) <span class="sc">+</span> </span>
+<span id="cb93-6"><a href="#cb93-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">axis.text.y =</span> <span class="fu">element_blank</span>(),</span>
+<span id="cb93-7"><a href="#cb93-7" aria-hidden="true" tabindex="-1"></a>        <span class="at">axis.ticks =</span> <span class="fu">element_blank</span>(),</span>
+<span id="cb93-8"><a href="#cb93-8" aria-hidden="true" tabindex="-1"></a>        <span class="at">legend.position =</span> <span class="st">"none"</span>) </span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><a href="index_files/figure-html/unnamed-chunk-84-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-44"><img src="index_files/figure-html/unnamed-chunk-84-1.png" class="img-fluid figure-img" width="672"></a></p>
+<p><a href="index_files/figure-html/unnamed-chunk-90-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-49"><img src="index_files/figure-html/unnamed-chunk-90-1.png" class="img-fluid figure-img" width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -4418,19 +4531,19 @@ Steps for solution
 <li><label><input type="checkbox">We can remove that by renaming it to nothing by adding <code>ylab = ""</code>. Notice that there is nothing between the quotes here.</label></li>
 </ul>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb92"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb92-1"><a href="#cb92-1" aria-hidden="true" tabindex="-1"></a>ancestry_long <span class="sc">%&gt;%</span> <span class="fu">filter</span>(pop <span class="sc">==</span> <span class="st">"Amhara"</span>) <span class="sc">%&gt;%</span></span>
-<span id="cb92-2"><a href="#cb92-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">y=</span>id,</span>
-<span id="cb92-3"><a href="#cb92-3" aria-hidden="true" tabindex="-1"></a>             <span class="at">x=</span>prop,</span>
-<span id="cb92-4"><a href="#cb92-4" aria-hidden="true" tabindex="-1"></a>             <span class="at">fill =</span> <span class="fu">factor</span>(which_k))) <span class="sc">+</span></span>
-<span id="cb92-5"><a href="#cb92-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_bar</span>(<span class="at">stat =</span> <span class="st">"identity"</span>, <span class="at">width =</span> <span class="dv">1</span>) <span class="sc">+</span> </span>
-<span id="cb92-6"><a href="#cb92-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">axis.text.y =</span> <span class="fu">element_blank</span>(),</span>
-<span id="cb92-7"><a href="#cb92-7" aria-hidden="true" tabindex="-1"></a>        <span class="at">axis.ticks =</span> <span class="fu">element_blank</span>(),</span>
-<span id="cb92-8"><a href="#cb92-8" aria-hidden="true" tabindex="-1"></a>        <span class="at">legend.position =</span> <span class="st">"none"</span>) <span class="sc">+</span></span>
-<span id="cb92-9"><a href="#cb92-9" aria-hidden="true" tabindex="-1"></a>  ggplot2<span class="sc">::</span><span class="fu">ylab</span>(<span class="st">""</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb94"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb94-1"><a href="#cb94-1" aria-hidden="true" tabindex="-1"></a>ancestry_long <span class="sc">%&gt;%</span> <span class="fu">filter</span>(pop <span class="sc">==</span> <span class="st">"Amhara"</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb94-2"><a href="#cb94-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">y=</span>id,</span>
+<span id="cb94-3"><a href="#cb94-3" aria-hidden="true" tabindex="-1"></a>             <span class="at">x=</span>prop,</span>
+<span id="cb94-4"><a href="#cb94-4" aria-hidden="true" tabindex="-1"></a>             <span class="at">fill =</span> <span class="fu">factor</span>(which_k))) <span class="sc">+</span></span>
+<span id="cb94-5"><a href="#cb94-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_bar</span>(<span class="at">stat =</span> <span class="st">"identity"</span>, <span class="at">width =</span> <span class="dv">1</span>) <span class="sc">+</span> </span>
+<span id="cb94-6"><a href="#cb94-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">axis.text.y =</span> <span class="fu">element_blank</span>(),</span>
+<span id="cb94-7"><a href="#cb94-7" aria-hidden="true" tabindex="-1"></a>        <span class="at">axis.ticks =</span> <span class="fu">element_blank</span>(),</span>
+<span id="cb94-8"><a href="#cb94-8" aria-hidden="true" tabindex="-1"></a>        <span class="at">legend.position =</span> <span class="st">"none"</span>) <span class="sc">+</span></span>
+<span id="cb94-9"><a href="#cb94-9" aria-hidden="true" tabindex="-1"></a>  ggplot2<span class="sc">::</span><span class="fu">ylab</span>(<span class="st">""</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><a href="index_files/figure-html/unnamed-chunk-85-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-45"><img src="index_files/figure-html/unnamed-chunk-85-1.png" class="img-fluid figure-img" width="672"></a></p>
+<p><a href="index_files/figure-html/unnamed-chunk-91-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-50"><img src="index_files/figure-html/unnamed-chunk-91-1.png" class="img-fluid figure-img" width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -4440,21 +4553,21 @@ Steps for solution
 <li><label><input type="checkbox">Now let’s add the label for the population. This is a bit of an advanced method, but we can do so making something called a facet column using the <code>facet_col</code> function of the <code>ggforce</code> package. We need to specify what column we want to use to label. We know we want the <code>pop</code> column since we want to have our populations listed. We use a tilde or <code>~</code> to indicate what to use. Then we need to tell where we want this to be listed and to match the plot we are aiming for, we should use the left. We can use <code>strip.position = "left"</code> to do so (otherwise it will be at the top by default).</label></li>
 </ul>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb93"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb93-1"><a href="#cb93-1" aria-hidden="true" tabindex="-1"></a>ancestry_long <span class="sc">%&gt;%</span> <span class="fu">filter</span>(pop <span class="sc">==</span> <span class="st">"Amhara"</span>) <span class="sc">%&gt;%</span></span>
-<span id="cb93-2"><a href="#cb93-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">y=</span>id,</span>
-<span id="cb93-3"><a href="#cb93-3" aria-hidden="true" tabindex="-1"></a>             <span class="at">x=</span>prop,</span>
-<span id="cb93-4"><a href="#cb93-4" aria-hidden="true" tabindex="-1"></a>             <span class="at">fill =</span> <span class="fu">factor</span>(which_k))) <span class="sc">+</span></span>
-<span id="cb93-5"><a href="#cb93-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_bar</span>(<span class="at">stat =</span> <span class="st">"identity"</span>, <span class="at">width =</span> <span class="dv">1</span>) <span class="sc">+</span> </span>
-<span id="cb93-6"><a href="#cb93-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">axis.text.y =</span> <span class="fu">element_blank</span>(),</span>
-<span id="cb93-7"><a href="#cb93-7" aria-hidden="true" tabindex="-1"></a>        <span class="at">axis.ticks =</span> <span class="fu">element_blank</span>(),</span>
-<span id="cb93-8"><a href="#cb93-8" aria-hidden="true" tabindex="-1"></a>        <span class="at">legend.position =</span> <span class="st">"none"</span>) <span class="sc">+</span></span>
-<span id="cb93-9"><a href="#cb93-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ylab</span>(<span class="st">""</span>) <span class="sc">+</span></span>
-<span id="cb93-10"><a href="#cb93-10" aria-hidden="true" tabindex="-1"></a>  ggforce<span class="sc">::</span><span class="fu">facet_col</span>(<span class="sc">~</span>pop, </span>
-<span id="cb93-11"><a href="#cb93-11" aria-hidden="true" tabindex="-1"></a>             <span class="at">strip.position =</span> <span class="st">"left"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb95"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb95-1"><a href="#cb95-1" aria-hidden="true" tabindex="-1"></a>ancestry_long <span class="sc">%&gt;%</span> <span class="fu">filter</span>(pop <span class="sc">==</span> <span class="st">"Amhara"</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb95-2"><a href="#cb95-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">y=</span>id,</span>
+<span id="cb95-3"><a href="#cb95-3" aria-hidden="true" tabindex="-1"></a>             <span class="at">x=</span>prop,</span>
+<span id="cb95-4"><a href="#cb95-4" aria-hidden="true" tabindex="-1"></a>             <span class="at">fill =</span> <span class="fu">factor</span>(which_k))) <span class="sc">+</span></span>
+<span id="cb95-5"><a href="#cb95-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_bar</span>(<span class="at">stat =</span> <span class="st">"identity"</span>, <span class="at">width =</span> <span class="dv">1</span>) <span class="sc">+</span> </span>
+<span id="cb95-6"><a href="#cb95-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">axis.text.y =</span> <span class="fu">element_blank</span>(),</span>
+<span id="cb95-7"><a href="#cb95-7" aria-hidden="true" tabindex="-1"></a>        <span class="at">axis.ticks =</span> <span class="fu">element_blank</span>(),</span>
+<span id="cb95-8"><a href="#cb95-8" aria-hidden="true" tabindex="-1"></a>        <span class="at">legend.position =</span> <span class="st">"none"</span>) <span class="sc">+</span></span>
+<span id="cb95-9"><a href="#cb95-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ylab</span>(<span class="st">""</span>) <span class="sc">+</span></span>
+<span id="cb95-10"><a href="#cb95-10" aria-hidden="true" tabindex="-1"></a>  ggforce<span class="sc">::</span><span class="fu">facet_col</span>(<span class="sc">~</span>pop, </span>
+<span id="cb95-11"><a href="#cb95-11" aria-hidden="true" tabindex="-1"></a>             <span class="at">strip.position =</span> <span class="st">"left"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><a href="index_files/figure-html/unnamed-chunk-86-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-46"><img src="index_files/figure-html/unnamed-chunk-86-1.png" class="img-fluid figure-img" width="672"></a></p>
+<p><a href="index_files/figure-html/unnamed-chunk-92-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-51"><img src="index_files/figure-html/unnamed-chunk-92-1.png" class="img-fluid figure-img" width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -4464,59 +4577,7 @@ Steps for solution
 <li><label><input type="checkbox">Now let’s implement these ideas in R:</label></li>
 </ul>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb94"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb94-1"><a href="#cb94-1" aria-hidden="true" tabindex="-1"></a>ancestry_long <span class="sc">%&gt;%</span> <span class="fu">filter</span>(pop <span class="sc">==</span> <span class="st">"Amhara"</span>) <span class="sc">%&gt;%</span></span>
-<span id="cb94-2"><a href="#cb94-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">y=</span>id,</span>
-<span id="cb94-3"><a href="#cb94-3" aria-hidden="true" tabindex="-1"></a>             <span class="at">x=</span>prop,</span>
-<span id="cb94-4"><a href="#cb94-4" aria-hidden="true" tabindex="-1"></a>             <span class="at">fill =</span> <span class="fu">factor</span>(which_k))) <span class="sc">+</span></span>
-<span id="cb94-5"><a href="#cb94-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_bar</span>(<span class="at">stat =</span> <span class="st">"identity"</span>, <span class="at">width =</span> <span class="dv">1</span>) <span class="sc">+</span> </span>
-<span id="cb94-6"><a href="#cb94-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">axis.text.y =</span> <span class="fu">element_blank</span>(),</span>
-<span id="cb94-7"><a href="#cb94-7" aria-hidden="true" tabindex="-1"></a>        <span class="at">legend.position =</span> <span class="st">"none"</span>,</span>
-<span id="cb94-8"><a href="#cb94-8" aria-hidden="true" tabindex="-1"></a>        <span class="at">axis.ticks =</span> <span class="fu">element_blank</span>(),</span>
-<span id="cb94-9"><a href="#cb94-9" aria-hidden="true" tabindex="-1"></a>        <span class="at">strip.text.y.left =</span> ggplot2<span class="sc">::</span><span class="fu">element_text</span>(<span class="at">angle =</span> <span class="dv">0</span>),</span>
-<span id="cb94-10"><a href="#cb94-10" aria-hidden="true" tabindex="-1"></a>        <span class="at">strip.background =</span> <span class="fu">element_blank</span>()) <span class="sc">+</span></span>
-<span id="cb94-11"><a href="#cb94-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ylab</span>(<span class="st">""</span>) <span class="sc">+</span></span>
-<span id="cb94-12"><a href="#cb94-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_col</span>(<span class="sc">~</span>pop, </span>
-<span id="cb94-13"><a href="#cb94-13" aria-hidden="true" tabindex="-1"></a>             <span class="at">strip.position =</span> <span class="st">"left"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><a href="index_files/figure-html/unnamed-chunk-87-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-47"><img src="index_files/figure-html/unnamed-chunk-87-1.png" class="img-fluid figure-img" width="672"></a></p>
-</figure>
-</div>
-</div>
-</div>
-<ul class="task-list">
-<li><label><input type="checkbox">Now let’s implement these ideas in R: OK now let’s see how that looks for all of the populations. To do so we need to remove our filter.</label></li>
-</ul>
-<div class="cell">
-<div class="sourceCode cell-code" id="cb95"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb95-1"><a href="#cb95-1" aria-hidden="true" tabindex="-1"></a>ancestry_long <span class="sc">%&gt;%</span> </span>
-<span id="cb95-2"><a href="#cb95-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">y=</span>id,</span>
-<span id="cb95-3"><a href="#cb95-3" aria-hidden="true" tabindex="-1"></a>             <span class="at">x=</span>prop,</span>
-<span id="cb95-4"><a href="#cb95-4" aria-hidden="true" tabindex="-1"></a>             <span class="at">fill =</span> <span class="fu">factor</span>(which_k))) <span class="sc">+</span></span>
-<span id="cb95-5"><a href="#cb95-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_bar</span>(<span class="at">stat =</span> <span class="st">"identity"</span>, <span class="at">width =</span> <span class="dv">1</span>) <span class="sc">+</span> </span>
-<span id="cb95-6"><a href="#cb95-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">axis.text.y =</span> <span class="fu">element_blank</span>(),</span>
-<span id="cb95-7"><a href="#cb95-7" aria-hidden="true" tabindex="-1"></a>        <span class="at">legend.position =</span> <span class="st">"none"</span>,</span>
-<span id="cb95-8"><a href="#cb95-8" aria-hidden="true" tabindex="-1"></a>        <span class="at">axis.ticks =</span> <span class="fu">element_blank</span>(),</span>
-<span id="cb95-9"><a href="#cb95-9" aria-hidden="true" tabindex="-1"></a>        <span class="at">strip.text.y.left =</span> <span class="fu">element_text</span>(<span class="at">angle =</span> <span class="dv">0</span>),</span>
-<span id="cb95-10"><a href="#cb95-10" aria-hidden="true" tabindex="-1"></a>        <span class="at">strip.background =</span> <span class="fu">element_blank</span>()) <span class="sc">+</span></span>
-<span id="cb95-11"><a href="#cb95-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ylab</span>(<span class="st">""</span>) <span class="sc">+</span></span>
-<span id="cb95-12"><a href="#cb95-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_col</span>(<span class="sc">~</span>pop, </span>
-<span id="cb95-13"><a href="#cb95-13" aria-hidden="true" tabindex="-1"></a>             <span class="at">strip.position =</span> <span class="st">"left"</span>,</span>
-<span id="cb95-14"><a href="#cb95-14" aria-hidden="true" tabindex="-1"></a>            <span class="at">scales =</span> <span class="st">"free_y"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><a href="index_files/figure-html/unnamed-chunk-88-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-48"><img src="index_files/figure-html/unnamed-chunk-88-1.png" class="img-fluid figure-img" width="480"></a></p>
-</figure>
-</div>
-</div>
-</div>
-<p>Ok so this looks a bit odd because all of the populations have the same height even though some populations have more individuals than others.</p>
-<ul class="task-list">
-<li><label><input type="checkbox">Now let’s implement these ideas in R: So we need to tell R that is ok for our y-axis populations to take up different amounts of space and to have different values for the y-axis. We can allow for this using <code>scale = "free_y"</code> to let the y axis vary and <code>space = "free"</code> in the <code>facet_col</code> function to show in a relative manner how many samples are in each population based on the height.</label></li>
-</ul>
-<div class="cell">
-<div class="sourceCode cell-code" id="cb96"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb96-1"><a href="#cb96-1" aria-hidden="true" tabindex="-1"></a>ancestry_long <span class="sc">%&gt;%</span> </span>
+<div class="sourceCode cell-code" id="cb96"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb96-1"><a href="#cb96-1" aria-hidden="true" tabindex="-1"></a>ancestry_long <span class="sc">%&gt;%</span> <span class="fu">filter</span>(pop <span class="sc">==</span> <span class="st">"Amhara"</span>) <span class="sc">%&gt;%</span></span>
 <span id="cb96-2"><a href="#cb96-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">y=</span>id,</span>
 <span id="cb96-3"><a href="#cb96-3" aria-hidden="true" tabindex="-1"></a>             <span class="at">x=</span>prop,</span>
 <span id="cb96-4"><a href="#cb96-4" aria-hidden="true" tabindex="-1"></a>             <span class="at">fill =</span> <span class="fu">factor</span>(which_k))) <span class="sc">+</span></span>
@@ -4524,26 +4585,21 @@ Steps for solution
 <span id="cb96-6"><a href="#cb96-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">axis.text.y =</span> <span class="fu">element_blank</span>(),</span>
 <span id="cb96-7"><a href="#cb96-7" aria-hidden="true" tabindex="-1"></a>        <span class="at">legend.position =</span> <span class="st">"none"</span>,</span>
 <span id="cb96-8"><a href="#cb96-8" aria-hidden="true" tabindex="-1"></a>        <span class="at">axis.ticks =</span> <span class="fu">element_blank</span>(),</span>
-<span id="cb96-9"><a href="#cb96-9" aria-hidden="true" tabindex="-1"></a>        <span class="at">strip.text.y.left =</span> <span class="fu">element_text</span>(<span class="at">angle =</span> <span class="dv">0</span>),</span>
+<span id="cb96-9"><a href="#cb96-9" aria-hidden="true" tabindex="-1"></a>        <span class="at">strip.text.y.left =</span> ggplot2<span class="sc">::</span><span class="fu">element_text</span>(<span class="at">angle =</span> <span class="dv">0</span>),</span>
 <span id="cb96-10"><a href="#cb96-10" aria-hidden="true" tabindex="-1"></a>        <span class="at">strip.background =</span> <span class="fu">element_blank</span>()) <span class="sc">+</span></span>
 <span id="cb96-11"><a href="#cb96-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ylab</span>(<span class="st">""</span>) <span class="sc">+</span></span>
 <span id="cb96-12"><a href="#cb96-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_col</span>(<span class="sc">~</span>pop, </span>
-<span id="cb96-13"><a href="#cb96-13" aria-hidden="true" tabindex="-1"></a>             <span class="at">strip.position =</span> <span class="st">"left"</span>,</span>
-<span id="cb96-14"><a href="#cb96-14" aria-hidden="true" tabindex="-1"></a>            <span class="at">scales =</span> <span class="st">"free_y"</span>,</span>
-<span id="cb96-15"><a href="#cb96-15" aria-hidden="true" tabindex="-1"></a>            <span class="at">space =</span> <span class="st">"free"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb96-13"><a href="#cb96-13" aria-hidden="true" tabindex="-1"></a>             <span class="at">strip.position =</span> <span class="st">"left"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><a href="index_files/figure-html/unnamed-chunk-89-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-49"><img src="index_files/figure-html/unnamed-chunk-89-1.png" class="img-fluid figure-img" width="480"></a></p>
+<p><a href="index_files/figure-html/unnamed-chunk-93-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-52"><img src="index_files/figure-html/unnamed-chunk-93-1.png" class="img-fluid figure-img" width="672"></a></p>
 </figure>
 </div>
 </div>
 </div>
-<p>Now let’s take a look at the figure we are trying to replicate again.</p>
-<p><img src="resources/images/nat_com_fig.png" alt="Nat Comm image to replicate"></p>
-<p>Looks like the major thing left now is the color. We can adjust it and make it match by using something called hex codes. These are very specific codes for colors. We can use the <code>scale_fill_manual</code> function to color each of our clusters with the colors used in the original plot. We already figured out what these were, but you can check them using websites like https://imagecolorpicker.com/ to identify the original color hex codes.</p>
 <ul class="task-list">
-<li><label><input type="checkbox">Now let’s implement these ideas in R: We have also figured out which k matches which color by trying this out a bit, but here we add this to our plot code.</label></li>
+<li><label><input type="checkbox">Now let’s implement these ideas in R: OK now let’s see how that looks for all of the populations. To do so we need to remove our filter.</label></li>
 </ul>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb97"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb97-1"><a href="#cb97-1" aria-hidden="true" tabindex="-1"></a>ancestry_long <span class="sc">%&gt;%</span> </span>
@@ -4559,15 +4615,72 @@ Steps for solution
 <span id="cb97-11"><a href="#cb97-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ylab</span>(<span class="st">""</span>) <span class="sc">+</span></span>
 <span id="cb97-12"><a href="#cb97-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_col</span>(<span class="sc">~</span>pop, </span>
 <span id="cb97-13"><a href="#cb97-13" aria-hidden="true" tabindex="-1"></a>             <span class="at">strip.position =</span> <span class="st">"left"</span>,</span>
-<span id="cb97-14"><a href="#cb97-14" aria-hidden="true" tabindex="-1"></a>            <span class="at">scales =</span> <span class="st">"free_y"</span>,</span>
-<span id="cb97-15"><a href="#cb97-15" aria-hidden="true" tabindex="-1"></a>            <span class="at">space =</span> <span class="st">"free"</span>)<span class="sc">+</span></span>
-<span id="cb97-16"><a href="#cb97-16" aria-hidden="true" tabindex="-1"></a>  </span>
-<span id="cb97-17"><a href="#cb97-17" aria-hidden="true" tabindex="-1"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_fill_manual</span>(<span class="at">breaks =</span> <span class="fu">c</span>(<span class="st">"k6"</span>, <span class="st">"k7"</span>, <span class="st">"k1"</span>, <span class="st">"k4"</span>, <span class="st">"k5"</span>, <span class="st">"k3"</span>, <span class="st">"k2"</span>),</span>
-<span id="cb97-18"><a href="#cb97-18" aria-hidden="true" tabindex="-1"></a>                    <span class="at">values =</span> <span class="fu">c</span>(<span class="st">"#2B284B"</span>, <span class="st">"#FFE6AD"</span>, <span class="st">"#30A9E1"</span>, <span class="st">"#056EB5"</span>, <span class="st">"#2BA06A"</span>, <span class="st">"#EC5D25"</span>, <span class="st">"#A41252"</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb97-14"><a href="#cb97-14" aria-hidden="true" tabindex="-1"></a>            <span class="at">scales =</span> <span class="st">"free_y"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><a href="index_files/figure-html/unnamed-chunk-90-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-50"><img src="index_files/figure-html/unnamed-chunk-90-1.png" class="img-fluid figure-img" width="480"></a></p>
+<p><a href="index_files/figure-html/unnamed-chunk-94-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-53"><img src="index_files/figure-html/unnamed-chunk-94-1.png" class="img-fluid figure-img" width="480"></a></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Ok so this looks a bit odd because all of the populations have the same height even though some populations have more individuals than others.</p>
+<ul class="task-list">
+<li><label><input type="checkbox">Now let’s implement these ideas in R: So we need to tell R that is ok for our y-axis populations to take up different amounts of space and to have different values for the y-axis. We can allow for this using <code>scale = "free_y"</code> to let the y axis vary and <code>space = "free"</code> in the <code>facet_col</code> function to show in a relative manner how many samples are in each population based on the height.</label></li>
+</ul>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb98"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb98-1"><a href="#cb98-1" aria-hidden="true" tabindex="-1"></a>ancestry_long <span class="sc">%&gt;%</span> </span>
+<span id="cb98-2"><a href="#cb98-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">y=</span>id,</span>
+<span id="cb98-3"><a href="#cb98-3" aria-hidden="true" tabindex="-1"></a>             <span class="at">x=</span>prop,</span>
+<span id="cb98-4"><a href="#cb98-4" aria-hidden="true" tabindex="-1"></a>             <span class="at">fill =</span> <span class="fu">factor</span>(which_k))) <span class="sc">+</span></span>
+<span id="cb98-5"><a href="#cb98-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_bar</span>(<span class="at">stat =</span> <span class="st">"identity"</span>, <span class="at">width =</span> <span class="dv">1</span>) <span class="sc">+</span> </span>
+<span id="cb98-6"><a href="#cb98-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">axis.text.y =</span> <span class="fu">element_blank</span>(),</span>
+<span id="cb98-7"><a href="#cb98-7" aria-hidden="true" tabindex="-1"></a>        <span class="at">legend.position =</span> <span class="st">"none"</span>,</span>
+<span id="cb98-8"><a href="#cb98-8" aria-hidden="true" tabindex="-1"></a>        <span class="at">axis.ticks =</span> <span class="fu">element_blank</span>(),</span>
+<span id="cb98-9"><a href="#cb98-9" aria-hidden="true" tabindex="-1"></a>        <span class="at">strip.text.y.left =</span> <span class="fu">element_text</span>(<span class="at">angle =</span> <span class="dv">0</span>),</span>
+<span id="cb98-10"><a href="#cb98-10" aria-hidden="true" tabindex="-1"></a>        <span class="at">strip.background =</span> <span class="fu">element_blank</span>()) <span class="sc">+</span></span>
+<span id="cb98-11"><a href="#cb98-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ylab</span>(<span class="st">""</span>) <span class="sc">+</span></span>
+<span id="cb98-12"><a href="#cb98-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_col</span>(<span class="sc">~</span>pop, </span>
+<span id="cb98-13"><a href="#cb98-13" aria-hidden="true" tabindex="-1"></a>             <span class="at">strip.position =</span> <span class="st">"left"</span>,</span>
+<span id="cb98-14"><a href="#cb98-14" aria-hidden="true" tabindex="-1"></a>            <span class="at">scales =</span> <span class="st">"free_y"</span>,</span>
+<span id="cb98-15"><a href="#cb98-15" aria-hidden="true" tabindex="-1"></a>            <span class="at">space =</span> <span class="st">"free"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><a href="index_files/figure-html/unnamed-chunk-95-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-54"><img src="index_files/figure-html/unnamed-chunk-95-1.png" class="img-fluid figure-img" width="480"></a></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Now let’s take a look at the figure we are trying to replicate again.</p>
+<p><img src="resources/images/nat_com_fig.png" alt="Nat Comm image to replicate"></p>
+<p>Looks like the major thing left now is the color. We can adjust it and make it match by using something called hex codes. These are very specific codes for colors. We can use the <code>scale_fill_manual</code> function to color each of our clusters with the colors used in the original plot. We already figured out what these were, but you can check them using websites like https://imagecolorpicker.com/ to identify the original color hex codes.</p>
+<ul class="task-list">
+<li><label><input type="checkbox">Now let’s implement these ideas in R: We have also figured out which k matches which color by trying this out a bit, but here we add this to our plot code.</label></li>
+</ul>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb99"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb99-1"><a href="#cb99-1" aria-hidden="true" tabindex="-1"></a>ancestry_long <span class="sc">%&gt;%</span> </span>
+<span id="cb99-2"><a href="#cb99-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">y=</span>id,</span>
+<span id="cb99-3"><a href="#cb99-3" aria-hidden="true" tabindex="-1"></a>             <span class="at">x=</span>prop,</span>
+<span id="cb99-4"><a href="#cb99-4" aria-hidden="true" tabindex="-1"></a>             <span class="at">fill =</span> <span class="fu">factor</span>(which_k))) <span class="sc">+</span></span>
+<span id="cb99-5"><a href="#cb99-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_bar</span>(<span class="at">stat =</span> <span class="st">"identity"</span>, <span class="at">width =</span> <span class="dv">1</span>) <span class="sc">+</span> </span>
+<span id="cb99-6"><a href="#cb99-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">axis.text.y =</span> <span class="fu">element_blank</span>(),</span>
+<span id="cb99-7"><a href="#cb99-7" aria-hidden="true" tabindex="-1"></a>        <span class="at">legend.position =</span> <span class="st">"none"</span>,</span>
+<span id="cb99-8"><a href="#cb99-8" aria-hidden="true" tabindex="-1"></a>        <span class="at">axis.ticks =</span> <span class="fu">element_blank</span>(),</span>
+<span id="cb99-9"><a href="#cb99-9" aria-hidden="true" tabindex="-1"></a>        <span class="at">strip.text.y.left =</span> <span class="fu">element_text</span>(<span class="at">angle =</span> <span class="dv">0</span>),</span>
+<span id="cb99-10"><a href="#cb99-10" aria-hidden="true" tabindex="-1"></a>        <span class="at">strip.background =</span> <span class="fu">element_blank</span>()) <span class="sc">+</span></span>
+<span id="cb99-11"><a href="#cb99-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ylab</span>(<span class="st">""</span>) <span class="sc">+</span></span>
+<span id="cb99-12"><a href="#cb99-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_col</span>(<span class="sc">~</span>pop, </span>
+<span id="cb99-13"><a href="#cb99-13" aria-hidden="true" tabindex="-1"></a>             <span class="at">strip.position =</span> <span class="st">"left"</span>,</span>
+<span id="cb99-14"><a href="#cb99-14" aria-hidden="true" tabindex="-1"></a>            <span class="at">scales =</span> <span class="st">"free_y"</span>,</span>
+<span id="cb99-15"><a href="#cb99-15" aria-hidden="true" tabindex="-1"></a>            <span class="at">space =</span> <span class="st">"free"</span>)<span class="sc">+</span></span>
+<span id="cb99-16"><a href="#cb99-16" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb99-17"><a href="#cb99-17" aria-hidden="true" tabindex="-1"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_fill_manual</span>(<span class="at">breaks =</span> <span class="fu">c</span>(<span class="st">"k6"</span>, <span class="st">"k7"</span>, <span class="st">"k1"</span>, <span class="st">"k4"</span>, <span class="st">"k5"</span>, <span class="st">"k3"</span>, <span class="st">"k2"</span>),</span>
+<span id="cb99-18"><a href="#cb99-18" aria-hidden="true" tabindex="-1"></a>                    <span class="at">values =</span> <span class="fu">c</span>(<span class="st">"#2B284B"</span>, <span class="st">"#FFE6AD"</span>, <span class="st">"#30A9E1"</span>, <span class="st">"#056EB5"</span>, <span class="st">"#2BA06A"</span>, <span class="st">"#EC5D25"</span>, <span class="st">"#A41252"</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><a href="index_files/figure-html/unnamed-chunk-96-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-55"><img src="index_files/figure-html/unnamed-chunk-96-1.png" class="img-fluid figure-img" width="480"></a></p>
 </figure>
 </div>
 </div>
@@ -4582,29 +4695,29 @@ Steps for solution
 Solution
 </summary>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb98"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb98-1"><a href="#cb98-1" aria-hidden="true" tabindex="-1"></a>ancestry_long <span class="sc">%&gt;%</span> </span>
-<span id="cb98-2"><a href="#cb98-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">y=</span>id,</span>
-<span id="cb98-3"><a href="#cb98-3" aria-hidden="true" tabindex="-1"></a>             <span class="at">x=</span>prop,</span>
-<span id="cb98-4"><a href="#cb98-4" aria-hidden="true" tabindex="-1"></a>             <span class="at">fill =</span> <span class="fu">factor</span>(which_k), </span>
-<span id="cb98-5"><a href="#cb98-5" aria-hidden="true" tabindex="-1"></a>             <span class="at">group =</span> pop)) <span class="sc">+</span></span>
-<span id="cb98-6"><a href="#cb98-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_bar</span>(<span class="at">stat =</span> <span class="st">"identity"</span>, <span class="at">width =</span> <span class="dv">1</span>) <span class="sc">+</span> </span>
-<span id="cb98-7"><a href="#cb98-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">axis.text.y =</span> <span class="fu">element_blank</span>(),</span>
-<span id="cb98-8"><a href="#cb98-8" aria-hidden="true" tabindex="-1"></a>        <span class="at">legend.position =</span> <span class="st">"none"</span>,</span>
-<span id="cb98-9"><a href="#cb98-9" aria-hidden="true" tabindex="-1"></a>        <span class="at">axis.ticks =</span> <span class="fu">element_blank</span>(),</span>
-<span id="cb98-10"><a href="#cb98-10" aria-hidden="true" tabindex="-1"></a>        <span class="at">strip.text.y.left =</span> <span class="fu">element_text</span>(<span class="at">angle =</span> <span class="dv">0</span>),</span>
-<span id="cb98-11"><a href="#cb98-11" aria-hidden="true" tabindex="-1"></a>        <span class="at">strip.background =</span> <span class="fu">element_blank</span>()) <span class="sc">+</span></span>
-<span id="cb98-12"><a href="#cb98-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ylab</span>(<span class="st">""</span>) <span class="sc">+</span></span>
-<span id="cb98-13"><a href="#cb98-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_col</span>(<span class="sc">~</span>pop, </span>
-<span id="cb98-14"><a href="#cb98-14" aria-hidden="true" tabindex="-1"></a>             <span class="at">strip.position =</span> <span class="st">"left"</span>,</span>
-<span id="cb98-15"><a href="#cb98-15" aria-hidden="true" tabindex="-1"></a>            <span class="at">scales =</span> <span class="st">"free_y"</span>,</span>
-<span id="cb98-16"><a href="#cb98-16" aria-hidden="true" tabindex="-1"></a>            <span class="at">space =</span> <span class="st">"free"</span>)<span class="sc">+</span></span>
-<span id="cb98-17"><a href="#cb98-17" aria-hidden="true" tabindex="-1"></a>  </span>
-<span id="cb98-18"><a href="#cb98-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_manual</span>(<span class="at">breaks =</span> <span class="fu">c</span>(<span class="st">"k6"</span>, <span class="st">"k7"</span>, <span class="st">"k1"</span>, <span class="st">"k4"</span>, <span class="st">"k5"</span>, <span class="st">"k3"</span>, <span class="st">"k2"</span>),</span>
-<span id="cb98-19"><a href="#cb98-19" aria-hidden="true" tabindex="-1"></a>                    <span class="at">values =</span> <span class="fu">c</span>(<span class="st">"#2B284B"</span>, <span class="st">"#FFE6AD"</span>, <span class="st">"#30A9E1"</span>, <span class="st">"#056EB5"</span>, <span class="st">"#2BA06A"</span>, <span class="st">"#EC5D25"</span>, <span class="st">"#A41252"</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb100"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb100-1"><a href="#cb100-1" aria-hidden="true" tabindex="-1"></a>ancestry_long <span class="sc">%&gt;%</span> </span>
+<span id="cb100-2"><a href="#cb100-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">y=</span>id,</span>
+<span id="cb100-3"><a href="#cb100-3" aria-hidden="true" tabindex="-1"></a>             <span class="at">x=</span>prop,</span>
+<span id="cb100-4"><a href="#cb100-4" aria-hidden="true" tabindex="-1"></a>             <span class="at">fill =</span> <span class="fu">factor</span>(which_k), </span>
+<span id="cb100-5"><a href="#cb100-5" aria-hidden="true" tabindex="-1"></a>             <span class="at">group =</span> pop)) <span class="sc">+</span></span>
+<span id="cb100-6"><a href="#cb100-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_bar</span>(<span class="at">stat =</span> <span class="st">"identity"</span>, <span class="at">width =</span> <span class="dv">1</span>) <span class="sc">+</span> </span>
+<span id="cb100-7"><a href="#cb100-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">axis.text.y =</span> <span class="fu">element_blank</span>(),</span>
+<span id="cb100-8"><a href="#cb100-8" aria-hidden="true" tabindex="-1"></a>        <span class="at">legend.position =</span> <span class="st">"none"</span>,</span>
+<span id="cb100-9"><a href="#cb100-9" aria-hidden="true" tabindex="-1"></a>        <span class="at">axis.ticks =</span> <span class="fu">element_blank</span>(),</span>
+<span id="cb100-10"><a href="#cb100-10" aria-hidden="true" tabindex="-1"></a>        <span class="at">strip.text.y.left =</span> <span class="fu">element_text</span>(<span class="at">angle =</span> <span class="dv">0</span>),</span>
+<span id="cb100-11"><a href="#cb100-11" aria-hidden="true" tabindex="-1"></a>        <span class="at">strip.background =</span> <span class="fu">element_blank</span>()) <span class="sc">+</span></span>
+<span id="cb100-12"><a href="#cb100-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ylab</span>(<span class="st">""</span>) <span class="sc">+</span></span>
+<span id="cb100-13"><a href="#cb100-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_col</span>(<span class="sc">~</span>pop, </span>
+<span id="cb100-14"><a href="#cb100-14" aria-hidden="true" tabindex="-1"></a>             <span class="at">strip.position =</span> <span class="st">"left"</span>,</span>
+<span id="cb100-15"><a href="#cb100-15" aria-hidden="true" tabindex="-1"></a>            <span class="at">scales =</span> <span class="st">"free_y"</span>,</span>
+<span id="cb100-16"><a href="#cb100-16" aria-hidden="true" tabindex="-1"></a>            <span class="at">space =</span> <span class="st">"free"</span>)<span class="sc">+</span></span>
+<span id="cb100-17"><a href="#cb100-17" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb100-18"><a href="#cb100-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_manual</span>(<span class="at">breaks =</span> <span class="fu">c</span>(<span class="st">"k6"</span>, <span class="st">"k7"</span>, <span class="st">"k1"</span>, <span class="st">"k4"</span>, <span class="st">"k5"</span>, <span class="st">"k3"</span>, <span class="st">"k2"</span>),</span>
+<span id="cb100-19"><a href="#cb100-19" aria-hidden="true" tabindex="-1"></a>                    <span class="at">values =</span> <span class="fu">c</span>(<span class="st">"#2B284B"</span>, <span class="st">"#FFE6AD"</span>, <span class="st">"#30A9E1"</span>, <span class="st">"#056EB5"</span>, <span class="st">"#2BA06A"</span>, <span class="st">"#EC5D25"</span>, <span class="st">"#A41252"</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><a href="index_files/figure-html/unnamed-chunk-91-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-51"><img src="index_files/figure-html/unnamed-chunk-91-1.png" class="img-fluid figure-img" width="480"></a></p>
+<p><a href="index_files/figure-html/unnamed-chunk-97-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-56"><img src="index_files/figure-html/unnamed-chunk-97-1.png" class="img-fluid figure-img" width="480"></a></p>
 </figure>
 </div>
 </div>
@@ -4620,31 +4733,31 @@ We took this a step further to add the majority cluster column for the geographi
 <li><label><input type="checkbox">Now let’s implement these ideas in R: First let’s save our original plot to an object so we can refer to it and add our new plot to it. Let’s call it <code>plot1</code>.</label></li>
 </ul>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb99"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb99-1"><a href="#cb99-1" aria-hidden="true" tabindex="-1"></a>plot1 <span class="ot">&lt;-</span> ancestry_long <span class="sc">%&gt;%</span> </span>
-<span id="cb99-2"><a href="#cb99-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">y=</span>id,</span>
-<span id="cb99-3"><a href="#cb99-3" aria-hidden="true" tabindex="-1"></a>             <span class="at">x=</span>prop,</span>
-<span id="cb99-4"><a href="#cb99-4" aria-hidden="true" tabindex="-1"></a>             <span class="at">fill =</span> <span class="fu">factor</span>(which_k),</span>
-<span id="cb99-5"><a href="#cb99-5" aria-hidden="true" tabindex="-1"></a>             <span class="at">group =</span> pop)) <span class="sc">+</span></span>
-<span id="cb99-6"><a href="#cb99-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_bar</span>(<span class="at">stat =</span> <span class="st">"identity"</span>, <span class="at">width =</span> <span class="dv">1</span>) <span class="sc">+</span> </span>
-<span id="cb99-7"><a href="#cb99-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">axis.text.y =</span> <span class="fu">element_blank</span>(),</span>
-<span id="cb99-8"><a href="#cb99-8" aria-hidden="true" tabindex="-1"></a>        <span class="at">legend.position =</span> <span class="st">"none"</span>,</span>
-<span id="cb99-9"><a href="#cb99-9" aria-hidden="true" tabindex="-1"></a>        <span class="at">axis.ticks =</span> <span class="fu">element_blank</span>(),</span>
-<span id="cb99-10"><a href="#cb99-10" aria-hidden="true" tabindex="-1"></a>        <span class="at">strip.text.y.left =</span> <span class="fu">element_text</span>(<span class="at">angle =</span> <span class="dv">0</span>),</span>
-<span id="cb99-11"><a href="#cb99-11" aria-hidden="true" tabindex="-1"></a>        <span class="at">strip.background =</span> <span class="fu">element_blank</span>()) <span class="sc">+</span></span>
-<span id="cb99-12"><a href="#cb99-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ylab</span>(<span class="st">""</span>) <span class="sc">+</span></span>
-<span id="cb99-13"><a href="#cb99-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_col</span>(<span class="sc">~</span>pop, </span>
-<span id="cb99-14"><a href="#cb99-14" aria-hidden="true" tabindex="-1"></a>             <span class="at">strip.position =</span> <span class="st">"left"</span>,</span>
-<span id="cb99-15"><a href="#cb99-15" aria-hidden="true" tabindex="-1"></a>            <span class="at">scales =</span> <span class="st">"free_y"</span>,</span>
-<span id="cb99-16"><a href="#cb99-16" aria-hidden="true" tabindex="-1"></a>            <span class="at">space =</span> <span class="st">"free"</span>)<span class="sc">+</span></span>
-<span id="cb99-17"><a href="#cb99-17" aria-hidden="true" tabindex="-1"></a>  </span>
-<span id="cb99-18"><a href="#cb99-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_manual</span>(<span class="at">breaks =</span> <span class="fu">c</span>(<span class="st">"k6"</span>, <span class="st">"k7"</span>, <span class="st">"k1"</span>, <span class="st">"k4"</span>, <span class="st">"k5"</span>, <span class="st">"k3"</span>, <span class="st">"k2"</span>),</span>
-<span id="cb99-19"><a href="#cb99-19" aria-hidden="true" tabindex="-1"></a>                    <span class="at">values =</span> <span class="fu">c</span>(<span class="st">"#2B284B"</span>, <span class="st">"#FFE6AD"</span>, <span class="st">"#30A9E1"</span>, <span class="st">"#056EB5"</span>, <span class="st">"#2BA06A"</span>, <span class="st">"#EC5D25"</span>, <span class="st">"#A41252"</span>))</span>
-<span id="cb99-20"><a href="#cb99-20" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb99-21"><a href="#cb99-21" aria-hidden="true" tabindex="-1"></a>plot1</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb101"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb101-1"><a href="#cb101-1" aria-hidden="true" tabindex="-1"></a>plot1 <span class="ot">&lt;-</span> ancestry_long <span class="sc">%&gt;%</span> </span>
+<span id="cb101-2"><a href="#cb101-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">y=</span>id,</span>
+<span id="cb101-3"><a href="#cb101-3" aria-hidden="true" tabindex="-1"></a>             <span class="at">x=</span>prop,</span>
+<span id="cb101-4"><a href="#cb101-4" aria-hidden="true" tabindex="-1"></a>             <span class="at">fill =</span> <span class="fu">factor</span>(which_k),</span>
+<span id="cb101-5"><a href="#cb101-5" aria-hidden="true" tabindex="-1"></a>             <span class="at">group =</span> pop)) <span class="sc">+</span></span>
+<span id="cb101-6"><a href="#cb101-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_bar</span>(<span class="at">stat =</span> <span class="st">"identity"</span>, <span class="at">width =</span> <span class="dv">1</span>) <span class="sc">+</span> </span>
+<span id="cb101-7"><a href="#cb101-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">axis.text.y =</span> <span class="fu">element_blank</span>(),</span>
+<span id="cb101-8"><a href="#cb101-8" aria-hidden="true" tabindex="-1"></a>        <span class="at">legend.position =</span> <span class="st">"none"</span>,</span>
+<span id="cb101-9"><a href="#cb101-9" aria-hidden="true" tabindex="-1"></a>        <span class="at">axis.ticks =</span> <span class="fu">element_blank</span>(),</span>
+<span id="cb101-10"><a href="#cb101-10" aria-hidden="true" tabindex="-1"></a>        <span class="at">strip.text.y.left =</span> <span class="fu">element_text</span>(<span class="at">angle =</span> <span class="dv">0</span>),</span>
+<span id="cb101-11"><a href="#cb101-11" aria-hidden="true" tabindex="-1"></a>        <span class="at">strip.background =</span> <span class="fu">element_blank</span>()) <span class="sc">+</span></span>
+<span id="cb101-12"><a href="#cb101-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ylab</span>(<span class="st">""</span>) <span class="sc">+</span></span>
+<span id="cb101-13"><a href="#cb101-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_col</span>(<span class="sc">~</span>pop, </span>
+<span id="cb101-14"><a href="#cb101-14" aria-hidden="true" tabindex="-1"></a>             <span class="at">strip.position =</span> <span class="st">"left"</span>,</span>
+<span id="cb101-15"><a href="#cb101-15" aria-hidden="true" tabindex="-1"></a>            <span class="at">scales =</span> <span class="st">"free_y"</span>,</span>
+<span id="cb101-16"><a href="#cb101-16" aria-hidden="true" tabindex="-1"></a>            <span class="at">space =</span> <span class="st">"free"</span>)<span class="sc">+</span></span>
+<span id="cb101-17"><a href="#cb101-17" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb101-18"><a href="#cb101-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_manual</span>(<span class="at">breaks =</span> <span class="fu">c</span>(<span class="st">"k6"</span>, <span class="st">"k7"</span>, <span class="st">"k1"</span>, <span class="st">"k4"</span>, <span class="st">"k5"</span>, <span class="st">"k3"</span>, <span class="st">"k2"</span>),</span>
+<span id="cb101-19"><a href="#cb101-19" aria-hidden="true" tabindex="-1"></a>                    <span class="at">values =</span> <span class="fu">c</span>(<span class="st">"#2B284B"</span>, <span class="st">"#FFE6AD"</span>, <span class="st">"#30A9E1"</span>, <span class="st">"#056EB5"</span>, <span class="st">"#2BA06A"</span>, <span class="st">"#EC5D25"</span>, <span class="st">"#A41252"</span>))</span>
+<span id="cb101-20"><a href="#cb101-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb101-21"><a href="#cb101-21" aria-hidden="true" tabindex="-1"></a>plot1</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><a href="index_files/figure-html/unnamed-chunk-92-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-52"><img src="index_files/figure-html/unnamed-chunk-92-1.png" class="img-fluid figure-img" width="672"></a></p>
+<p><a href="index_files/figure-html/unnamed-chunk-98-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-57"><img src="index_files/figure-html/unnamed-chunk-98-1.png" class="img-fluid figure-img" width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -4655,56 +4768,56 @@ We took this a step further to add the majority cluster column for the geographi
 <li><label><input type="checkbox">Now let’s implement these ideas in R:</label></li>
 </ul>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb100"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb100-1"><a href="#cb100-1" aria-hidden="true" tabindex="-1"></a>to_plot2 <span class="ot">&lt;-</span> dplyr<span class="sc">::</span><span class="fu">full_join</span>(ancestry_long, </span>
-<span id="cb100-2"><a href="#cb100-2" aria-hidden="true" tabindex="-1"></a>                      avg_props <span class="sc">%&gt;%</span> </span>
-<span id="cb100-3"><a href="#cb100-3" aria-hidden="true" tabindex="-1"></a>                        dplyr<span class="sc">::</span><span class="fu">select</span>(pop, max_k_for_pop),</span>
-<span id="cb100-4"><a href="#cb100-4" aria-hidden="true" tabindex="-1"></a>                      <span class="at">by =</span> <span class="st">"pop"</span></span>
-<span id="cb100-5"><a href="#cb100-5" aria-hidden="true" tabindex="-1"></a>                      )</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb102"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb102-1"><a href="#cb102-1" aria-hidden="true" tabindex="-1"></a>to_plot2 <span class="ot">&lt;-</span> dplyr<span class="sc">::</span><span class="fu">full_join</span>(ancestry_long, </span>
+<span id="cb102-2"><a href="#cb102-2" aria-hidden="true" tabindex="-1"></a>                      avg_props <span class="sc">%&gt;%</span> </span>
+<span id="cb102-3"><a href="#cb102-3" aria-hidden="true" tabindex="-1"></a>                        dplyr<span class="sc">::</span><span class="fu">select</span>(pop, max_k_for_pop),</span>
+<span id="cb102-4"><a href="#cb102-4" aria-hidden="true" tabindex="-1"></a>                      <span class="at">by =</span> <span class="st">"pop"</span></span>
+<span id="cb102-5"><a href="#cb102-5" aria-hidden="true" tabindex="-1"></a>                      )</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <p>To make this side plot, we will use a similar method as before, we want the same colors for example. Here we will fill this plot with the color that corresponds to the cluster that was typically the highest for the population.</p>
 <ul class="task-list">
 <li><label><input type="checkbox">Now let’s implement these ideas in R:</label></li>
 </ul>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb101"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb101-1"><a href="#cb101-1" aria-hidden="true" tabindex="-1"></a>plot2 <span class="ot">&lt;-</span> to_plot2 <span class="sc">%&gt;%</span> </span>
-<span id="cb101-2"><a href="#cb101-2" aria-hidden="true" tabindex="-1"></a>    <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> <span class="sc">-</span><span class="dv">1</span>,</span>
-<span id="cb101-3"><a href="#cb101-3" aria-hidden="true" tabindex="-1"></a>             <span class="at">y =</span> <span class="fu">row.names</span>(.),</span>
-<span id="cb101-4"><a href="#cb101-4" aria-hidden="true" tabindex="-1"></a>             <span class="at">fill =</span> max_k_for_pop)) <span class="sc">+</span></span>
-<span id="cb101-5"><a href="#cb101-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_col</span>(<span class="at">width=</span><span class="dv">1</span>) <span class="sc">+</span></span>
-<span id="cb101-6"><a href="#cb101-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_col</span>(<span class="sc">~</span>pop,</span>
-<span id="cb101-7"><a href="#cb101-7" aria-hidden="true" tabindex="-1"></a>            <span class="at">scales =</span> <span class="st">"free_y"</span>,</span>
-<span id="cb101-8"><a href="#cb101-8" aria-hidden="true" tabindex="-1"></a>            <span class="at">space =</span> <span class="st">"free"</span></span>
-<span id="cb101-9"><a href="#cb101-9" aria-hidden="true" tabindex="-1"></a>            ) <span class="sc">+</span></span>
-<span id="cb101-10"><a href="#cb101-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>() <span class="sc">+</span></span>
-<span id="cb101-11"><a href="#cb101-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">axis.text =</span> <span class="fu">element_blank</span>(),</span>
-<span id="cb101-12"><a href="#cb101-12" aria-hidden="true" tabindex="-1"></a>        <span class="at">axis.ticks =</span> <span class="fu">element_blank</span>(),</span>
-<span id="cb101-13"><a href="#cb101-13" aria-hidden="true" tabindex="-1"></a>        <span class="at">legend.position =</span> <span class="st">"none"</span>,</span>
-<span id="cb101-14"><a href="#cb101-14" aria-hidden="true" tabindex="-1"></a>        <span class="at">strip.background =</span> <span class="fu">element_blank</span>(),</span>
-<span id="cb101-15"><a href="#cb101-15" aria-hidden="true" tabindex="-1"></a>        <span class="at">strip.text.x =</span> <span class="fu">element_blank</span>()) <span class="sc">+</span></span>
-<span id="cb101-16"><a href="#cb101-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">xlab</span>(<span class="st">""</span>) <span class="sc">+</span></span>
-<span id="cb101-17"><a href="#cb101-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ylab</span>(<span class="st">""</span>) <span class="sc">+</span></span>
-<span id="cb101-18"><a href="#cb101-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">xlim</span>(<span class="fu">c</span>(<span class="sc">-</span><span class="dv">1</span>,<span class="dv">0</span>)) <span class="sc">+</span></span>
-<span id="cb101-19"><a href="#cb101-19" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_manual</span>(<span class="at">breaks =</span> <span class="fu">c</span>(<span class="st">"k6"</span>, <span class="st">"k7"</span>, <span class="st">"k1"</span>, <span class="st">"k4"</span>, <span class="st">"k5"</span>, <span class="st">"k3"</span>, <span class="st">"k2"</span>),</span>
-<span id="cb101-20"><a href="#cb101-20" aria-hidden="true" tabindex="-1"></a>                    <span class="at">values =</span> <span class="fu">c</span>(<span class="st">"#2B284B"</span>, <span class="st">"#FFE6AD"</span>, <span class="st">"#30A9E1"</span>, <span class="st">"#056EB5"</span>, <span class="st">"#2BA06A"</span>, <span class="st">"#EC5D25"</span>, <span class="st">"#A41252"</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb103"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb103-1"><a href="#cb103-1" aria-hidden="true" tabindex="-1"></a>plot2 <span class="ot">&lt;-</span> to_plot2 <span class="sc">%&gt;%</span> </span>
+<span id="cb103-2"><a href="#cb103-2" aria-hidden="true" tabindex="-1"></a>    <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> <span class="sc">-</span><span class="dv">1</span>,</span>
+<span id="cb103-3"><a href="#cb103-3" aria-hidden="true" tabindex="-1"></a>             <span class="at">y =</span> <span class="fu">row.names</span>(.),</span>
+<span id="cb103-4"><a href="#cb103-4" aria-hidden="true" tabindex="-1"></a>             <span class="at">fill =</span> max_k_for_pop)) <span class="sc">+</span></span>
+<span id="cb103-5"><a href="#cb103-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_col</span>(<span class="at">width=</span><span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb103-6"><a href="#cb103-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_col</span>(<span class="sc">~</span>pop,</span>
+<span id="cb103-7"><a href="#cb103-7" aria-hidden="true" tabindex="-1"></a>            <span class="at">scales =</span> <span class="st">"free_y"</span>,</span>
+<span id="cb103-8"><a href="#cb103-8" aria-hidden="true" tabindex="-1"></a>            <span class="at">space =</span> <span class="st">"free"</span></span>
+<span id="cb103-9"><a href="#cb103-9" aria-hidden="true" tabindex="-1"></a>            ) <span class="sc">+</span></span>
+<span id="cb103-10"><a href="#cb103-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>() <span class="sc">+</span></span>
+<span id="cb103-11"><a href="#cb103-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">axis.text =</span> <span class="fu">element_blank</span>(),</span>
+<span id="cb103-12"><a href="#cb103-12" aria-hidden="true" tabindex="-1"></a>        <span class="at">axis.ticks =</span> <span class="fu">element_blank</span>(),</span>
+<span id="cb103-13"><a href="#cb103-13" aria-hidden="true" tabindex="-1"></a>        <span class="at">legend.position =</span> <span class="st">"none"</span>,</span>
+<span id="cb103-14"><a href="#cb103-14" aria-hidden="true" tabindex="-1"></a>        <span class="at">strip.background =</span> <span class="fu">element_blank</span>(),</span>
+<span id="cb103-15"><a href="#cb103-15" aria-hidden="true" tabindex="-1"></a>        <span class="at">strip.text.x =</span> <span class="fu">element_blank</span>()) <span class="sc">+</span></span>
+<span id="cb103-16"><a href="#cb103-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">xlab</span>(<span class="st">""</span>) <span class="sc">+</span></span>
+<span id="cb103-17"><a href="#cb103-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ylab</span>(<span class="st">""</span>) <span class="sc">+</span></span>
+<span id="cb103-18"><a href="#cb103-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">xlim</span>(<span class="fu">c</span>(<span class="sc">-</span><span class="dv">1</span>,<span class="dv">0</span>)) <span class="sc">+</span></span>
+<span id="cb103-19"><a href="#cb103-19" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_manual</span>(<span class="at">breaks =</span> <span class="fu">c</span>(<span class="st">"k6"</span>, <span class="st">"k7"</span>, <span class="st">"k1"</span>, <span class="st">"k4"</span>, <span class="st">"k5"</span>, <span class="st">"k3"</span>, <span class="st">"k2"</span>),</span>
+<span id="cb103-20"><a href="#cb103-20" aria-hidden="true" tabindex="-1"></a>                    <span class="at">values =</span> <span class="fu">c</span>(<span class="st">"#2B284B"</span>, <span class="st">"#FFE6AD"</span>, <span class="st">"#30A9E1"</span>, <span class="st">"#056EB5"</span>, <span class="st">"#2BA06A"</span>, <span class="st">"#EC5D25"</span>, <span class="st">"#A41252"</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <ul class="task-list">
 <li><label><input type="checkbox">Now let’s put our plots together. We can do so using the <code>patchwork</code> package. This allows us to combine plots with the plus sign. We can also specify how much width each should take up with the <code>plot_layout</code> function.</label></li>
 </ul>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb102"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb102-1"><a href="#cb102-1" aria-hidden="true" tabindex="-1"></a>plot1 <span class="sc">+</span> plot2 <span class="sc">+</span></span>
-<span id="cb102-2"><a href="#cb102-2" aria-hidden="true" tabindex="-1"></a>  patchwork<span class="sc">::</span><span class="fu">plot_layout</span>(<span class="at">widths =</span> <span class="fu">c</span>(<span class="dv">5</span>,<span class="fl">0.5</span>), <span class="at">heights=</span><span class="fu">c</span>(<span class="dv">12</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb104"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb104-1"><a href="#cb104-1" aria-hidden="true" tabindex="-1"></a>plot1 <span class="sc">+</span> plot2 <span class="sc">+</span></span>
+<span id="cb104-2"><a href="#cb104-2" aria-hidden="true" tabindex="-1"></a>  patchwork<span class="sc">::</span><span class="fu">plot_layout</span>(<span class="at">widths =</span> <span class="fu">c</span>(<span class="dv">5</span>,<span class="fl">0.5</span>), <span class="at">heights=</span><span class="fu">c</span>(<span class="dv">12</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><a href="index_files/figure-html/unnamed-chunk-95-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-53"><img src="index_files/figure-html/unnamed-chunk-95-1.png" class="img-fluid figure-img" width="528"></a></p>
+<p><a href="index_files/figure-html/unnamed-chunk-101-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-58"><img src="index_files/figure-html/unnamed-chunk-101-1.png" class="img-fluid figure-img" width="528"></a></p>
 </figure>
 </div>
 </div>
-<div class="sourceCode cell-code" id="cb103"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb103-1"><a href="#cb103-1" aria-hidden="true" tabindex="-1"></a>plot1 </span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb105"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb105-1"><a href="#cb105-1" aria-hidden="true" tabindex="-1"></a>plot1 </span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><a href="index_files/figure-html/unnamed-chunk-95-2.png" class="lightbox" data-gallery="quarto-lightbox-gallery-54"><img src="index_files/figure-html/unnamed-chunk-95-2.png" class="img-fluid figure-img" width="528"></a></p>
+<p><a href="index_files/figure-html/unnamed-chunk-101-2.png" class="lightbox" data-gallery="quarto-lightbox-gallery-59"><img src="index_files/figure-html/unnamed-chunk-101-2.png" class="img-fluid figure-img" width="528"></a></p>
 </figure>
 </div>
 </div>
@@ -4999,8 +5112,8 @@ Yudell, Michael, Dorothy Roberts, Rob DeSalle, and Sarah Tishkoff. 2016. <span>�
 <div class="tab-content">
 <div id="tabset-22-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-22-1-tab">
 <div class="cell">
-<div class="sourceCode cell-code" id="cb104"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb104-1"><a href="#cb104-1" aria-hidden="true" tabindex="-1"></a><span class="fu">options</span>(<span class="at">width =</span> <span class="dv">120</span>)</span>
-<span id="cb104-2"><a href="#cb104-2" aria-hidden="true" tabindex="-1"></a>sessioninfo<span class="sc">::</span><span class="fu">session_info</span>()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb106"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb106-1"><a href="#cb106-1" aria-hidden="true" tabindex="-1"></a><span class="fu">options</span>(<span class="at">width =</span> <span class="dv">120</span>)</span>
+<span id="cb106-2"><a href="#cb106-2" aria-hidden="true" tabindex="-1"></a>sessioninfo<span class="sc">::</span><span class="fu">session_info</span>()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>─ Session info ───────────────────────────────────────────────────────────────────────────────────────────────────────
  setting  value
@@ -5578,7 +5691,7 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
   </div>
 </footer>
 <script>videojs(video_shortcode_videojs_video1);</script>
-<script>var lightboxQuarto = GLightbox({"selector":".lightbox","loop":false,"openEffect":"zoom","closeEffect":"zoom","descPosition":"bottom"});
+<script>var lightboxQuarto = GLightbox({"descPosition":"bottom","closeEffect":"zoom","selector":".lightbox","loop":false,"openEffect":"zoom"});
 (function() {
   let previousOnload = window.onload;
   window.onload = () => {
