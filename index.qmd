@@ -2926,7 +2926,7 @@ In this case study, we have learned about how defining ancestry groups using clu
 
 We also learned about the process of working with genetic data. We learned that although we can manually modify data in programs like Excel or Google Sheets, this can be error prone and doesn't allow us to show others how the data has changed overtime. Alternatively, functions can help us to make changes in a more automatic way that reduces accidental errors and we can more easily show what was done to the data. This is especially true when using options like R where we can write out each step of what we did. This can help others to reproduce and verify our work. This helps build trust in the scientific process. 
 
-This table helps to describe the differences between using software like Google Sheets instead of coding our data analyses using languages lke R:
+This table helps to describe the differences between using software like Google Sheets instead of coding our data analyses using languages such as R:
 
 |                             | Google Sheets                        | R                                                              |
 |-----------------------------|--------------------------------------|----------------------------------------------------------------|
