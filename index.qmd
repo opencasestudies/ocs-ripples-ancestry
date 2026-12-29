@@ -2551,18 +2551,33 @@ This formula utilizes the [XLOOKUP function](https://support.google.com/docs/ans
 
 - [ ] To figure out which cluster has the highest proportion of ancestry for each population, we look at which of the cluster columns has the maximum average value (for each row). One way to do this is to turn the data sideways so that all the cluster information for each population is in a single column, then we can find the maximum value. To do this we can use the `pivot_longer` function and tell R to pivot just the k columns. We can do this with `starts_with("k")` again.
 
+```{r}
+ancestry_props %>% 
+  group_by(pop) %>% 
+   summarize(across(starts_with("k"), mean)) %>% 
+   pivot_longer(starts_with("k"))
+```
 
- 
-
-Now we can see that this has turned our data sideways and for each population we have all the k1-7 proportion values listed together. The proportion values are now all listed in the value column and the name column lists what cluster they correspond to (these are the old column names).
-
-- [ ] We can now group by population pop column again and find the maximum value in the value column using the slice_max() function. Here we just add on to what we did before:
-
+Now we can see that this has turned our data sideways and for each population we have all the k1-7 proportion values listed together. The proportion values are now all listed in the value column and the name column lists what cluster they correspond to (these are the old column names).
+
+
+- [ ] We can now group by population pop column again and find the maximum value in the value column using the slice_max() function. Here we just add on to what we did before:
+
+```{r}
+ancestry_props %>% 
+  group_by(pop) %>% 
+   summarize(across(starts_with("k"), mean)) %>% 
+   pivot_longer(starts_with("k")) %>% 
+   group_by(pop) %>% 
+   slice_max(value) %>% 
+   print(n = 26)
+```
 
 Now we can see how the maximum k for each population compares with what we see in our plot. 
 
 <details> <summary> See another way of doing this without pivoting the data </summary>
 
+```{r}
 ancestry_props %>% 
   group_by(pop) %>% 
   summarize(across(starts_with("k"), mean)) %>%
