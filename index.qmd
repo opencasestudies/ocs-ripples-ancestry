@@ -2309,7 +2309,7 @@ xadmix::admix_barplot(ancestry_props,
 
 However, now they overlap. 
 
-If we read the documentation, we see that by adding `noclip = TRUE`, the function no longer returns a ggplot object and so we can't add any customizations to it if we're using that argument. Let's not use that argument and just try to adjust the population labels.
+If we [read the documentation](https://cran.r-project.org/web/packages/xadmix/refman/xadmix.html), we see that by adding `noclip = TRUE`, the function no longer returns a ggplot object and so we can't add any customizations to it if we're using that argument. Let's not use that argument and just try to adjust the population labels.
 
 ```{r}
 admix_barplot(ancestry_props, 
@@ -2505,7 +2505,9 @@ This formula uses the [QUERY function](https://support.google.com/docs/answer/30
 
 Here we will apply various functions to preform the analysis in R:
 
-- [ ] First, we want to group the individuals by their population and then within each group summarize the mean for each cluster / k column.
+- [ ] First, we want to group the individuals by their population and then, within each group, summarize the mean for each cluster / k column. To do this, we can ask R to think of our data by these groups. The `group_by` function can help subsequent functions to be applied based on these groups. 
+
+Next, we want to get the mean across all of the k columns. The names for each of these columns  starts with a k we can use one of the [tidyselect helper functions](https://tidyselect.r-lib.org/reference/language.html) to help us select all of these columns using the `starts_with` function. We have to specify that those functions start with the pattern of "k". Then the `across` functions helps us to apply the `mean` function using all of these columns that start with k.
 
 ```{r}
 ancestry_props %>% 
@@ -2514,7 +2516,7 @@ ancestry_props %>%
   print(n=26, width = Inf)
 ```
 
-- [ ] We can confirm that these averages sum to about 1 using the `rowSums` function:
+- [ ] We can confirm that these averages sum to about 1 using the `rowSums` function. This function sums all of the values from each column in a row. We can make a new column called `sumProps` using the `mutate` function and apply the `rowSums` function to the columns that start with the letter "k". In this case we need the `pick` function to tell the `rowSums` function to apply to all the columns starting with "k".  Here we can't use `across` again to do what we want, because we don't want to sum all the numbers in each column vertically, instead we want to sum the numbers across each column horizontally. We ultimately want one number per row instead of one number per column.
 
 ```{r}
 ancestry_props %>% 
@@ -2547,9 +2549,20 @@ This formula utilizes the [XLOOKUP function](https://support.google.com/docs/ans
 
 ### R
 
-- [ ] To figure out which cluster has the highest proportion of ancestry for each population, we look at which of the cluster columns has the maximum average value (for each row):
+- [ ] To figure out which cluster has the highest proportion of ancestry for each population, we look at which of the cluster columns has the maximum average value (for each row). One way to do this is to turn the data sideways so that all the cluster information for each population is in a single column, then we can find the maximum value. To do this we can use the `pivot_longer` function and tell R to pivot just the k columns. We can do this with `starts_with("k")` again.
 
-```{r}
+
+ 
+
+Now we can see that this has turned our data sideways and for each population we have all the k1-7 proportion values listed together. The proportion values are now all listed in the value column and the name column lists what cluster they correspond to (these are the old column names).
+
+- [ ] We can now group by population pop column again and find the maximum value in the value column using the slice_max() function. Here we just add on to what we did before:
+
+
+Now we can see how the maximum k for each population compares with what we see in our plot. 
+
+<details> <summary> See another way of doing this without pivoting the data </summary>
+
 ancestry_props %>% 
   group_by(pop) %>% 
   summarize(across(starts_with("k"), mean)) %>%
@@ -2572,7 +2585,7 @@ ancestry_props %>%
   print(n=26, width = Inf)
 ```
 
-- [ ] Putting it all together and storing the results in a variable:
+- [ ] Now we will put it all together and store the results in an object called `avg_props`. This is commonly done in analyses so that a full set of instructions for a piece of an analysis can be run together:
 
 ```{r}
 avg_props <- ancestry_props %>% 
@@ -2586,7 +2599,7 @@ avg_props <- ancestry_props %>%
 avg_props %>% 
   print(n=nrow(avg_props), width = Inf)
 ```
- 
+ </details>
 :::
 
 ***
