@@ -869,13 +869,17 @@ This activity uses a greater variety of objects that share some commonalities, b
 
 ## Machine Learning application
 
-Clustering is a machine learning task where unlabeled data is grouped based on similarities. Often, high dimensional data with a lot of characteristics or features is clustered with machine learning algorithms to find hidden patterns in the data. Sometimes dimensionality reduction will be used prior to or after this task so the data is less complex or easier to visualize. A common example dataset to show clustering with machine learning is the [handwritten digits dataset: "MNIST"](https://en.wikipedia.org/wiki/MNIST_database) (this dataset does include labels, but they're not used in training an algorithm).
+Clustering is a machine learning task where unlabeled data is grouped based on similarities. Often, high dimensional data with a lot of characteristics or features is clustered with machine learning algorithms to find hidden patterns in the data. Sometimes dimensionality reduction will be used prior to or after this task so the data is less complex or easier to visualize. A common example dataset to show clustering with machine learning is the [handwritten digits dataset: "MNIST"](https://en.wikipedia.org/wiki/MNIST_database) (this dataset does include labels, but they're not used in training a clustering model).
   
 Classification is another machine learning task that shares similarities with clustering, however it uses labeled data to first learn the patterns and then classifies new data into the groups based off of what it learned. A common example dataset to show classification with machine learning is the [fashion-MNIST dataset](https://en.wikipedia.org/wiki/Fashion-MNIST) with different images of clothing.
 
-<details><summary>Video showing the use of MNIST for clustering</summary>
+<details><summary> Additional MNIST resources</summary>
 
-{{< video https://archive.ics.uci.edu/dataset/683/mnist+database+of+handwritten+digits >}}
+Dataset description: [https://archive.ics.uci.edu/dataset/683/mnist+database+of+handwritten+digits](https://archive.ics.uci.edu/dataset/683/mnist+database+of+handwritten+digits)
+
+Video showing the use of MNIST for clustering: 
+
+{{< video https://www.youtube.com/watch?v=SrT6QkQUH4Q >}}
 
 </details>
 
