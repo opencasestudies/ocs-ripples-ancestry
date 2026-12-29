@@ -1861,7 +1861,7 @@ Here are some suggested tasks or thought prompts to for independent learners or 
 - Coding practice: Learners could attempt to find the exact number of samples from each population in the commentary data. This could be done in Google Sheets or R.
 - Coding concepts: Think of another case where using code/programming instead of software like Excel or Google Sheets could be helpful in reducing monotonous, manual tasks? How could this help allow others to see what was done with the data? 
 - Statistical concepts: Think about some other cases in our world where something is unevenly sampled.
-- Biological concepts: How might uneven sampling impact biomedical or public health research to better understand the impact of disease and evironmental exposures? Would there be situations where a specific population should be focused on?
+- Biological concepts: How might uneven sampling impact biomedical or public health research to better understand the impact of disease and environmental exposures? Would there be situations where a specific population should be focused on?
 
 
 
