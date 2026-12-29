@@ -119,6 +119,7 @@ repo
 representativeness
 reproducibility
 Reproducibility
+Reviewable
 Rmd
 RStudio
 Rwandese
