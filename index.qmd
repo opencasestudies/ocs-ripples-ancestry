@@ -2357,7 +2357,7 @@ Now the labels are angled, but (mostly) visible and readable.
 Some of the labels, particularly those associated with populations with fewer individuals/narrower facets, are still somewhat cutoff. However, this is a plot sizing issue. If you're using RStudio, drag the side border of the plot pane to expand the preview. Alternatively, use the "Export" > "Copy to Clipboard..." option from the plot pane. In the pop-up window that opens, you can drag the bottom right corner to resize the plot, and it will update the plot's heighth and width. You can use these numbers together with [`ggsave`](https://ggplot2.tidyverse.org/reference/ggsave.html) to ensure you have a copy of the plot correctly sized with visible labels For example:
 
 ```{r}
-ggsave(here("img", "xadmix_ancestry.png"), width = 1046, height = 639)
+ggsave(here("img", "xadmix_ancestry.png"), width = 1046, height = 639, units = "px")
 ```
 
 :::
