@@ -2945,7 +2945,7 @@ ottrpal::include_slide("https://docs.google.com/presentation/d/18W_gsu21yp4Fl2BV
 
 In this [paper samples were taken more evenly](https://www.nature.com/articles/s41586-024-07708-2) across the globe, you can see that [their plot in 1D](https://www.nature.com/articles/s41586-024-07708-2/figures/1) (which is basically the same as our plot but rotated) shows something in between the two plots we discussed (for the original paper figure and the commentary figure. We still see more than one population in Africa.
 
-For comparison, the original paper had 938 samples, the commentary had 1918 (before removing some samples that didn't work out), and this paper has 731 samples with 27–30 individuals per population (out of 26 populations). It would be really interesting to look at how many samples there were for each population in the previous studies. We can get a sense based on the relative heights of the populations included in the plots below.
+For comparison, the original paper had 938 samples, the commentary had 1918 (before removing 5 samples that didn't work out), and this paper has 731 samples with 27–30 individuals per population (out of 26 populations). It would be really interesting to look at how many samples there were for each population in the previous studies. We can get a sense based on the relative heights of the populations included in the plots below.
 
 Here is the image from the original paper with 13.5 % of samples from Africa, you can see based on the height many samples were from East Asia:
 
