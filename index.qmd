@@ -1822,7 +1822,28 @@ ottrpal::include_slide("https://docs.google.com/presentation/d/18W_gsu21yp4Fl2BV
 
 In this [paper samples were taken more evenly](https://www.nature.com/articles/s41586-024-07708-2) across the globe, you can see that [their plot in 1D](https://www.nature.com/articles/s41586-024-07708-2/figures/1) (which is basically the same as our plot but rotated) shows something in between the two plots we discussed (for the original paper figure and the commentary figure. We still see more than one population in Africa.
 
-For comparison, the original paper had 938 samples, the commentary had 1918 (before removing some samples that didn't work out), and this paper has 731 samples with 27–30 individuals per population. It would be really interesting to look at how many samples there were for each population in the previous studies. 
+For comparison, the original paper had 938 samples, the commentary had 1918 (before removing some samples that didn't work out), and this paper has 731 samples with 27–30 individuals per population (out of 26 populations). It would be really interesting to look at how many samples there were for each population in the previous studies. 
+
+Here is the image from the original paper with 13.5 % of samples from Africa, you can see based on the height many samples were from East Asia:
+
+```{r, fig.alt="image shows the clustering results from the original paper with sampling of 13.5% and a large amount of sampels from East Asia and the Middle East, the height of the sections from each region gives an indication of how many samples there were from each region, Africa appears as a distinct single population.", echo = FALSE, fig.align = "center"}
+ottrpal::include_slide("https://docs.google.com/presentation/d/1OYlZHwDiMN3RzrjIenmY0dd6a0UWb3N9p_rNK5NNBaE/edit?slide=id.p#slide=id.p")
+```
+
+
+Here is the image from the commentary with 85.5 % of samples from Africa, you can see from the heights of the sections that indeed most samples are from Africa:
+
+```{r, fig.alt="image shows the results with 85% of samples from Africa, Africa appears richly diverse with multiple population cluster colors that overlap with samples from europe, America, and parts of India.", echo = FALSE, fig.align = "center"}
+ottrpal::include_slide("https://docs.google.com/presentation/d/1OYlZHwDiMN3RzrjIenmY0dd6a0UWb3N9p_rNK5NNBaE/edit?slide=id.h1afc75b14facb263_0_1#slide=id.h1afc75b14facb263_0_1")
+```
+
+Here is the image with more even sampling and ~ 3-4% of samples from Africa (the figure has been rotated to match the others):
+
+```{r, fig.alt="image shows the rotated plot from the study with more even sampling. We can see that Africa individuals have a few different colors, more than the single color of the original study and less than the commentary study", echo = FALSE, fig.align = "center"}
+ottrpal::include_slide("https://docs.google.com/presentation/d/1OYlZHwDiMN3RzrjIenmY0dd6a0UWb3N9p_rNK5NNBaE/edit?slide=id.h1afc75b14facb263_0_7#slide=id.h1afc75b14facb263_0_7")
+```
+
+We can see that indeed the sections appear to be more evenly sized for the final image. 
 
 </details>
 
