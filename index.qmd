@@ -325,6 +325,8 @@ Ancestry
 
 :::: inner_block
 Ancestry is a personal understanding of one's genomic heritage - a statement about a person's relationship to other individuals in their genealogical history. Ancestry is often self-reported by an individual and is a personal concept focusing on the how or the process of their family history rather than a societal pattern [@Yudell2016].
+
+Ancestry is information about your genetic relationship to individuals from whom you are biologically descended (share genetic material that has been passed down) [@Mathieson_Scally2020]
 ::::
 :::::::
 ::::::::
@@ -405,7 +407,7 @@ Our main question(s)
 | Describe how genomic data shows what human variation looks like | Connecting the underlying biology with the genomic data that is generated from individuals and how that is visualized | [Context](https://www.opencasestudies.org/ocs-ripples-ancestry/#context), [Data Visualization](https://www.opencasestudies.org/ocs-ripples-ancestry/#data-visualization) |
 | Explain genetic similarities and differences between people | Discuss what causes similarities and differences between people | [Context](https://www.opencasestudies.org/ocs-ripples-ancestry/#context) |
 | Describe how racial and ancestry groups might differ | Discuss definitions for these groups and what distinguishes them | [Context](https://www.opencasestudies.org/ocs-ripples-ancestry/#context) |
-| Recognize the patterns of genetic variation across continents | Discuss expected genetic variation among populations | [Context](https://www.opencasestudies.org/ocs-ripples-ancestry/#context) |
+| Recognize the patterns of genetic variation across continents | Discuss expected genetic variation among populations | [Context](https://www.opencasestudies.org/ocs-ripples-ancestry/#context), [Limitations](https://www.opencasestudies.org/ocs-ripples-ancestry/#limitations), [Data Visualization](https://www.opencasestudies.org/ocs-ripples-ancestry/#data-visualization) |
 
 :::
 
@@ -628,7 +630,7 @@ Check out this [article, "The Role of Evolution in Lactase Persistence" from Lab
 
 <details>
 
-<summary>Different types of (single-nucleotide) mutations</summary>
+<summary>Different types of (single-nucleotide) mutations and their functional impact</summary>
 
 As mentioned earlier, there are a few different types of mutations. Single-nucleotide polymorphisms are single-base pair differences, while larger structural mutations change more than one nucleotide. Within the group of single-nucleotide mutations, there are different types that are defined based on the effect of the mutation.
 
@@ -657,8 +659,8 @@ A single nucleotide insertion or deletion (AKA an "indel") may introduce a **fra
 
 | Mutation Type | Single Nucleotide Change | Amino Acid Change | Possible impact on cell due to change in protein abundance or structure |
 |:-------------|:------------:|:------------:|:------------------------------:|
-| Silent | Substitution |  | No Impact |
-| Synonymous | Substitution |  | ✅ |
+| Silent | Substitution | NA | No Impact |
+| Synonymous | Substitution | NA | ✅ |
 | Missense | Substitution | ✅ | ✅ |
 | Nonsense | Substitution | Truncation | Probably large impact due to likely non-functional protein |
 | Frameshift | Addition or Loss | All following shift are changed | Likely large impact |
@@ -735,23 +737,32 @@ Check out this [interactive resource, "Why is Human Genetic Diversity So Small",
 
 When thinking about ancestry, we often think about ancestral groups or populations instead of individuals (ex, what group or community an individual is related to or whether one group is related to another group or community). This also applies to studying similarities and differences in current groups based on their ancestry. For example, evaluating every human's blood pressure on earth would be nearly impossible. It would be much more feasible to study a representative sample of the general population. To create this representative sample, we would need to have individuals who represent different subpopulations within the greater population in our sample or we risk missing important information. Making a representative reference sample is important to make sure the results apply to the general population, and not just the subpopulation that was studied.
 
-To do this, individuals are often grouped into populations based on their ancestry. A population is defined as a group of randomly mating (diploid).Diploid individuals are those with two complete sets of chromosomes (one from each parent) – for example humans. Defining a population is rather subjective. Historically, a lack of migration due to physical boundaries (such as mountains or oceans) influenced population definitions. However, over time, with society overcoming such boundaries, populations that used to be separated have mixed, leading to admixture.
+To do this, individuals are often grouped into populations based on their ancestry. Historically, a lack of migration due to physical boundaries (such as mountains or oceans) influenced population definitions. However, over time, with society overcoming such boundaries, populations that used to be separated have mixed, leading to admixture [@Korunes_Goldberg_2021].
+
+<details><summary>A more complete/scientific definition of population</summary>
+A population is defined as a group of randomly mating (diploid) individuals. Diploid individuals are those with two complete sets of chromosomes (one from each parent) – for example humans. 
+</details>
 
 ::: definition_box
 :::: definition_box_header
 Admixture
 ::::
 :::: inner_block
-Definition of Admixture
+Occurs when individuals from two or more previously isolated and genetically distinct populations interbreed and exchange genetic material, resulting in a new mixed population with genetic ancestry from both (previously separated) populations.
 ::::
 :::
 
-
 ### How do you group humans?
 
-Because of the admixture that has been going on for multiple generations, how populations are partitioned into separate groups is subjective, with no definitive dividing line. An individual's view of their own ancestry will determine what population they identify as. This adds cultural, religious, and sometimes geographical elements to the biological concepts. People can identify with a culture that is more dominant in their life (this can be around race, ethnicity, religion, etc.) as well as where they grew up, as opposed to where their ancestors are from.
+Because of the admixture that has been going on for multiple generations, how populations are partitioned into separate groups is subjective, with no definitive dividing line. An individual's own view of their ancestors, genealogy, or family history will determine what population they identify as. This adds a cultural, religious, and sometimes geographical element to the biological concept; people may identify with a culture that is more dominant in their life (this can be around race, ethnicity, religion, etc.) as well as where they grew up, as opposed to where their ancestors are from. Due to this, research studies often specify if they are referring to genetic ancestry (strictly biological, based on patterns of shared genetic variation between individuals) or genealogical ancestry (more social, aware and based on ancestors or family history). [@Korunes_Goldberg_2021; @Mathieson_Scally2020]
 
 Additionally, the definition of populations may also differ in scale. As mentioned earlier, ancestry can mean relationships across a couple of generations or tens of thousands of years. The 1000 Genome Project is an international research effort that previously aimed to create the most detailed reference of human genetic variation available at that time. Populations and superpopulations used by the 1000 Genomes Project that are both examples of creating population-esque categorizations. Superpopulations combine populations together, creating fewer overall categories. These categorizations don't have a single genetic or biological characteristic driving them, but rather are subjectively and arbitrarily defined groups. There are 26 ethnically or geographically defined groups in the 1000 Genomes Project. However, there are only 5 superpopulations -- each a composite grouping of the populations focusing on a broader continental definition - not based on an individual's current location, but instead their genetic ancestry. Given the mixing of populations throughout time, there may not be a single clear categorization for an individual into one of these populations or superpopulations.
+
+```{r echo = FALSE, fig.align = 'center', out.width = "100%", fig.alt = ""}
+ottrpal::include_slide("https://docs.google.com/presentation/d/1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8/edit?slide=id.h1ef38caaeab61e95_0_0#slide=id.h1ef38caaeab61e95_0_0")
+```
+
+<details><summary>Biologically continuous traits</summary>
 
 In a similar way, genetic variation of many traits is *clinal* or *biologically continuous* where both variation and the appearances of that variation occur on a spectrum with no clear points of separation into finite groups.
 
@@ -764,49 +775,128 @@ Check out this [resource, "Human Genetic Diversity is Biologically Continuous", 
 ::::
 :::
 
-Given the subjective nature of population definitions, as well as the ability to group populations on different scales and the biologically continuous nature of genetic variation, many categorizations would be possible for populations within the human species. There are a large number of ways to divide humans into populations, depending on what metric or category you use to make these groups. Grouping is very subjective.
+</details>
+             
+Given the ability to group populations on different scales (and the biologically continuous nature of genetic variation -- see the click to expand section above), many categorizations would be possible for populations within the human species. There are a large number of ways to divide humans into populations, depending on what metric or category you use to make these groups. Grouping can be very subjective.
 
-If you asked on person to make a grouping of people based on census categories, it's very likely their groups will look different from those of the next person. It would be like taking a spectrum of colors and making someone decide where red ends and orange begins.
+If you asked multiple individuals to make a grouping of people based on census categories (without any further instructions), it's very likely each individual's groupings will look different. It would be like taking a spectrum of colors and making someone decide where red ends and orange begins (see the [Clustering activities](https://www.opencasestudies.org/ocs-ripples-ancestry/#clustering-activities) for more on this).
+
+Therefore, in research we need a formal approach or set of steps to group individuals so that similar things are grouped together. A formal approach or defined set of steps is often called an *algorithm*.
 
 ### Clustering
 
 Clustering is a formalized approach at grouping things based on their similarities.
 
-Consider that you have a bag of Halloween candy. Perhaps you want to figure out a way to divide that candy into groups so that you vary the kind of candy you eat until you are out of candy. There are actually many ways you could divide the candy by different features. For example, you could divide it based on if it contains chocolate or has a fruit flavor, or you could divide it by texture, if it is crunchy or chewy, or perhaps you want to share with your Aunt who only likes candy that isn't too sweet or with your cousin who really likes sour candy. As you can see there are many ways in which we could group the candy. 
+@Dhaeseleer_2005 describes the goal of clustering in the following way:
 
-In order to group people by ancestry, we can group them by their SNPs. As discussed SNP variants may have been introduced through mutation and then may have continued to persist in a specific population or may have largely disappeared because of migration patterns. For example, if a population of a small number of people migrated to an isolated geographical location, any rarer SNPs may become more numerous among later generations that are descendants from these original settlers (this is called the "founder's effect").  
+> The goal of clustering is to subdivide a set of items ... in such a way that similar items fall into the same cluster, whereas dissimilar items fall in different clusters.
 
-We can try to group people by evaluating which SNP variants co-occur or seem to distinguish different groups. Going back to our candy example, we might find that a cherry flavor often co-occurs with chewy textures. These two features could help us to group our candy. We may have some candy that has a cherry flavor that are not chewy, but the two features together may help to create the optimal number of groups that we are trying to achieve for our candy sharing and pacing problems. We can use math to help us identify a more optimal number of population groups based on our SNPs. Clustering algorithms help us to reduce the mathematical distances of individuals within our groups or in other words, find clusters that have more similar individuals, without the clusters overlapping too much. So the data that we have in this case study has been used to identify that 7 clusters generally distinguishes the individuals into groups quite well.  Since humans are quite genetically similar, allowing for individuals to overlap across the clusters is helpful. Therefore, as we will see an individual could have a portion of its SNPs overlap more closely with more than one cluster. 
+To group different items together, we should answer the following two questions [@Dhaeseleer_2005]:
 
-Explain strict / rigid assignment vs soft assignment?
+1. How do we decide what is similar? 
+1. How do we use whatever makes items similar to group them?
 
-Users of these tools have to specify a number of clusters or ancestral populations (this number is known as "K") by which the data could be represented. The tools then consider the observed genetic variation and tries to find the most likely combinations of variation at different sites in the genome from source populations given the data (though the tool doesn't know what those source populations are in a strict sense, just how many there are). Therefore the ADMIXTURE tool, rather than returning a single assignment for ancestry, returns estimates for the proportions of different ancestries (related to how much genetic variation can be attributed to a source population). 
+```{r echo = FALSE, out.width = "100%", fig.align = 'center', fig.alt = ""}
+ottrpal::include_slide("https://docs.google.com/presentation/d/1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8/edit?slide=id.h6ae4be29b086e5e_0_0#slide=id.h6ae4be29b086e5e_0_0")
+```
 
-The number of clusters (K) that ADMIXTURE is told to expect, together with the samples that are being considered will greatly impact the results of the clustering. It may push to overemphasize similarities in an unexpected way to get that many groups. Additionally, the user may have expected certain ancestries to align with those groups prior to using the tool, but the actual groups from the result may not match that expectation. Perhaps we would suggest 7 groups for 7 continents, but unless we provide data from all 7 continents at similar proportions, certain continents may have more than one group associated with it and some continents would have no groups. The number of clusters requested and the representativeness of the data can greatly impact the associations or grouping that is found.
+We've already discussed that different people will likely group the same set of things differently. @Dhaeseleer_2005 notes that different people answer the two previous questions differently leading to different algorithms or methods for clustering.
 
-### What is the human population structure?
+<details><summary>Different clustering algorithms</summary>
 
-### Can we use ancestry as a proxy in medical care?
+There are several types of clustering algorithms. One overarching type is hierarchical clustering. In hierarchical clustering, you can start with all of the data together and split it into smaller groups. This is also termed "divisive" or "top down" clustering. Alternatively, you can start with all of the data separated (one data point per group) and join it together into larger groups. This kind of hierarchical clustering is also termed "agglomerative" or "bottom up" clustering. 
+
+Other algorithms use a predetermined number of clusters and partition similar data into those clusters based on their similarities/distances from the "center" of the cluster. K-means clustering is an example of this.
+
+This [IBM resource on clustering](https://www.ibm.com/think/topics/clustering) explains several different clustering algorithms.
+
+</details>
+
+Consider a bag of Halloween candy. There are actually many ways you could divide the candy by similar features. For example, you could consider whether the candy contains chocolate or has a fruit flavor, or you could consider the texture -- is each candy crunchy or chewy. Here we're using features (flavor or texture) to decide what is similar. Then, we would divide or split each candy out of the large bag based on the feature we chose: chocolate in one pile and fruit flavor in another. Perhaps we would subdivide the chocolate pile to put crunchy chocolate candy in a subgroup and chewy chocolate candy in another subgroup.
+
+```{r echo = FALSE, out.width = "100%", fig.align = 'center', fig.alt = ""} 
+ottrpal::include_slide("https://docs.google.com/presentation/d/1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8/edit?slide=id.h6ae4be29b086e5e_0_5#slide=id.h6ae4be29b086e5e_0_5")
+```
+
+Within the context of ancestry, we decide what is similar based on shared genetic variation, or SNPs. As discussed SNP variants may have been introduced through mutation and then may have continued to persist in a specific population or may have largely disappeared. We can try to group people by evaluating which SNP variants co-occur or seem to distinguish different groups.
+
+```{r echo = FALSE, out.width = "100%", fig.align = 'center', fig.alt = ""}
+ottrpal::include_slide("https://docs.google.com/presentation/d/1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8/edit?slide=id.h2da08ed5a7cde386_0_31#slide=id.h2da08ed5a7cde386_0_31")
+```
+
+<details><summary>What could drive genetic variation to persist?</summary>
+
+For example, if a population of a small number of people migrated to an isolated geographical location, any rarer SNPs may become more numerous among later generations that are descendants from these original settlers (this is called the "founder's effect"). 
+
+</details>
+
+How do we know that we have divided the individuals (or candy) into the correct number of groups?
+
+Going back to our candy example, perhaps you want to divide the candy so that you can vary what kinds of candy you eat over time -- taking one piece out of a pile and then another piece out of another pile -- until you run out. Or perhaps you want to share the candy with a sibling or aunt who has specific candy preferences. Both of these considerations could impact the number of clusters or groups you want. Thinking back to how we divide the candy, we might find that a cherry flavor often co-occurs with chewy textures. We may have some candy that has a cherry flavor that are not chewy, but the two features together may help to create the optimal number of groups that we are trying to achieve for our candy sharing and pacing problems. 
+
+We can use math to help us identify a more optimal number of population groups based on our SNPs. Clustering algorithms help us to reduce the mathematical distances of individuals within our groups or in other words, find clusters that have more similar individuals, without the clusters overlapping too much. So the data that we have in this case study has been used to identify that 7 clusters generally distinguishes the individuals into groups quite well. Since humans are quite genetically similar, allowing for individuals to overlap across the clusters is helpful. Therefore, as we will see an individual could have a portion of its SNPs overlap more closely with more than one cluster. Rather than returning a single assignment for ancestry, ancestry analysis tools return estimates for proportions of different ancestries or groups **for each individual** (these proportions are related to how much genetic variation can be attributed to a source population). 
+
+<details><summary>Strict vs Soft Cluster Assignment</summary>
+
+Strict or rigid cluster assignment assigns one object or individual to one and only one cluster. 
+
+Soft cluster assignment can assign one object or individual to multiple groups. 
+
+```{r echo = FALSE, fig.align = 'center', out.width = "100%", fig.alt = ""}
+ottrpal::include_slide("https://docs.google.com/presentation/d/1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8/edit?slide=id.h2da08ed5a7cde386_0_58#slide=id.h2da08ed5a7cde386_0_58")
+```
+
+If we were trying to group fruits and vegetables, we might not know which group to put a tomato in. It is a fruit botanically because it has seeds, but typically in cooking it is considered a vegetable. Strict or rigid clustering would make us assign it to one and only one group (either fruit or vegetable, but not both). Soft clustering allows us to assign it to both groups, reflecting that it is associated with both.
+
+</details>
+
+Users of tools that implement these cluster algorithms (for example, ADMIXTURE or frappe) have to specify a number of clusters or ancestral populations (this number is known as "K") by which the data could be represented or should be split into. The tools then consider the observed genetic variation and try to find the most likely combinations of SNPs from source populations given the data (though the tool doesn't know what those source populations are in a strict sense, just how many there are).
+
+The number of clusters (K) that ADMIXTURE is told to expect, together with the samples that are being considered will greatly impact the results of the clustering. It may push to overemphasize similarities in an unexpected way to get that many groups. Additionally, the user may have expected certain ancestries to align with those groups prior to using the tool, but the actual groups from the tool may not match that expectation. Perhaps we would suggest 7 groups for 7 continents, but unless we provide data from all 7 continents at similar proportions, certain continents may have more than one group associated with it and some continents would have no groups. The number of clusters requested and the representativeness of the data can greatly impact the associations or grouping that is found.
+
+The [commentary](https://www.nature.com/articles/d41586-022-03252-z) that this case study uses as our motivating resource shows how a clustering result changes when the proportion of different categories within the sample is changed. It illustrates what happens when the study sample size changes to be more or less representative of actual population structures.
 
 ## What does this all mean?
 
-To summarize, each individual's genetic material contains a history of their ancestry. Ancestry is a combination of the individual's direct ancestors and the thousands of generations that came before them. It is an important concept, especially in medicine, but cannot be captured completely by self-reported ancestry. Self-reported ancestry often differs from genetic ancestry because it intersects with social, religious, and political identities. 
+To summarize, each individual's genetic material contains a history of their ancestry. Ancestry is a combination of the individual's direct ancestors and the thousands of generations that came before them. It is an important concept, especially in medicine, but cannot be captured completely by self-reported ancestry. Self-reported ancestry often differs from genetic ancestry because it intersects with social, religious, and political identities beyond the genetic material someone has inherited. 
 
-When studying human genetic variation, two individuals who are biologically related will share more genetic material than two individuals who are not closely related. However, even those who are not closely related share genetic material. In fact, within human populations there is a great amount of genetic variation, occurring on a spectrum with large amounts of variation observed within local populations. To properly study the effect of genetic variation on human health, self-reported ancestry is an important consideration, though it may be misunderstood, and often acts as a crude proxy for genetic ancestry. 
-
-Clustering and sampling.
-
-Tools exist to estimate and control for the relatedness of genomes within samples that look at associations between genetic variation and disease. However, ....
+When studying human genetic variation, two individuals who are biologically related will share more genetic material than two individuals who are not closely related. However, even those who are not closely related share genetic material. Yet, within human populations there is a great amount of genetic variation, occurring on a spectrum with large amounts of variation observed within local populations. 
 
 # **Clustering activities**
 
 ------------------------------------------------------------------------
 
-Add candy example
+## Candy
 
-Add hands-on activity possibilities
+Consider that you have a bag of Halloween candy. As discussed in the [Context section](https://www.opencasestudies.org/ocs-ripples-ancestry/#clustering) of the case study, perhaps you want to figure out a way to divide that candy into groups so that you vary the kind of candy you eat until you are out of candy. Perhaps you also want to share with your aunt who only likes candy that isn't too sweet or with your cousin who really likes sour candy or a sibling that wants mostly chocolate. Split up the candy into groups considering its features or characteristics.
 
-Add Machine learning clothing classification example
+<!--
+avocado List candy in the bag?
+-->
+
+## Color strips
+
+This activity uses colored strips of paper to show how the both the data itself and the number of clusters can impact the clustering process.
+
+[Link to activity](https://docs.google.com/document/d/1wMg9utLH-49aBB8qQbpsdp8OHoKZ2120Kd3G541k3Zs/edit?tab=t.0#bookmark=id.6gcpmi8pj79l)
+
+## Beads and other small objects
+
+This activity uses a greater variety of objects that share some commonalities, but also some vast differences to explore the concept of how similarity is decided.
+
+[Link to activity](https://docs.google.com/document/d/1wMg9utLH-49aBB8qQbpsdp8OHoKZ2120Kd3G541k3Zs/edit?tab=t.0#bookmark=id.9ntkspm2k4yo)
+
+## Machine Learning application
+
+Clustering is a machine learning task where unlabeled data is grouped based on similarities. Often, high dimensional data with a lot of characteristics or features is clustered with machine learning algorithms to find hidden patterns in the data. Sometimes dimensionality reduction will be used prior to or after this task so the data is less complex or easier to visualize. A common example dataset to show clustering with machine learning is the [handwritten digits dataset: "MNIST"](https://en.wikipedia.org/wiki/MNIST_database) (this dataset does include labels, but they're not used in training an algorithm).
+  
+Classification is another machine learning task that shares similarities with clustering, however it uses labeled data to first learn the patterns and then classifies new data into the groups based off of what it learned. A common example dataset to show classification with machine learning is the [fashion-MNIST dataset](https://en.wikipedia.org/wiki/Fashion-MNIST) with different images of clothing.
+
+<details><summary>Video showing the use of MNIST for clustering</summary>
+
+{{< video https://archive.ics.uci.edu/dataset/683/mnist+database+of+handwritten+digits >}}
+
+</details>
 
 ***
 
@@ -832,13 +922,32 @@ The Supplementary Material provided by @Li_etal_2008 describes this process (for
 
 </details>
 
-**Inadequate or uneven sampling**: The original study [@Li_etal_2008] (that the commentary [@Carlson_Henn_Al-Hindi_Ramachandran_2022] is referencing) overrepresented populations outside of Africa, which led to a result where African populations appeared to have minimal genetic variation unique to their population and no others (e.g., they clustered away from individuals from populations outside of Africa), while non-African populations were split into fine-grained subgroups or clusters. In this way, non-African populations appear to have greater genetic diversity. In reality, African populations have been observed to have the highest genetic diversity because scientific research suggests all modern populations migrated out of Africa and so African populations have had the greatest amount of time to accumulate genetic changes. This reality was instead obscured due to the even sampling. The commentary [@Carlson_Henn_Al-Hindi_Ramachandran_2022] still utilizes an imbalanced sampling approach, but in the opposite direction where populations outside of Africa are now underrepresented. Visualizing this data leads to the same effect of the original visualization but for the opposite population: producing an imbalanced result with certain populations outside of Africa appearing to have little variation and largely (but not completely) clustering separately. 
+**Inadequate or uneven sampling**: The original study [@Li_etal_2008] (that the commentary [@Carlson_Henn_Al-Hindi_Ramachandran_2022] is referencing) overrepresented populations outside of Africa, which led to a result where African populations appeared to have minimal genetic variation unique to their population and no others (e.g., they clustered away from individuals from populations outside of Africa), while non-African populations were split into fine-grained subgroups or clusters. In this way, non-African populations appear to have greater genetic diversity. In reality, African populations have been observed to have the highest genetic diversity because scientific research suggests all modern populations migrated out of Africa and so African populations have had the greatest amount of time to accumulate genetic changes. This reality was instead obscured due to the uneven sampling. The commentary [@Carlson_Henn_Al-Hindi_Ramachandran_2022] still utilizes an imbalanced sampling approach, but in the opposite direction where populations outside of Africa are now underrepresented. Visualizing this data leads to the same effect of the original visualization but for the opposite population: producing an imbalanced result with certain populations outside of Africa appearing to have little variation and largely (but not completely) clustering separately. 
 
 The commentary [@Carlson_Henn_Al-Hindi_Ramachandran_2022] notes that ideally 
 
 > all populations would be represented equally.
 
 Studies such as @Taylor_Chhetri_Tassia_Biddanda_Yan_Wojcik_Battle_McCoy_2024 use a more even sampling approach, providing gene expression data as a resource for other researchers.  
+
+<details><summary>Distribution of genetic similarities within and between populations</summary>
+
+In the Puget Sound, there are resident and transient orca groups. These are different groups typically classified as the same species (orca or killer whale), but one group of orcas are resident orcas that stay within the Salish Sea while another group, transient orcas, roam more widely from Southern Oregon to Alaska [@Rand_Koehn_Morrigan_Hanson_2026]. Even though they live in relatively close proximity, resident and transient orcas are genetically different, because they rarely mix with one another. There is greater genetic differentiation between resident orcas and transient orcas than within each group.
+
+However, this is not what we observe in humans. Within human populations, there is a greater amount of genetic diversity within a population than between populations [@Lewontin_1972; @Health_US_Study_2007; @Taylor_Chhetri_Tassia_Biddanda_Yan_Wojcik_Battle_McCoy_2024; @Jorde_Watkins_Bamshad_Dixon_Ricker_Seielstad_Batzer_2000 ]. In other words, if you compare two large populations of people, there is often more genetic variation within each group than differences across two groups. This statement is robust, holding true for different categorizations of populations within the human species. Two people who share similar physical traits (such as skin or hair color) or are from the same continental population are not necessarily more genetically similar to each other than they are to someone from a different continental population.
+
+Given this, the idea of using physical characteristics or individually reported ancestry as a reliable means to estimate genetic ancestry within humans is not biologically supported. Human populations share much genetic diversity and do not exhibit patterns of differentiated groups (like the orcas). Instead the groupings used by humans are of a social or pattern-based concept, often based upon physical characteristics or reported family history, not genetic difference.
+
+:::{.notice}
+::::{.notice_header}
+Note
+::::
+::::{.inner_block}
+While resident and transient orcas typically are classified as the same species of killer whale, there has been discussion in the scientific community that perhaps they should be split into distinct species [@Morin_etal_2024; @Main2024].
+::::
+:::
+
+</details>
 
 **How deeply you categorize groups** may influence results. Considering broad groups may obscure patterns true for distinct subgroups. Here is an [example looking at the rates of youth (ages 16 - 24) who are not working or enrolled in school ](https://www.opencasestudies.org/ocs-bp-youth-disconnection/) where if we take an average of all Asian US subgroups, we see that the result is lower than the US average, but when we divide further, we see that the [Hmong group](https://en.wikipedia.org/wiki/Hmong_people) specifically has much higher rates. This is discussed within the context of ancestry by @Rosenberg_Pritchard_Weber_Cann_Kidd_Zhivotovsky_Feldman_2002 and @Lawson_vanDorp_Falush_2018. @Rosenberg_Pritchard_Weber_Cann_Kidd_Zhivotovsky_Feldman_2002 describes it in this way:
 
@@ -856,7 +965,11 @@ Note that clusters are determined by the algorithm based on how to best describe
 
 ------------------------------------------------------------------------
 
-Ancestry research is complex and often misunderstood or used as evidence in substantiating myths. 
+Ancestry research is complex and often misunderstood. It can be misused as evidence in substantiating myths or misinformation about people or groups. In some extreme cases, like the example in the Nature Commentary, this misconception can be used to back violent and harmful actions. 
+
+Beyond busting the myths used to fuel hate crimes and violence, it’s important to understand the nuance of race and ancestry for many reasons. Ancestry can be a powerful tool in more personalized medical care, but self-reported background or physical characteristics cannot be used as a crude proxy for ancestry, as it does not accurately reflect ancestry. However these can be an important factor in our social determinants of health: especially in the medical or clinical sense, as certain populations may be more at risk for certain diseases or face different challenges in terms of exposures or access to care. There is no genetic research that backs the idea of genetically significant differences across physically different appearing groups, but these differences do impact the access and quality of resources an individual has access to.
+
+However, caution must be exercised for a number of reasons when using ancestry for medical research and care. The connections among ancestral or other social groups, genes or genotypes, and overall health are not straightforward: diseases may be underdiagnosed or missed because they’re not expected to occur frequently for certain populations, self-reported ancestry may not correlate with an individual’s genetic ancestry, or there may be a need for more or better annotated data [@Colombatti_Hegemann_Medici_Birkegård_2023].
 
 ***
 
@@ -871,7 +984,7 @@ Ultimately they both calculate the proportion of an individual's genetic ancestr
 |   | Original Analysis | Commentary Analysis |
 |:---------------------------------|:----------------:|:------------------:|
 | Reference | @Li_etal_2008 | @Carlson_Henn_Al-Hindi_Ramachandran_2022 |
-| Number of samples | 938 | 1918 |
+| Number of samples | 938 | 1913 |
 | Number of populations | 51 | 26 |
 | Reported ancestry outside of Africa | 86.5% | 15% |
 | Reported ancestry within Africa | 13.5% | 85% |
@@ -915,13 +1028,14 @@ Formulas and menu options are the primary way that you work with data in Google 
 ## R
 
 When working with R it can be very helpful to work with what are called [scientific notebooks](https://hutchdatascience.org/Tools_for_Reproducible_Workflows_in_R/setting-up-your-project.html#scientific-notebooks-rmd-or-qmd) to help you see the output of your code as you write it. Check out [this course](https://hutchdatascience.org/Tools_for_Reproducible_Workflows_in_R/setting-up-your-project.html#scientific-notebooks-rmd-or-qmd) for more information on how these are used to help make data analyses transparent. We will have you do your work in one type of notebook called [Quarto](https://quarto.org/). 
+
 - [ ] Within RStudio, [create a new Quarto document](https://quarto.org/docs/computations/r.html#creating-documents).
   - [ ] [Install the `rmarkdown` package first, if you need it](https://quarto.org/docs/computations/r.html#installation)
   - [ ] Title the document something like `Ancestry data`.
   - [ ] Click the "Create" button on the bottom right.
 - [ ] Review how to work with [code blocks in a Quarto document](https://quarto.org/docs/computations/r.html#code-blocks)
 
-Functions are the primary way that you work with data in R. A group of related functions are packaged together into "packages". While R provides many core packages that are automatically available when using R (including R in RStudio), additional helpful packages are often needed or preferred by R users. These packages need to be installed (once) and loaded (every new R session). The `library()` function is used to load a specific package. For example, we would load the package `ggplot2` for plotting using `library(ggplot2)`.
+Functions are the primary way that you work with data in R. A group of related functions are packaged together into "packages". While R provides many core packages that are automatically available when using R (including R in RStudio), additional helpful packages are often needed or preferred by R users. These packages need to be installed (once per installation of R) and loaded (every new R session). The `library` function is used to load a specific package. For example, we would load the package `ggplot2` for plotting using `library(ggplot2)`.
 
  - [ ] Run this code to install and load the additional packages that we will need:
 
@@ -930,12 +1044,15 @@ library(here)
 library(readr)
 library(dplyr)
 library(tidyr)
+install.packages("ggplot2", repos = "https://cloud.r-project.org")
+library(ggplot2)
+install.packages("naniar", repos = "https://cloud.r-project.org")
+library(naniar)
 install.packages("xadmix", repos = "https://cloud.r-project.org")
 library(xadmix)
-library(ggplot2)
-library(patchwork)
 install.packages("ggforce", repos="https://cloud.r-project.org/")
 library(ggforce)
+library(patchwork)
 ```
 
 :::{.troubleshooting}
@@ -971,15 +1088,17 @@ if (!requireNamespace("packageName", quietly = TRUE)) {
 
 
 | Package | Use |
-|-------------------------------|----------------------------------------|
+| ---------- |------------- |
 | [here](https://github.com/jennybc/here_here){target="_blank"} | to easily load and save data |
 | [readr](https://readr.tidyverse.org/){target="_blank"} | to import data files |
 | [dplyr](https://dplyr.tidyverse.org/){target="_blank"} | to work with data (the contents); also provides the `%>%` (pipe) to string functions together |
 | [tidyr](https://tidyr.tidyverse.org/){target="_blank"} | to work with data (the shape or structure) |
+| [naniar](https://naniar.njtierney.com/){target="_blank"} | to identify, count, and visualize missing data |
 | [xadmix](https://cran.r-project.org/web/packages/xadmix/index.html){target="_blank"} | to create an admixture stacked bar chart |
 | [ggplot2](https://ggplot2.tidyverse.org){target="_blank"} | to visualize data |
-| [patchwork](https://patchwork.data-imaginist.com/){target="_blank"} | to combine plots |
 | [ggforce](https://ggforce.data-imaginist.com/){target="_blank"} | to extend the plotting capabilities of ggplot2 |
+| [patchwork](https://patchwork.data-imaginist.com/){target="_blank"} | to combine plots |
+| [sessioninfo](https://doi.org/10.32614/CRAN.package.sessioninfo){target="_blank"} | Provides information about the current R session, including package versions | 
 
 The first time we use a function, we will use the `::` to indicate which package we are using. Unless we have overlapping function names, this is not necessary, but we will include it here to be informative about where the functions we will use come from.
 
@@ -1049,30 +1168,15 @@ This code specifies that the column names should be "pop" for column 1, "id" for
 
 </details>
 
-- [ ] Let's take a look at a few rows now. We can use the `slice` function to get the data for a single row. Say we want the 500th row, we can do so like this:
-
-```{r}
-dplyr::slice(ancestry_props, 500) 
-```
-
-
-We can see that most of the genomic variation appears to match up with clusters 3 and 5. These have the largest numbers, with k5 showing a much higher proportion that is pretty close to 1. Therefore most of the genetic variation of this individual is mostly attributable to the 5th cluster, or in other words, this person would fit pretty well with that group based on genetic variation, however, other individuals do not group as easily.
-
-- [ ] Let's take a look at another row; let's look at the 20th row using the code below:
-
-```{r}
-slice(ancestry_props, 20) 
-```
-
-Now this individual groups more with 2 clusters, with .38 for k3, and .62 for K6. In this case this person doesn't fit as well within an individual cluster, however, the proportion for each of these clusters, still allows us to identify their genetic variation relative to the other individuals. You can see that we could identify more ancestral groups than just 7 based on how much variation each individual has within these groups.
-
 :::
 
 ***
 
-# **Data Wrangling**
+# **Data Exploration**
 
 ------------------------------------------------------------------------
+
+Often Data Exploration steps help researchers understand their data and plan out what they will need to do with their data in order to work with it, visualize it, or analyze it.
 
 As a reminder our goal is to recreate the following figure:
 
@@ -1080,15 +1184,19 @@ As a reminder our goal is to recreate the following figure:
 
 We therefore, need to see if the data matches what we need to make this figure.
 
+## Preview data
+
+First let's take a look at our data generally: how is it structured?
+
 :::{.panel-tabset}
 
-## Google Sheets
-
-First let's take a look at our data. 
+### Google Sheets
 
 ```{r, echo = FALSE}
 ottrpal::include_slide("https://docs.google.com/presentation/d/1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8/edit?slide=id.g3fa5dc926b3_0_96#slide=id.g3fa5dc926b3_0_96")
 ```
+
+#### General structure
 
 * In the first row, we see the column names `pop`, `id`, `k1`, `k2`, `k3`, `k4`, `k5`, `k6`, and `k7`.
   * The labeled population is in column A
@@ -1096,6 +1204,31 @@ ottrpal::include_slide("https://docs.google.com/presentation/d/1fmPgoGk8KCZvRQx9
   * The ancestry proportions are in columns C through I.
 * By scrolling, we see that there are 1914 rows of data (including the header), meaning there is data for 1913 individuals.
   * If you didn't want to scroll to see how much data there is, you could enter `=COUNTA(A:A)` into a spreadsheet cell off to the side and it would return the same number. The [`COUNTA` function in Google sheets](https://support.google.com/docs/answer/3093991?hl=en) returns how many values are in a dataset, in this case the A column. 
+
+##### Specific row entries or individuals
+
+Let's take a look at a few rows now.
+
+- [ ] Scroll to row 501. 
+
+We can see that most of the genomic variation appears to match up with clusters 3 and 5. These have the largest numbers, with k5 (column G) showing a much higher proportion that is pretty close to 1.
+
+:::{.notice}
+::::{.notice_header}
+Note
+::::
+::::{.inner_block}
+1.00E-05 is a very small number. Specifically this is scientific notation being within Google Sheets, meaning that we need to move the decimal 5 places to the left: 0.00001
+::::
+:::
+
+\
+
+Therefore most of the genetic variation of this individual is mostly attributable to the 5th cluster, or in other words, this person would fit pretty well with that group based on genetic variation, however, other individuals do not group as easily.
+
+- [ ] Scroll back up to row 21.
+
+Now this individual groups more with 2 clusters, with .38 for k3 (column E), and .62 for K6 (column H). In this case this person doesn't fit as well within an individual cluster, however, the proportion for each of these clusters, still allows us to identify their genetic variation relative to the other individuals. You can see that we could identify more ancestral groups than just 7 based on how much variation each individual has within these groups.
 
 ::: {.emphasis_block}
 
@@ -1107,7 +1240,10 @@ Using Google Sheets, to work with data instead of just visually inspecting it re
 
 <details><summary>How to build a formula for Google Sheets</summary>
 
+<!--
 avocado Add some basic tips about writing Google Sheets Formulas
+-->
+
 
 * Uses functions
 * Starts with `=`
@@ -1133,25 +1269,93 @@ ottrpal::include_slide("https://docs.google.com/presentation/d/1fmPgoGk8KCZvRQx9
 
 </details>
 
+### R
 
-- [ ] To see the unique population names in the `pop` column, in another spreadsheet cell off to side, enter `=UNIQUE(A:A)` and it will list the unique population names in that column. 
+#### General structure
+
+- [ ] In R we can do that by using the `head` function which shows us the top 6 lines of the data. Or we can click on the data from the Environment pane of R Studio if we are using R Studio:
+
+```{r}
+head(ancestry_props)
+```
+
+- [ ] The column names are listed on the top row there, but we can view the column names themselves using the `colnames` function:
+
+```{r}
+colnames(ancestry_props)
+```
+
+:::{.think_question}
+::::{.think_question_header}
+Question opportunity
+::::
+:::: {.inner_block}
+
+What data is stored in each column?
+
+<details><summary>Answer</summary>
+
+* The labeled population is in the first column.
+* The sample ID is in the second column.
+* The ancestry proportions are in the remaining columns.
+
+</details>
+::::
+:::
+
+- [ ] There is data for 1923 individuals. We can see this using the `nrow` function that reports the number of rows of data:
+
+```{r}
+nrow(ancestry_props)
+```
+
+
+#### Specific row entries or individuals
+
+- [ ] Let's take a look at a few rows now. We can use the `slice` function to get the data for a single row. Say we want the 500th row, we can do so like this:
+
+```{r}
+dplyr::slice(ancestry_props, 500) 
+```
+
+We can see that most of the genomic variation appears to match up with clusters 3 and 5. These have the largest numbers, with k5 showing a much higher proportion that is pretty close to 1. Therefore most of the genetic variation of this individual is mostly attributable to the 5th cluster, or in other words, this person would fit pretty well with that group based on genetic variation, however, other individuals do not group as easily.
+
+- [ ] Let's take a look at another row; let's look at the 20th row using the code below:
+
+```{r}
+slice(ancestry_props, 20) 
+```
+
+Now this individual groups more with 2 clusters, with .38 for k3, and .62 for K6. In this case this person doesn't fit as well within an individual cluster, however, the proportion for each of these clusters, still allows us to identify their genetic variation relative to the other individuals. You can see that we could identify more ancestral groups than just 7 based on how much variation each individual has within these groups.
+
+:::
+
+## Population labels
+
+Next, let's explore the column with the population labels more deeply. The commentary visualization used 26 population labels, all of which were complete words -- no abbreviations.
+
+::: {.panel-tabset}
+
+### Google Sheets
+
+- [ ] To see the unique population names in the `pop` column, in another spreadsheet cell off to the side, enter `=UNIQUE(A:A)` and it will list the unique population names in column A. 
 
 ::: {.think_question}
 :::: {.think_question_header}
 Question Opportunity
 ::::
 :::: {.inner_block}
-How would you change the `=UNIQUE(A:A)` function to show the number of unique populations in the dataset?
+How would you change the `=UNIQUE(A:A)` formula to show the number of unique populations in the dataset?
 
 <details><summary>Hint</summary>
 
-You can put a spreadsheet function inside another spreadsheet function. The function on the outside (the outer function), will be used or evaluated after the function on the inside.
+In creating a formula, you can put a spreadsheet function inside another spreadsheet function. The function on the outside (the outer function), will be used or evaluated after the function on the inside.
 
 </details>
 
 <details><summary>Answer</summary>
 
-Use `=COUNTA(UNIQUE(A:A))` and that will return the number of unique populations within that column + 1 because it is also counting the `pop` header as a unique value in the A column.
+Use `=COUNTA(UNIQUE(A:A))` and that will return the number of unique populations within column A + 1 because it is also counting the `pop` header as a unique value in the A column. `=COUNTA(UNIQUE(A:A)) - 1` will return the number of unique populations within column A.
 
 </details>
 ::::
@@ -1159,7 +1363,155 @@ Use `=COUNTA(UNIQUE(A:A))` and that will return the number of unique populations
 
 :::{.emphasis_block}
 
-The **wrangling steps that are being performed in the R version of this case study have already been done for the dataset that was imported into Google Sheets**. However, we will discuss the options you have for performing those sorts of wrangling steps in Google Sheets. 
+These 26 population labels match those used in the commentary visualization.
+
+:::
+
+### R
+
+- [ ] Let's use the `distinct` function to check that we have all the distinct populations we expect:
+
+```{r}
+dplyr::distinct(ancestry_props, pop) 
+```
+
+- [ ] This shows only some of the names, and we can see that there are 29 values, so let's add a print statement to show more.
+
+```{r}
+distinct(ancestry_props, pop) %>% print(n = 29)
+```
+
+:::{.emphasis_block}
+
+These 29 population labels will need some wrangling to match those used in the commentary visualization.
+
+:::
+
+We want the names of our populations to match that of the paper. Here we see that we have more labels than the commentary used and many seem to be abbreviations. Some are just slightly different like `Egyptians` vs `Egyptian`. We will need to modify the values later so that they line up with the ones used in the paper. We may also have to drop data for a few individuals if they don't have corresponding population labels.
+
+<details><summary>Table showing how the population labels compare</summary>
+
+| Commentary Label | Raw Data Label(s) | Needs wrangled? (y/n) |
+| :--------------- | :---------------: | :-------------------: |
+| Nama             | Nama/Khoe-San     | y (mod) |
+| Zulu             | Zulu              | n |
+| Mende            | MSL               | y (mod) |
+| Esan             | ESN               | y (mod) |
+| Yoruba           | YRI               | y (mod) |
+| Mandinka         | GWD               | y (mod) |
+| African Caribbean| ACB               | y (mod) |
+| African American | ASW               | y (mod) |
+| Banyarwanda      | Banyarwanda       | n |
+| Banyankole       | Banyankole        | n |
+| Bakiga           | Bakiga            | n |
+| Barundi          | Barundi           | n |
+| Rwandese         | RwandeseUgandan   | y (mod) |
+| Baganda          | Baganda           | n |
+| Luhya            | LWK               | y (mod) |
+| Gumuz            | Gumuz             | n |
+| Somali           | Somali            | n |
+| Wolayta          | Wolayta           | n |
+| Oromo            | Oromo             | n |
+| Amhara           | Amhara            | n |                  
+| Egyptian         | Egyptians         | y (mod) |
+| Gujarati         | GIH               | y (mod) |
+| Mexican          | MXL               | y (mod) |
+| British          | GBR               | y (mod) |
+| Italian          | TSI               | y (mod) |
+| Han Chinese      | CHB               | y (mod) |
+| --               | uganda_gwas_unknown, Batooro, Nyanjiro(Tanzania) | y (drop) |
+
+
+</details>
+
+:::
+
+
+## Missing Data
+
+Sometimes a dataset is incomplete or has missing data if an observation isn't available or wasn't recorded: 
+
+* a patient may not have answered every question
+* someone may have skipped some values during data entry
+* a time point may have been missed when collecting or processing samples
+* the quality of the data may not have been high enough to include
+* a sequencing experiment might not have sufficient input material or depth and produce sparse observations
+
+It's important to identify missing data within a dataset so that a researcher can handle it whether that means excluding it, recoding it to something more meaningful like zero (depending on the context), or trying to impute (mathematically figure out) what the data should be.
+
+Typically, missing data is represented by `NA` values.
+
+::: {.panel-tabset}
+
+### Google Sheets
+
+In addition to `NA` values, in Google Sheets, missing data could just be blank cells. Therefore looking for missing data in Google Sheets often relies on formulas using the functions [`ISNA`](https://support.google.com/docs/answer/3093293?hl=en) or [`COUNTBLANK`](https://support.google.com/docs/answer/3093403?hl=en) to identify or count cells with missing data.
+
+:::{.emphasis_block}
+
+The dataset we are using for the Google Sheets activities doesn't have any missing data. Identifying and removing the missing data has already been handled. 
+
+:::
+
+### R
+
+- [ ] We can check whether there are any `NA` values within our dataset using the the package `naniar` which provides functions for identifying, counting, and visualizing missing data. The `vis_miss` function provides a global look at how much missing data there is and where it generally is in the dataset.
+
+```{r}
+naniar::vis_miss(ancestry_props)
+```
+
+- [ ] Note that the legend shows that 0.2% of the whole data frame is missing data or NAs. Based on where the thin black line is in the visualization, it looks like the missing data is localized to the k1-k7 columns, near the bottom of the dataset. It also seems like a small subset (but unknown number) of individuals have missing data.
+
+- [ ] We can confirm that the missing data is localized to the k1-k7 columns by using the `gg_miss_var` function to visualize which columns of data specifically have missing data.
+
+```{r}
+naniar::gg_miss_var(ancestry_props)
+```
+
+- [ ] Yes, this confirms that the k1-k7 columns each have 5 missing data points but the `pop` and `id` columns have no missing data.
+
+How do we know if this missing data impacts many individuals (each missing only 1 or 2 ancestry proportion estimates) or only 5 individuals (each missing all 7 ancestry proportion estimates)?
+
+- [ ] We can confirm how many individuals or cases have missing data using the `miss_case_summary` function. Specifically, we will filter to only include cases where the number missing (`n_miss`) is greater than zero.
+
+```{r}
+naniar::miss_case_summary(ancestry_props)
+```
+
+- [ ] Ok, cool. This shows us that only 5 individuals are impacted by the missing data. They appear to be at the end of the dataset (rows 1919-1923) which is also what `vis_miss` showed us earlier. It shows that they have 7 missing values each.
+
+- [ ] We can take a deeper look at these rows by using the `tail` function since all of these rows  happen to be at the end of the dataset.  This function  is just like the `head` function except that instead of showing the top 6 rows (unless we specify a different number of rows), it shows us the last 6 rows.
+
+```{r}
+tail(ancestry_props)
+```
+
+
+Indeed we can see that the k1-7 columns have missing values for these samples.
+
+:::{.emphasis_block}
+Using `naniar`, we see that the missing data is the ancestry proportions for 5 individuals. It will be best for us to drop those individuals during our Data Wrangling steps since there is no data for us to visualize.
+:::
+
+:::
+
+# **Data Wrangling**
+
+------------------------------------------------------------------------
+
+:::{.emphasis_block}
+
+The **wrangling steps that are being performed in the R version of this case study have already been done for the dataset that was imported into Google Sheets**. However, we will discuss the options you have for performing those sorts of wrangling steps in Google Sheets and provide a way to practice them. 
+
+:::
+
+## Setup
+
+::: {.panel-tabset}
+
+### Google Sheets
+
 
 - [ ] Click the downward facing arrow next to the Google Sheet name `ADMIXTURE_ancestry_props` on the bottom banner and click "Duplicate". 
 
@@ -1169,15 +1521,41 @@ You can treat the new "Copy of ADMIXTURE_ancestry_props" like a sandbox where yo
 ottrpal::include_slide("https://docs.google.com/presentation/d/1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8/edit?slide=id.g3fa5dc926b3_0_104#slide=id.g3fa5dc926b3_0_104")
 ```
 
-The ultimate goal is to recreate the figure from this motivating [Nature Commentary](https://www-nature-com.fhcrc.idm.oclc.org/articles/d41586-022-03252-z). Some of the skills that can be practiced in this section will be useful for that goal when building the Data Visualization in the next section of the Case Study.
+The ultimate goal is to recreate the figure from this motivating [Nature Commentary](https://www-nature-com.fhcrc.idm.oclc.org/articles/d41586-022-03252-z). Some of the skills that can be practiced in this section will be useful for that goal when building the [Data Visualization in the next section](https://www.opencasestudies.org/ocs-ripples-ancestry/#data-visualization) of the Case Study.
 
 :::
 
-### Mutating or Substituting Values
+## Mutating or Substituting Values
 
-If you needed to "mutate" values in a spreadsheet (in other words, switching out a value / specific pattern that is in the sheet with another value or specific pattern), you could use a combination of spreadsheet functions that enact the "substitute" function for the column and multiple substitutions (but this will not perform an in-place substitution), or you can use the built-in "Find and replace" (from the `Edit` menu) functionality of Google Sheets. The former is complex, both to build and understand, but more reproducible for other people to see what was done. The latter is much easier to implement, but would have to be repeated manually for every needed substitution, and is not reproducible / a set of formulas that you or others can reference / review later.
+While wrangling data, researchers often have to "mutate" or "substitute" data in order to
 
-First, the method using the [`substitute` function](https://support.google.com/docs/answer/3094215?hl=en) is described below:
+* correct data entry errors
+* synchronize or normalize data that has been entered slightly differently by different people (but represents the same thing)
+* make the data clearer to others (e.g., spell out abbreviations)
+
+<!--
+Include some tangible examples of data that may have been entered slightly differently but represent the same thing:
+
+* different date formats
+* misspellings
+* abbreviations mixed with full words 
+
+(connect to bead activity)?
+-->
+
+This is done to maintain consistency or clarity, not to obscure data or mislead others. It is important to be transparent and record how data is mutated since these actions are changing the raw data.
+
+In this section, we will explore ways to mutate or substitute data.
+
+::: {.panel-tabset}
+
+### Google Sheets
+
+If you needed to "mutate" values in a spreadsheet (in other words, switching out a value / specific pattern that is in the sheet with another value or specific pattern), you could use a combination of spreadsheet formula that enact the "substitute" formula for the column and multiple substitutions (but this will not perform an in-place substitution), or you can use the built-in "Find and replace" (from the `Edit` menu) functionality of Google Sheets. The former is complex, both to build and understand, but more reproducible for other people to see what was done. The latter is much easier to implement, but would have to be repeated manually for every needed substitution, and is not reproducible / a set of formulas that you or others can reference / review later.
+
+#### `substitute` formula
+
+First, the method using the [`substitute` formula](https://support.google.com/docs/answer/3094215?hl=en) is described below:
 
   * `=SUBSTITUTE(text_to_search, search_for, replace_with)` searches a specific Google Sheet cell or range of cells (`text_to_search`) for a specific value or text pattern  (`search_for`) that it will then replace (`replace_with`). While it can search a range, unless combined with [`=ARRAYFORMULA()`](https://support.google.com/docs/answer/3093275?hl=en) or used multiple times, it [will only make a replacement for one cell using "implicit intersection"](https://support.google.com/docs/thread/338433380?hl=en&msgid=338456425) (e.g., by looking at the row in the `text_to_search` range that intersects with the row where the `=SUBSTITUTE` call is).
   * `=ARRAYFORMULA(SUBSTITUTE(text_to_search, search_for, replace_with))` will make replacements for the whole `text_to_search` range.
@@ -1187,7 +1565,7 @@ First, the method using the [`substitute` function](https://support.google.com/d
 
 :::{.panel-tabset}
 
-#### Single Substitution
+##### Single Substitution
 
 **Instructions for trying `SUBSTITUTE` for a single substitution:**
 
@@ -1213,9 +1591,9 @@ ottrpal::include_slide("https://docs.google.com/presentation/d/1fmPgoGk8KCZvRQx9
 ottrpal::include_slide("https://docs.google.com/presentation/d/1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8/edit?slide=id.g3fa5dc926b3_0_125#slide=id.g3fa5dc926b3_0_125")
 ```
 
-#### Single across a range
+##### Single across a range
 
-**Instructions for trying `ARRAYFORMULA` & `SUBSTITUTE` for a single substitution**:
+**Instructions for using `ARRAYFORMULA` & `SUBSTITUTE` for a single substitution across a range of data:**
 
 - [ ] In the `Copy of ADMIXTURE_ancestry_props` sheet, click the down arrow next to the "A" for the "A" column and select `"+ Insert 1 column right"`. 
 - [ ] Enter `=ARRAYFORMULA(SUBSTITUTE(A1:A1914, "pop", "Test"))` in B1. 
@@ -1227,9 +1605,9 @@ ottrpal::include_slide("https://docs.google.com/presentation/d/1fmPgoGk8KCZvRQx9
 ottrpal::include_slide("https://docs.google.com/presentation/d/1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8/edit?slide=id.g3fa5dc926b3_0_133#slide=id.g3fa5dc926b3_0_133")
 ```
 
-#### Multiple across a range
+##### Multiple across a range
 
-Instructions for combining several more functions allows you to make multiple substitutions across a range of data:
+**Instructions for combining several more functions that allow you to make multiple substitutions across a range of data:**
 
 - [ ] Click the `+` (Add Sheet) button on the bottom left of the Google Sheet.
 - [ ] Name the new sheet "Pop Index".
@@ -1281,6 +1659,8 @@ ottrpal::include_slide("https://docs.google.com/presentation/d/1fmPgoGk8KCZvRQx9
 
 :::
 
+#### `Find and replace` functionality
+
 Second, using `Find and replace` from the Edit menu:
 
   - [ ] Try it out in your `COPY of ADMIXTURE_ancestry_props` sheet and see how the manual process is. Note that there's not a record of any changes it makes, while at least with the formulas above other people can look at the formulas after the fact. If you tried to record what you did manually, it would take time and you could easily miss writing down a step.
@@ -1289,13 +1669,107 @@ Second, using `Find and replace` from the Edit menu:
 ottrpal::include_slide("https://docs.google.com/presentation/d/1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8/edit?slide=id.g3fa5dc926b3_0_152#slide=id.g3fa5dc926b3_0_152")
 ```
 
+### R
+
+We want the names of our populations to match that of the paper, we know from the authors what some of these abbreviations stand for and we can tell that some are just slightly different like `Egyptians` vs `Egyptian`. (We will also set 3 of them to be an NA instead because they don't align with any of the population labels from the figure we are recreating.) Here we will modify the pop column (also known as variable) to reflect the full name. 
+
+<details><summary>Table showing how the population labels compare</summary>
+
+(Note this is the table that was included in the [Data Wrangling section](https://www.opencasestudies.org/ocs-ripples-ancestry/#data-wrangling) of the case study earlier.)
+
+| Commentary Label | Raw Data Label(s) | Needs wrangled? (y/n) |
+| :--------------- | :---------------: | :-------------------: |
+| Nama             | Nama/Khoe-San     | y (mod) |
+| Zulu             | Zulu              | n |
+| Mende            | MSL               | y (mod) |
+| Esan             | ESN               | y (mod) |
+| Yoruba           | YRI               | y (mod) |
+| Mandinka         | GWD               | y (mod) |
+| African Caribbean| ACB               | y (mod) |
+| African American | ASW               | y (mod) |
+| Banyarwanda      | Banyarwanda       | n |
+| Banyankole       | Banyankole        | n |
+| Bakiga           | Bakiga            | n |
+| Barundi          | Barundi           | n |
+| Rwandese         | RwandeseUgandan   | y (mod) |
+| Baganda          | Baganda           | n |
+| Luhya            | LWK               | y (mod) |
+| Gumuz            | Gumuz             | n |
+| Somali           | Somali            | n |
+| Wolayta          | Wolayta           | n |
+| Oromo            | Oromo             | n |
+| Amhara           | Amhara            | n |                  
+| Egyptian         | Egyptians         | y (mod) |
+| Gujarati         | GIH               | y (mod) |
+| Mexican          | MXL               | y (mod) |
+| British          | GBR               | y (mod) |
+| Italian          | TSI               | y (mod) |
+| Han Chinese      | CHB               | y (mod) |
+| --               | uganda_gwas_unknown, Batooro, Nyanjiro(Tanzania) | y (drop) |
+
+</details>
+
+
+This is really powerful because instead of going in and replacing every value where these occurred by hand, we can do it very quickly in R and we have a record of how we changed the data. 
+
+This process will also
+
+* make multiple substitutions (e.g., replacing MSL with Mende and ESN with Esan).
+* make each substitution every time it is encountered within the specified column (`pop`) (e.g., every time MSL is encountered, Mende will be used as a substitution).
+* only make the substitutions we've specified and leave everything else in the column the way it was. 
+
+\
+
+ The mutate function helps us to modify or create a new variable. In this case we will update our existing `pop` variable.  The `case_when` function helps us specify new values for existing values for a column by using conditions. In this case, we will use the "exactly equal to" double equal sign for the current values. These values need quotes since these are made up of character values. We then use the `~` to signify what we want to replace the existing value with. 
+
+ - [ ] Use the following code that uses the `mutate` and `case_when` functions to substitute population labels throughout the `pop` column.
+
+```{r}
+ancestry_props <- ancestry_props %>%
+         dplyr::mutate(pop = case_when(
+                         pop == "ACB" ~ "African Caribbean",
+                         pop == "ASW" ~ "African American",
+                         pop == "CHB" ~ "Han Chinese",
+                         pop == "Egyptians" ~ "Egyptian",
+                         pop == "ESN" ~ "Esan",
+                         pop == "GBR" ~ "British",
+                         pop == "GIH" ~ "Gujarati",
+                         pop == "GWD" ~ "Mandinka",
+                         pop == "LWK" ~ "Luhya",
+                         pop == "MSL" ~ "Mende",
+                         pop == "MXL" ~ "Mexican",
+                         pop == "Nama/Khoe-San" ~ "Nama",
+                         pop == "RwandeseUgandan" ~ "Rwandese",
+                         pop == "uganda_gwas_unknown" ~ NA_character_,
+                         pop == "Batooro" ~ NA_character_,
+                         pop == "Nyanjiro(Tanzania)" ~ NA_character_,
+                         pop == "TSI" ~ "Italian",
+                         pop == "YRI" ~ "Yoruba",
+                         .default = pop))
+
+
+```
+
+- [ ] We can check our work by using the `distinct` function again to see how many and what unique values for `pop` we have now:
+
+```{r}
+distinct(ancestry_props, pop)
+```
+
+:::
+
 ::: {.emphasis_block}
 
 Mutating or substituting values is important for changing the appearance of the population labels when working with the data in R. However, this step has been handled for learners already when working with the data in Google Sheets.
 
 :::
 
-### Filtering out values
+
+## Filtering out values
+
+::: {.panel-tabset}
+
+### Google Sheets
 
 If you needed to filter out rows, you can again use a formula. The [`FILTER` function](https://support.google.com/docs/answer/3093197?hl=en) takes a range of data to copy (and filter while copying). Any parameters after that specify the conditions to evaluate to decide if a row of data is included or filtered out in the copy. So specifying something like `A:A = "Value"` will copy the data for rows where the A column has the value "Value". 
 
@@ -1339,6 +1813,21 @@ ottrpal::include_slide("https://docs.google.com/presentation/d/1fmPgoGk8KCZvRQx9
 ottrpal::include_slide("https://docs.google.com/presentation/d/1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8/edit?slide=id.g3fa5dc926b3_0_173#slide=id.g3fa5dc926b3_0_173")
 ```
 
+<details><summary>Removing rows with missing data</summary>
+
+If your Google Sheets data had rows with missing data and you needed to filter out or remove that data, there are a few options:
+
+| Action | Pros | Cons |
+|:-------|:---:|:---:|
+| Manually delete each row | Quick | Not transparent or reproducible; original raw data is not retained |
+| Make a copy of the sheet and manually delete the rows there | Still fairly quick | Not transparent or reproducible; original raw data is retained but more data / sheets overall |
+| Create a new sheet and use the `FILTER` function to bring over the original data excluding rows with missing data in specific column(s) | More transparent; less manual / less prone to error | Have to write a somewhat complex formula; original raw data is retained but more data / sheets overall |
+| Use the "Create a filter" Data Menu Functionality | Doesn't require a formula; can be undone with "Remove filter" functionality | Not transparent or easily reproducible; original raw data is not retained |
+
+Note "hiding" rows with missing data is not sufficient because hidden rows are included in the evaluation of any formulas looking at full columns unless the row is explicitly excluded.
+
+</details>
+
 ::: {.emphasis_block}
 
 Filtering out values was necessary for removing NAs when working with the data in R. Specifically in R, we were removing a few samples that weren't included in the original plot and we had recoded those sample populations to be NA. The data for these Google Sheets activities have already removed those populations. 
@@ -1347,7 +1836,73 @@ However, using this filtering function will be useful within the Data Visualizat
 
 :::
 
-### Ordering or Sorting
+### R
+
+#### Filtering datasets to select or leave out specific population(s)
+
+We can use the `filter()` function to filter our data. We need to specify that we are looking for a specific string value such as "Amhara" for the rows of the `pop` column. Note that we're showing how to use this function, not storing its results in a variable.  This will be a useful skill for the [Continued Learning section](https://www.opencasestudies.org/ocs-ripples-ancestry/#continued-learning) of the case study, but is not required to build the visualization.
+
+- [ ] We use a double equal sign (`==`) to tell R that we need a value exactly equal to the string, as we saw earlier.
+
+
+```{r}
+ancestry_props %>%
+  dplyr::filter(pop == "Amhara")
+```
+
+This will be fewer rows than the original dataset, and if add a call to the `distinct` function, we will see that it only includes individuals from the "Amhara" population.
+
+- [ ] We use an exclamation point followed by an equal sign (`!=`) to tell R to find data where it is *not* equal to the string. 
+
+```{r}
+ancestry_props %>%
+  filter(pop != "Amhara")
+```
+
+This will be fewer rows than the original dataset, and if add a call to the `distinct` function, we will see that it **doesn't** include individuals from the "Amhara" population.
+
+- [ ] We can specify that multiple populations should be included or excluded. For example, this will exclude both Amhara **and** Zulu.
+
+```{r}
+ancestry_props %>%
+  filter(pop != "Amhara" & pop != "Zulu")
+```
+
+- [ ] This will include only populations that are Amhara **or** Zulu.
+
+```{r}
+ancestry_props %>%
+  filter(pop == "Amhara" | pop == "Zulu")
+```
+
+#### Removing rows with missing data
+
+ Now we want to remove rows where we had NA values. We always want to be careful about what these mean and if we should remove them. In our case these are the rows that we saw earlier where we didn't have ancestry proportions and also the rows where we set the population label to be NA because the population label didn't reflect a population in the plot we are recreating.
+
+- [ ] Therefore, since we can't use these rows to recreate the plot, we will drop them. ( We are storing the result of this in a variable.):
+
+```{r}
+
+ancestry_props <- ancestry_props %>%
+  tidyr::drop_na() # dropping a few samples that had no data
+```
+
+- [ ] Let's check our work with `nrow` to see if we have fewer rows than we originally did.
+
+```{r}
+nrow(ancestry_props)
+
+```
+
+This step could take quite a bit of time in Excel or Google Sheets (depending on how manually we did it) and we could accidentally remove rows that we don't want to remove!
+
+:::
+
+## Ordering or Sorting
+
+::: {.panel-tabset}
+
+### Google Sheets
 
 If you needed to order or sort values in a dataset, Google Sheets provides the built-in functionality of a menu tool as well as a function for formulas.
 
@@ -1445,16 +2000,276 @@ Han Chinese
 =SORT(ADMIXTURE_ancestry_props!A2:I1914, MATCH(ADMIXTURE_ancestry_props!A2:A1914, A1:A26, 0), TRUE)
 ```
 
+```{r, echo = FALSE}
+ottrpal::include_slide("https://docs.google.com/presentation/d/1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8/edit?slide=id.g3fb3192cf44_0_57#slide=id.g3fb3192cf44_0_57")
+```
+
 The addition of the [`MATCH` function](https://support.google.com/docs/answer/3093378?hl=en) to this formula finds the order of the populations in the original dataset according to the order they appear in the A column in the new sheet, looking for exact matches (0) and uses that to sort the whole of the original dataset.
 
-If you scroll, you'll see that the populations are now in the specified order. You will need to bring the column names over for the data.
+If you scroll, you'll see that the populations are now in the specified order: 
+
+- [ ] Scroll to row 81.
+- [ ] Notice that the samples from the Nama population end on row 80 while the samples from the Zulu population begin on row 81.
+
+:::{.think_question}
+::::{.think_question_header}
+Question Opportunity
+::::
+::::{.inner_block}
+
+Does this population order match our expectations?
+
+<details><summary>Hint</summary>
+
+Compare the observed order in column C to the specified order in column A.
+
+</details>
+
+<details><summary>Answer</summary>
+
+Yes, this matches the expected order for populations so far. We'd have to continue scrolling to compare to the specified order overall.
+
+</details>
+
+::::
+:::
+
+<details><summary>More rows to check</summary>
+
+<details><summary>Zulu -> Mende</summary>
+
+- [ ] Scroll to row 179.
+- [ ] Notice that the samples from the Zulu population end on row 178 while the samples from the Mende population begin on row 179.
+
+</details>
+
+<details><summary>Mende -> Esan</summary>
+
+- [ ] Scroll to row 264.
+- [ ] Notice that the samples from the Mende population end on row 263 while the samples from the Esan population begin on row 264.
+
+</details>
+
+<details><summary>Esan -> Yoruba</summary>
+
+- [ ] Scroll to row 361.
+- [ ] Notice that the samples from the Esan population end on row 360 while the samples from the Yoruba population begin on row 361.
+
+</details>
+
+<details><summary>Yoruba -> Mandinka</summary>
+
+- [ ] Scroll to row 469.
+- [ ] Notice that the samples from the Yoruba population end on row 468 while the samples from the Mandinka population begin on row 469.
+
+</details>
+
+<details><summary>Mandinka -> African Caribbean</summary>
+
+- [ ] Scroll to row 582.
+- [ ] Notice that the samples from the Mandinka population end on row 581 while the samples from the African Caribbean population begin on row 582.
+
+</details>
+
+<details><summary>African Caribbean -> African American</summary>
+
+- [ ] Scroll to row 678.
+- [ ] Notice that the samples from the African Caribbean population end on row 677 while the samples from the African American population begin on row 678. 
+
+</details>
+
+<details><summary>African American -> Banyarwanda</summary>
+
+- [ ] Scroll to row 738.
+- [ ] Notice that the samples from the African American population end on row 737 while the samples from the Banyarwanda population begin on row 738.
+
+</details>
+
+<details><summary>Banyarwanda -> Banyankole</summary>
+
+- [ ] Scroll to row 934.
+- [ ] Notice that the samples from the Banyarwanda population end on row 933 while the samples from the Banyankole population begin on row 934.
+
+</details>
+
+<details><summary>Banyankole -> Bakiga</summary>
+
+- [ ] Scroll to row 970.
+- [ ] Notice that the samples from the Banyankole population end on row 969 while the samples from the Bakiga population begin on row 970.
+
+</details>
+
+<details><summary>Bakiga -> Barundi</summary>
+
+- [ ] Scroll to row 1000.
+- [ ] Notice that the samples from the Bakiga population end on row 999 while the samples from the Barundi population begin on row 1000.
+
+</details>
+
+<details><summary>Barundi -> Rwandese</summary>
+
+- [ ] Scroll to row 1051.
+- [ ] Notice that the samples from the Barundi population end on row 1050 while the samples from the Rwandese population begin on row 1051.
+
+</details>
+
+<details><summary>Rwandese -> Baganda</summary>
+
+- [ ] Scroll to row 1124.
+- [ ] Notice that the samples from the Rwandese population end on row 1123 while the samples from the Baganda population begin on row 1124.
+
+</details>
+
+<details><summary>Baganda -> Luhya</summary>
+
+- [ ] Scroll to row 1199.
+- [ ] Notice that the samples from the Baganda population end on row 1198 while the samples from the Luhya population begin on row 1199.
+
+</details>
+
+<details><summary>Luhya -> Gumuz</summary>
+
+- [ ] Scroll to row 1297.
+- [ ] Notice that the samples from the Luhya population end on row 1296 while the samples from the Gumuz population begin on row 1297.
+
+</details>
+
+<details><summary>Gumuz -> Somali</summary>
+
+- [ ] Scroll to row 1320.
+- [ ] Notice that the samples from the Gumuz population end on row 1319 while the samples from the Somali population begin on row 1320.
+
+</details>
+
+<details><summary>Somali -> Wolayta</summary>
+
+- [ ] Scroll to row 1343.
+- [ ] Notice that the samples from the Somali population end on row 1342 while the samples from the Wolayta population begin on row 1343.
+
+</details>
+
+<details><summary>Wolayta -> Oromo</summary>
+
+- [ ] Scroll to row 1367.
+- [ ] Notice that the samples from the Wolayta population end on row 1366 while the samples from the Oromo population begin on row 1367.
+
+</details>
+
+<details><summary>Oromo -> Amhara</summary>
+
+- [ ] Scroll to row 1391.
+- [ ] Notice that the samples from the Oromo population end on row 1390 while the samples from the Amhara population begin on row 1391.
+
+</details>
+
+<details><summary>Amhara -> Egyptian</summary>
+
+- [ ] Scroll to row 1413.
+- [ ] Notice that the samples from the Amhara population end on row 1412 while the samples from the Egyptian population begin on row 1413.
+
+</details>
+
+<details><summary>Egyptian -> Gujarati</summary>
+
+- [ ] Scroll to row 1447.
+- [ ] Notice that the samples from the Egyptian population end on row 1446 while the samples from the Gujarati population begin on row 1447.
+
+</details>
+
+<details><summary>Gujarati -> Mexican</summary>
+
+- [ ] Scroll to row 1550.
+- [ ] Notice that the samples from the Gujarati population end on row 1549 while the samples from the Mexican population begin on row 1550.
+
+</details>
+
+<details><summary>Mexican -> British</summary>
+
+- [ ] Scroll to row 1614.
+- [ ] Notice that the samples from the Mexican population end on row 1613 while the samples from the British population begin on row 1614.
+
+</details>
+
+<details><summary>British -> Italian</summary>
+
+- [ ] Scroll to row 1705.
+- [ ] Notice that the samples from the British population end on row 1704 while the samples from the Italian population begin on row 1705.
+
+</details>
+
+<details><summary>Italian -> Han Chinese</summary>
+
+- [ ] Scroll to row 1812.
+- [ ] Notice that the samples from the Italian population end on row 1811 while the samples from the Han Chinese population begin on row 1812.
+
+</details>
+
+</details>
+
+You will need to bring the column names over for the data.
+
+<details><summary>How to bring over column names</summary>
+
+:::{.panel-tabset}
+
+#### Option 1
+
+- [ ] Copy the column names from row 1 in the `ADMIXTURE_ancestry_props` sheet.
+- [ ] Paste the column names starting at C1 in the `Testing Sort 2` sheet.
+
+#### Option 2
+
+- [ ] Insert the following formula at C1 in the `Testing Sort 2` sheet.
+
+```{.default}
+=ADMIXTURE_ancestry_props!A1
+```
+
+- [ ] Grab the bottom right corner of the cell with your cursor and drag to the right through cell K1 so that formula updates for each column.
+
+:::
+
+</details>
 
 ::: {.emphasis_block}
 
-Ordering or sorting data was valuable for making the populations appear in the order we wanted for the plot in R, and this specific example in `Testing Sort 2` will be useful in building the plot in the next section of the Case Study.
+Ordering or sorting data was valuable for making the populations appear in the order we wanted for the plot in R, and this specific example in `Testing Sort 2` will be useful in building the plot in the [next section](https://www.opencasestudies.org/ocs-ripples-ancestry/#data-visualization) of the Case Study.
 :::
 
-### Wide to Long Transformation
+### R
+
+We want to make our data a class called factor because this allows us to order our data in a specific way. This sorting will impact the order in which the populations are displayed in our visualization later.
+
+- [ ] We can do so using the `factor` function and we can specify the order of our levels for the populations. 
+
+```{r}
+
+ancestry_props <- ancestry_props %>%
+         mutate(pop = factor(pop,
+                      levels = c("Nama", "Zulu", 
+                                 "Mende", "Esan", 
+                                 "Yoruba", "Mandinka", 
+                                 "African Caribbean", "African American", 
+                                 "Banyarwanda", "Banyankole", 
+                                 "Bakiga", "Barundi", 
+                                 "Rwandese", "Baganda", 
+                                 "Luhya", "Gumuz", 
+                                 "Somali", "Wolayta", 
+                                 "Oromo", "Amhara", 
+                                 "Egyptian", "Gujarati", 
+                                 "Mexican", "British", 
+                                 "Italian", "Han Chinese"))
+            ) 
+
+```
+
+:::
+
+## Wide to Long Transformation
+
+:::{.panel-tabset}
+
+### Google Sheets
 
 Unlike in R, Google Sheets uses data from a wide format when making graphs, so transforming wide data to long data is not necessary for the data visualization steps of this case study. 
 
@@ -1495,87 +2310,55 @@ The column names were not brought over. If you wanted to add them:
 
 </details>
 
-## R
+### R
 
-First let's take a look at our data. 
+The [Data Analysis](https://www.opencasestudies.org/ocs-ripples-ancestry/#data-analysis) and the [Continued Learning](https://www.opencasestudies.org/ocs-ripples-ancestry/#continued-learning) sections of the case study will work with data in a "long form". 
 
-- [ ] In R we can do that by using the `head` function which shows us the top 6 lines of the data. Or we can click on the data from the Environment pane of R Studio if we are using R Studio:
+<details><summary>Why the long form?</summary>
 
-```{r}
-head(ancestry_props)
+For the [Continued Learning section](https://www.opencasestudies.org/ocs-ripples-ancestry/#continued-learning), we will use the package `ggplot2` to plot the data in a way that we have detailed control over the aesthetics. In order for `ggplot2` to work well with the data, the data needs to be in the long form.
+
+ </details> 
+
+```{r, echo = FALSE}
+ottrpal::include_slide("https://docs.google.com/presentation/d/1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8/edit?slide=id.g3fa5dc926b3_0_36#slide=id.g3fa5dc926b3_0_36")
 ```
 
-- [ ] Let's use the `distinct` function to check that we have all the distinct populations we expect:
+In the example above, each sample originally had a single row for its data with different columns having different k proportions. Rows summed to 1. However, looking at the same data transformed to be long form, each sample now has multiple rows with only one column having proportions, but the corresponding value in the "subcategory" column tells you which k proportion that is.
+
+This long form will allow us to work with all of the k columns at once. 
+
+- [ ] To do so we will use a function called `pivot_longer`. We need to specify (1: `cols`) what columns to pivot, (2: `values_to`) what to name the new column where the values will go, and (3: `names_to`) what to name the column were the original column names will be used as values. 
+
 
 ```{r}
-dplyr::distinct(ancestry_props, pop) 
-```
-
-- [ ] This shows only some of the names, and we can see that there are 29 values, so let's add a print statement to show more.
-
-```{r}
-distinct(ancestry_props, pop) %>% print(n = 29)
-```
-
-
-We want the names of our populations to match that of the paper, we know from the authors what some of these abbreviations stand for and we can tell that some are just slightly different like `Egyptians` vs `Egyptian`. Here we will modify the pop column (also known as variable) to reflect the full name. 
-
-This is really powerful because instead of going in and replacing every value where these occurred by hand, we can do it very quickly in R and we have a record of how we changed the data.
-
-- [ ] To do this we need to use the `mutate` function to change the variable and we need the `case_when` function to help us recode those abbreviated values to the full name. We will also include a .default = pop statement so that anything we don't specify stays as it was. 
-
-```{r}
-ancestry_props <- ancestry_props %>%
-         dplyr::mutate(pop = case_when(
-                         pop == "ACB" ~ "African Caribbean",
-                         pop == "ASW" ~ "African American",
-                         pop == "CHB" ~ "Han Chinese",
-                         pop == "Egyptians" ~ "Egyptian",
-                         pop == "ESN" ~ "Esan",
-                         pop == "GBR" ~ "British",
-                         pop == "GIH" ~ "Gujarati",
-                         pop == "GWD" ~ "Mandinka",
-                         pop == "LWK" ~ "Luhya",
-                         pop == "MSL" ~ "Mende",
-                         pop == "MXL" ~ "Mexican",
-                         pop == "Nama/Khoe-San" ~ "Nama",
-                         pop == "RwandeseUgandan" ~ "Rwandese",
-                         pop == "uganda_gwas_unknown" ~ NA_character_,
-                         pop == "Batooro" ~ NA_character_,
-                         pop == "Nyanjiro(Tanzania)" ~ NA_character_,
-                         pop == "TSI" ~ "Italian",
-                         pop == "YRI" ~ "Yoruba",
-                         .default = pop))
-
+ancestry_long <- ancestry_props %>%
+  tidyr::pivot_longer(cols = starts_with("k"), values_to = "prop", names_to = "which_k")
 
 ```
 
-- [ ] We can check our work by using the `distinct` function again to see how many and what unique values for `pop` we have now:
+- [ ] Let's check our work with `head` again.
 
 ```{r}
-distinct(ancestry_props, pop)
-```
-
-- [ ] Next, we want to make our data a class called factor because this allows us to order our data in a specific way. We can do so using the `factor` function and we can specify the order of our levels for the populations. 
-
-```{r}
-
-ancestry_props <- ancestry_props %>%
-         mutate(pop = factor(pop,
-                      levels = c("Nama", "Zulu", "Mende", "Esan", "Yoruba", "Mandinka", "African Caribbean", "African American", "Banyarwanda", "Banyankole", "Bakiga", "Barundi", "Rwandese", "Baganda", "Luhya", "Gumuz", "Somali", "Wolayta", "Oromo", "Amhara", "Egyptian", "Gujarati", "Mexican", "British", "Italian", "Han Chinese"))
-            ) 
+head(ancestry_long)
 
 ```
 
-- [ ] Next we want to remove rows where we had NA values. We always want to be careful about what these mean and if we should remove them. In our case we can't use them to recreate the plot, so we will drop them. Again this step could take quite a bit of time in Excel or Google Sheets (depending on how manually we did it) and we could accidentally remove rows that we don't want to remove!
+Nice! Now we have all our k values in one column and another column indicating what k it came from. 
 
-```{r}
+:::
 
-ancestry_props <- ancestry_props %>%
-  tidyr::drop_na() # dropping a few samples that had no data
-```
+## Saving the data
 
-- [ ] Now let's save our clean data using the write.table function. 
+:::{.panel-tabset}
+
+### R
+
+We want to save both of the datasets that we've wrangled so far: the wide data (`ancestry_props`) and the long data (`ancestry_long`).
+
+#### Wide data: `ancestry_props`
+
+- [ ] Now let's save our clean, wide data using the `write.table` function. 
 
 ```{r}
 write.table(ancestry_props, file = here("data/wrangled/ADMIXTURE_ancestry_props.Q"),
@@ -1584,6 +2367,38 @@ write.table(ancestry_props, file = here("data/wrangled/ADMIXTURE_ancestry_props.
             sep = "\t")
 ```
 
+#### Long data: `ancestry_long`
+
+- [ ] Next, let's save our clean, long data using the `write.table` function. We'll change both which variable we are saving and the file name for where we're saving it.
+
+```{r}
+write.table(ancestry_long, file = here("data/wrangled/ADMIXTURE_ancestry_props_long.Q"),
+            row.names = FALSE,
+            quote = FALSE,
+            sep = "\t")
+```
+
+:::
+
+:::{.think_question}
+::::{.think_question_header}
+Question Opportunity
+::::
+::::{.inner_block}
+Does the order of the wrangling steps matter?
+
+<details><summary>Hint</summary>
+
+Especially when thinking about the steps in R, is there one step that you did that impacted another step?
+
+</details>
+
+<details><summary>Answer</summary>
+
+Yes, often the order of wrangling steps matters. In this specific case, we set some population labels to NA within the "Mutating or Substituting Values" section. The rows with these NAs were then filtered out within the "Filtering out values" section later. If we had switched the order of these sections, we would have some rows with NAs values still in the dataset at the end of the section.
+
+</details>
+::::
 :::
 
 ***
@@ -1595,6 +2410,12 @@ write.table(ancestry_props, file = here("data/wrangled/ADMIXTURE_ancestry_props.
 As a reminder our goal is to recreate the following figure:
 
 <img src="resources/images/nat_com_fig.png" alt="Nat Comm image to replicate">
+
+This plot appears to be a stacked bar graph.
+
+<!--
+avocado Explain more about the plot
+-->
 
 :::{.panel-tabset}
 
@@ -1623,6 +2444,7 @@ ottrpal::include_slide('https://docs.google.com/presentation/d/1fmPgoGk8KCZvRQx9
 - [ ] Switch the "Stacking" selection from "None" to "100%". 
 
 Now the vertical white stripes are not visible in the chart and the Chart type was automatically updated to "100% stacked column chart". Every sample has a single vertical line where the proportions for each of the ancestry clusters is represented in that vertical line.
+
 - [ ] The X-axis shows "pop" with an additional label for "id". Click the circled "x" next to the "id" label to remove it. 
 
 Now the chart doesn't have that white bar in the middle with the sample IDs. 
@@ -1702,6 +2524,8 @@ To visualize our data, we can use an R package called `xadmix` that is meant spe
     * We will specify `FALSE` so that these are **not** shown in the plot. 
 * The color palette that we would like to use to represent each k (`palette`).
 
+\
+
 - [ ] Run this code to create the plot:
 
 ```{r}
@@ -1720,11 +2544,204 @@ xadmix::admix_barplot(ancestry_props,
                     )
 ```
 
-avocado: 
-* Show that `sortkey` argument will sort within the facets for that one column. 
-* Show that setting `noclip = TRUE` would make it so population labels are not cut-off, however they overlap.
-  * Because this means it no longer returns an object, there's nothing we can do about it.
-  * However, we can instead use that the function is [splitting out and labeling these groups with `facet_grid`](https://github.com/lschoenm/xadmix/blob/3a59aac05a919208e21a2392d0a9076128d57bee/R/plots.R#L151-L154) and we can edit how those facet labels look by adding: `theme(strip.text.x = element_text(angle=90, hjust=1))` to the end, so they will be angled, but visible.
+This plot doesn't quite match the plot we're trying to recreate from the commentary, but it's not bad -- especially considering how few lines of code we needed to make it!
+
+Some differences between this plot and the commentary plot include:
+
+1. Population labels are cutoff / hard to read.
+1. Plot is horizontal instead of vertical.
+1. The bars within each facet aren't sorted in the same way.
+
+
+<details><summary>Making the population labels more readable</summary>
+
+Adding `noclip = TRUE` to the `admix_barplot` function makes it so that the population labels are no longer cutoff.
+
+```{r}
+xadmix::admix_barplot(ancestry_props, 
+                      K = 3:ncol(ancestry_props), 
+                      grouping = "pop", 
+                      individuals = 2, 
+                      names = FALSE, 
+                      palette = rev(c("#30A9E1",
+                                  "#A41252",
+                                  "#EC5D25", 
+                                  "#056EB5", 
+                                  "#2BA06A", 
+                                  "#2B284B", 
+                                  "#FFE6AD")),
+                      noclip = TRUE
+                    )
+```
+
+However, now they overlap. 
+
+If we [read the documentation](https://cran.r-project.org/web/packages/xadmix/refman/xadmix.html), we see that by adding `noclip = TRUE`, the function no longer returns a ggplot object and so we can't add any customizations to it if we're using that argument. Let's not use that argument and just try to adjust the population labels.
+
+```{r}
+admix_barplot(ancestry_props, 
+              K = 3:ncol(ancestry_props), 
+              grouping = "pop", 
+              individuals = 2, 
+              names = FALSE, 
+              palette = rev(c("#30A9E1",
+                              "#A41252",
+                              "#EC5D25", 
+                              "#056EB5", 
+                              "#2BA06A", 
+                              "#2B284B", 
+                              "#FFE6AD"))) + 
+  ggplot2::theme(strip.text.x = ggplot2::element_text(angle=90, 
+                                                      hjust=1))
+```
+
+Now the labels are angled, but (mostly) visible and readable.
+
+
+:::{.troubleshooting}
+
+Some of the labels, particularly those associated with populations with fewer individuals/narrower facets, are still somewhat cutoff. However, this is a plot sizing issue. If you're using RStudio, drag the side border of the plot pane to expand the preview. Alternatively, use the "Export" > "Copy to Clipboard..." option from the plot pane. You can drag the bottom right corner of the pop-up window to resize the plot, and it will update the plot's height and width. You can use these numbers together with [`ggsave`](https://ggplot2.tidyverse.org/reference/ggsave.html) to ensure you have a copy of the plot correctly sized with visible labels. For example:
+
+```{r}
+ggplot2::ggsave(here("img", "xadmix_ancestry.png"), 
+                             width = 1046, 
+                             height = 639, 
+                             units = "px")
+```
+
+:::
+
+</details>
+
+<details><summary>Making the plot horizontal</summary>
+
+Let's save this plot to a variable so we don't have to repeat the code over and over again:
+
+```{r}
+xadmix_plot <- admix_barplot(ancestry_props, 
+                      K = 3:ncol(ancestry_props), 
+                      grouping = "pop", 
+                      individuals = 2, 
+                      names = FALSE, 
+                      palette = rev(c("#30A9E1",
+                                  "#A41252",
+                                  "#EC5D25", 
+                                  "#056EB5", 
+                                  "#2BA06A", 
+                                  "#2B284B", 
+                                  "#FFE6AD"))
+                    )
+```
+
+First to make the plot horizontal instead of vertical, we can use the `coord_flip` function from the `ggplot2` package. However, without extra customizations, the plot does not appear how we would expect: the facets are messed up and the individual IDs are back
+
+```{r}
+xadmix_plot +
+    ggplot2::coord_flip()
+```
+
+With some additional customizations, it looks better:
+
+```{r}
+xadmix_plot +
+    coord_flip() +
+    ggplot2::facet_grid(
+        rows = ggplot2::vars(pop),
+        scales = "free_y",
+        space = "free_y",
+        switch = "y"
+    ) +
+    theme(
+        axis.text.y = ggplot2::element_blank(),
+        axis.ticks.y = element_blank()
+    )
+```
+
+With one more addition the population labels are easier to read too:
+
+```{r}
+xadmix_plot +
+    coord_flip() +
+    facet_grid(
+        rows = vars(pop),
+        scales = "free_y",
+        space = "free_y",
+        switch = "y"
+    ) +
+    theme(
+        axis.text.y = element_blank(),
+        axis.ticks.y = element_blank(), 
+        strip.text.y.left = element_text(angle = 0, 
+                                                  hjust = 1)
+    )
+```
+
+With this much additional code, it may be easier to just use the ggplot2 package completely -- something that we explore in the [Continued Learning section](https://www.opencasestudies.org/ocs-ripples-ancestry/#continued-learning) of the case study.
+
+</details>
+
+<details><summary>Sorting the bars</summary>
+
+The `sortkey` argument can be used to sort the bars within each facet. However, you can only provide one column name. Observe how the plots changes for a few different options:
+
+The `k3` (orange) cluster:
+
+```{r}
+admix_barplot(ancestry_props, 
+              K = 3:ncol(ancestry_props), 
+              grouping = "pop", 
+              individuals = 2, 
+              names = FALSE, 
+              palette = rev(c("#30A9E1",
+                              "#A41252",
+                              "#EC5D25", 
+                              "#056EB5", 
+                              "#2BA06A", 
+                              "#2B284B", 
+                              "#FFE6AD")),
+              sortkey = "k3"
+                    )
+```
+
+The `k5` (green) cluster:
+
+```{r}
+admix_barplot(ancestry_props, 
+              K = 3:ncol(ancestry_props), 
+              grouping = "pop", 
+              individuals = 2, 
+              names = FALSE, 
+              palette = rev(c("#30A9E1",
+                              "#A41252",
+                              "#EC5D25", 
+                              "#056EB5", 
+                              "#2BA06A", 
+                              "#2B284B", 
+                              "#FFE6AD")),
+                      sortkey = "k5"
+                    )
+```
+
+The `k1` (sky blue) cluster:
+
+```{r}
+admix_barplot(ancestry_props, 
+              K = 3:ncol(ancestry_props), 
+              grouping = "pop", 
+              individuals = 2, 
+              names = FALSE, 
+              palette = rev(c("#30A9E1",
+                              "#A41252",
+                              "#EC5D25", 
+                              "#056EB5", 
+                              "#2BA06A", 
+                              "#2B284B", 
+                              "#FFE6AD")),
+                      sortkey = "k1"
+                    )
+```
+
+</details>
 
 :::
 
@@ -1736,9 +2753,13 @@ avocado:
 
 We want to find the average proportion of ancestry for each of the clusters for individuals within each population. Once we've done this, we can find which cluster represents the greatest proportion of ancestry for individuals within each population.
 
+## Average proportions
+
+We want to find the average proportions of ancestry within each population. Rather than having >1900 rows for each individual and 7 columns (one for each cluster), we will have 26 rows (one for each population) and 7 columns (one for each cluster). The value within a cell will represent the average proportion of ancestry for all individuals in that population for that cluster. The averages in each row should sum to 1 (or nearly 1). 
+
 ::: {.panel-tabset}
 
-## Google Sheets
+### Google Sheets
 
 - [ ] Click the `+` (Add Sheet) button on the bottom left of the Google Sheet.
 - [ ] Name the new sheet "Averages".
@@ -1748,8 +2769,10 @@ We want to find the average proportion of ancestry for each of the clusters for 
 =QUERY(ADMIXTURE_ancestry_props!A2:I1914, "Select A, AVG(C), AVG(D), AVG(E), AVG(F), AVG(G), AVG(H), AVG(I) WHERE A IS NOT NULL GROUP BY A")
 ```
 
+This formula uses the [QUERY function](https://support.google.com/docs/answer/3093343?hl=en) to select the populations in column A and group by the values in that column. Then to find the averages within each column (for the clusters) for each of those groups.
+
 - [ ] In I1 of the sheet "Averages", enter a column name like "Sum"
-- [ ] In I2 of the sheet "Averages", paste the following formula:
+- [ ] In I2 of the sheet "Averages", paste the following formula that uses the [SUM function](https://support.google.com/docs/answer/3093669?hl=en):
 
 ```{.default}
 =SUM(B2:H2)
@@ -1759,6 +2782,55 @@ We want to find the average proportion of ancestry for each of the clusters for 
   - [ ] Copy/paste or drag
 - [ ] Notice that the sums should be 1, really close to 1, or would at least reasonably round to 1.
 
+### R
+
+Here we will apply various functions to preform the analysis in R:
+
+- [ ] First, we want to group the individuals by their population and then, within each group, summarize the mean for each cluster / k column. To do this, we can ask R to think of our data by these groups. The `group_by` function can help subsequent functions to be applied based on these groups. 
+
+Next, we want to get the mean across all of the k columns. The names for each of these columns  starts with a k we can use one of the [tidyselect helper functions](https://tidyselect.r-lib.org/reference/language.html) to help us select all of these columns using the `starts_with` function. We have to specify that those functions start with the pattern of "k". Then the `across` functions helps us to apply the `mean` function using all of these columns that start with k.
+
+```{r}
+ancestry_props %>% 
+  dplyr::group_by(pop) %>% 
+  dplyr::summarize(dplyr::across(starts_with("k"), mean)) %>%
+  print(n=26, width = Inf)
+```
+
+
+- [ ] We can confirm that these averages sum to about 1 by adding the proportions in the k1-k7 columns together. We will use the `mutate` function to create a new column where we add together the values from the k1-k7 columns.
+
+```{r}
+ancestry_props %>% 
+  group_by(pop) %>% 
+  summarize(dplyr::across(starts_with("k"), mean)) %>%
+  mutate(sumProps = k1 + k2 + k3 + k4 + k5 + k6 + k7) %>%
+  print(n=26, width = Inf)
+```
+
+If we have a lot of columns we need to add together, this method that lists them explicitly isn't efficient. Alternatively, we can utilize a pattern within the dataset to more efficiently select the columns we add together:
+
+- [ ] We can confirm that these averages sum to about 1 using the `rowSums` function. This function sums all of the values from each column in a row. We can make a new column called `sumProps` using the `mutate` function and apply the `rowSums` function to the columns that start with the letter "k". In this case we need the `pick` function to tell the `rowSums` function to apply to all the columns starting with "k".  Here we can't use `across` again to do what we want, because we don't want to sum all the numbers in each column vertically, instead we want to sum the numbers across each column horizontally. We ultimately want one number per row instead of one number per column.
+
+```{r}
+ancestry_props %>% 
+  group_by(pop) %>% 
+  summarize(across(starts_with("k"), mean)) %>%
+  mutate(sumProps = rowSums(pick(starts_with("k")))) %>%
+  select(c(pop, sumProps)) %>%
+  print(n=26)
+```
+
+:::
+
+## Max proportion
+
+Which cluster represents the greatest proportion of ancestry? In this case, for each population, we want to know which cluster has the highest proportion of ancestry. 
+
+:::{.panel-tabset}
+
+### Google Sheets
+
 - [ ] In J1 of the sheet "Averages", enter a column name like "Which Max"
 - [ ] In J2 of the sheet "Averages", paste the following formula:
 
@@ -1766,27 +2838,78 @@ We want to find the average proportion of ancestry for each of the clusters for 
 =XLOOKUP(MAX(B2:H2), B2:H2, ADMIXTURE_ancestry_props!C$1:I$1)
 ```
 
+This formula utilizes the [XLOOKUP function](https://support.google.com/docs/answer/12405947?hl=en) together with the [MAX function](https://support.google.com/docs/answer/3094013?hl=en) to return which column has the maximum value across a range.
+
 - [ ] Propagate this formula to the other 25 rows in the column.
 
-## R
+### R
 
-avocado Explain use of anonymous functions and link to the style guide: https://style.tidyverse.org/functions.html#anonymous-functions
+- [ ] To figure out which cluster has the highest proportion of ancestry for each population, we look at which of the cluster columns has the maximum average value (for each row). One way to do this is to turn the data sideways so that all the cluster information for each population is in a single column, then we can find the maximum value. To do this we can use the `pivot_longer` function and tell R to pivot just the k columns. We can do this with `starts_with("k")` again.
 
-- [ ] Here we will apply these functions to preform the analysis in R:
+```{r}
+ancestry_props %>% 
+  group_by(pop) %>% 
+   summarize(across(starts_with("k"), mean)) %>% 
+   pivot_longer(starts_with("k"))
+```
+
+Now we can see that this has turned our data sideways and for each population we have all the k1-7 proportion values listed together. The proportion values are now all listed in the value column and the name column lists what cluster they correspond to (these are the old column names).
+
+
+- [ ] We can now group by population pop column again and find the maximum value in the value column using the slice_max() function. Here we just add on to what we did before:
+
+```{r}
+ancestry_props %>% 
+  group_by(pop) %>% 
+   summarize(across(starts_with("k"), mean)) %>% 
+   pivot_longer(starts_with("k")) %>% 
+   group_by(pop) %>% 
+   slice_max(value) %>% 
+   print(n = 26)
+```
+
+Now we can see how the maximum k for each population compares with what we see in our plot. 
+
+<details> <summary> See another way of doing this without pivoting the data </summary>
+
+```{r}
+ancestry_props %>% 
+  group_by(pop) %>% 
+  summarize(across(starts_with("k"), mean)) %>%
+  mutate(sumProps = rowSums(pick(starts_with("k")))) %>%
+  dplyr::rowwise() %>%
+  mutate(max_k_for_pop = which.max(dplyr::c_across(starts_with("k")))) %>%
+  print(n=26, width = Inf)
+```
+
+- [ ] To make this more understandable, we can add a "k" in front of the numbers so they directly relate to cluster names:
+
+```{r}
+ancestry_props %>% 
+  group_by(pop) %>% 
+  summarize(across(starts_with("k"), mean)) %>%
+  mutate(sumProps = rowSums(pick(starts_with("k")))) %>%
+  rowwise() %>%
+  mutate(max_k_for_pop = which.max(c_across(starts_with("k")))) %>%
+  mutate(max_k_for_pop = paste0("k", max_k_for_pop)) %>%
+  print(n=26, width = Inf)
+```
+
+- [ ] Now we will put it all together and store the results in an object called `avg_props`. This is commonly done in analyses so that a full set of instructions for a piece of an analysis can be run together:
 
 ```{r}
 avg_props <- ancestry_props %>% 
-  dplyr::group_by(pop) %>% 
-  dplyr::summarize(dplyr::across(starts_with("k"), \(x) mean(x))) %>% 
-  dplyr::rowwise() %>%
-  mutate(max_k_for_pop = which.max(dplyr::c_across(starts_with("k")))) %>%
-  mutate(max_k_for_pop = paste0("k", max_k_for_pop)) %>%
-  mutate(sumProps = rowSums(pick(starts_with("k"))))
+  group_by(pop) %>% 
+  summarize(across(starts_with("k"), mean)) %>% 
+  mutate(sumProps = rowSums(pick(starts_with("k")))) %>%
+  rowwise() %>%
+  mutate(max_k_for_pop = which.max(c_across(starts_with("k")))) %>%
+  mutate(max_k_for_pop = paste0("k", max_k_for_pop))
 
 avg_props %>% 
   print(n=nrow(avg_props), width = Inf)
 ```
-
+ </details>
 :::
 
 ***
@@ -1884,41 +3007,17 @@ While we have created an admixture bar graph in the Data Visualization section o
 
 To visualize our data in a way that more closely resembles the plot from the commentary, we will use `ggplot` to create the stacked bar graph from our data. This way, we'll have more control over the aesthetics of the plot. 
 
-:::{.column-margin}
-Add question opportunity box describing use of ggplot and steps.
-:::
+:::{.think_question}
+::::{.think_question_header}
+Question Opportunity
+::::
+::::{.inner_block}
+
+How would you use the `ggplot2` package to create a stacked bar graph that more closely resembles the [plot from the commentary](https://www.nature.com/articles/d41586-022-03252-z) (than the plot from the Data Visualization section of the case study does)?
 
 <details><summary>Steps for solution</summary>
 
-However, for `ggplot` to work well with the data, we will first need to make it into a form called long form. 
-
-```{r, echo = FALSE}
-ottrpal::include_slide("https://docs.google.com/presentation/d/1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8/edit?slide=id.g3fa5dc926b3_0_36#slide=id.g3fa5dc926b3_0_36")
-```
-
-In the example above, each sample originally had a single row for its data with different columns having different k proportions. Rows summed to 1. However, looking at the same data transformed to be long form, each sample now has multiple rows with only one column having proportions, but the corresponding value in the "subcategory" column tells you which k proportion that is.
-
-This long form will allow us to work with all of the k columns at once. 
-
-- [ ] To do so we will use a function called `pivot_longer`. We need to specify (1: `cols`) what columns to pivot, (2: `values_to`) what to name the new column where the values will go, and (3: `names_to`) what to name the column were the original column names will be used as values. 
-
-
-```{r}
-ancestry_long <- ancestry_props %>%
-  tidyr::pivot_longer(cols = starts_with("k"), values_to = "prop", names_to = "which_k")
-
-```
-
-- [ ] Let's check our work with `head` again.
-
-```{r}
-head(ancestry_long)
-
-```
-
-Nice! Now we have all our k values in one column and another column indicating what k it came from. 
-
-Now we will use this to make a plot like the one in the paper. We will use the `ggplot` function of the `ggplot2` package. This is a famous R package for making visualizations. First we need to specify our aesthetics with the `aes` function to indicate what data will be on what axis and how we might color or group our data. In our case we want `id`(which is the gene name)  on the y axis, `prop` on the x axis, and we want to color by what k it came from (`which_k`).  
+Now we will use the long form data we saved earlier to make a plot like the one in the paper. We will use the `ggplot` function of the `ggplot2` package. This is a famous R package for making visualizations. First we need to specify our aesthetics with the `aes` function to indicate what data will be on what axis and how we might color or group our data. In our case we want `id`(which is the gene name)  on the y axis, `prop` on the x axis, and we want to color by what k it came from (`which_k`).  
 
 - [ ] We will create a bar plot so we need to specify that with the `geom_bar` function. We need to tell R to plot the raw values of y, and we can do that using the `stat = "identity"` argument. Otherwise, it would count the number of rows for unique values in x. 
 
@@ -1937,7 +3036,7 @@ OK not bad! We have made a plot that kinda looks like what we are trying to recr
 - Our y-axis isn't readable. 
 - We have different colors than the original plot.  
 
-OK first let's try to tackle those white lines. If we add an argument of `width = 1` to our `geom_bar()` function, this will allow all the bars to touch each other with no space between them. In other words they will take up the full space (up to 1). We can see how this looks compared to a plot with a smaller width argument. 
+OK first let's try to tackle those white lines. If we add an argument of `width = 1` to our `geom_bar` function, this will allow all the bars to touch each other with no space between them. In other words they will take up the full space (up to 1). We can see how this looks compared to a plot with a smaller width argument. 
 
 - [ ] First let's try a much smaller width of .1. Here we can see that this makes a large amount of gray or white space between all the groups. 
   
@@ -1960,12 +3059,12 @@ ancestry_long %>%
 ```
 Nice, that is looking more like the plot we are aiming for.
 
-Ok now let's try to tackle that y-axis - it is basically impossible to see what is happening right now. Let's try filtering our data first to just one population to make sure we are seeing what we expect and then we will clean it up. We can use the `filter()` function to filter our data. We need to specify that we are looking for a specific string value such as "Amhara" for the rows of the `pop` column. Therefore we can use `filter(pop == "Amhara")`. We need a double equal sign to tell R that we need a value exactly equal to the string. A single equal sign is often used to indicate values for arguments like when we used `width = 1`. So when R needs to know about a condition of equality or that a value needs to equal something specific, we need use two equal signs. 
+Ok now let's try to tackle that y-axis - it is basically impossible to see what is happening right now. Let's try filtering our data first to just one population to make sure we are seeing what we expect and then we will clean it up. We can use the `filter` function to filter our data. We need to specify that we are looking for a specific string value such as "Amhara" for the rows of the `pop` column. Therefore we can use `filter(pop == "Amhara")`. We need a double equal sign to tell R that we need a value exactly equal to the string. A single equal sign is often used to indicate values for arguments like when we used `width = 1`. So when R needs to know about a condition of equality or that a value needs to equal something specific, we need use two equal signs. 
 
 - [ ] Now let's try that out:
 
 ```{r}
-ancestry_long %>% dplyr::filter(pop == "Amhara" ) %>%
+ancestry_long %>% filter(pop == "Amhara" ) %>%
   ggplot(aes(y=id,
              x=prop,
              fill = factor(which_k))) +
@@ -1976,10 +3075,10 @@ ancestry_long %>% dplyr::filter(pop == "Amhara" ) %>%
 
 We can see from this that the y-axis is the value for the `id` column. We would instead like to have a label for the population.  
 
-Let's stick with filtering to just this one population so we can really see what is happening. Let's remove the ID label and then we can add a label for the full population. To remove the current y-axis, we can use the `theme()` function and use the `axis.text.y = element_blank()` argument to remove the values. This is a bit of a more complicated function. It has some specific requirements for how it is used, but it can change the look of nearly every aspect of a plot. See the [documentation for this function](https://ggplot2.tidyverse.org/reference/theme.html) to learn more. Basically, it can take many different options as things to modify, such as `axis.text.y`, which indicates that we want to modify the text of the y-axis and `element_blank()` is used to remove it.  We can also remove our legend for the clusters as we don't have that in the plot we are trying to replicate. We can use `legend.position = "none"` for that. This may seem a bit tricky but programmers and scientists would look up what the documentation suggests to know how to do this. 
+Let's stick with filtering to just this one population so we can really see what is happening. Let's remove the ID label and then we can add a label for the full population. To remove the current y-axis, we can use the `theme` function and use the `axis.text.y = element_blank()` argument to remove the values. This is a bit of a more complicated function. It has some specific requirements for how it is used, but it can change the look of nearly every aspect of a plot. See the [documentation for this function](https://ggplot2.tidyverse.org/reference/theme.html) to learn more. Basically, it can take many different options as things to modify, such as `axis.text.y`, which indicates that we want to modify the text of the y-axis and `element_blank()` is used to remove it.  We can also remove our legend for the clusters as we don't have that in the plot we are trying to replicate. We can use `legend.position = "none"` for that. This may seem a bit tricky but programmers and scientists would look up what the documentation suggests to know how to do this. 
 
 
-- [ ] Now let's add the `theme()` function here:
+- [ ] Now let's add the `theme` function here:
 
 ```{r}
 ancestry_long %>% filter(pop == "Amhara") %>%
@@ -2113,7 +3212,7 @@ Now let's take a look at the figure we are trying to replicate again.
 
 <img src="resources/images/nat_com_fig.png" alt="Nat Comm image to replicate">
 
-Looks like the major thing left now is the color. We can adjust it and make it match by using something called hex codes. These are very specific codes for colors. We can use the `scale_fill_manual()` function to color each of our clusters with the colors used in the original plot. We already figured out what these were, but you can check them using websites like https://imagecolorpicker.com/ to identify the original color hex codes. 
+Looks like the major thing left now is the color. We can adjust it and make it match by using something called hex codes. These are very specific codes for colors. We can use the `scale_fill_manual` function to color each of our clusters with the colors used in the original plot. We already figured out what these were, but you can check them using websites like https://imagecolorpicker.com/ to identify the original color hex codes. 
 
 - [ ] Now let's implement these ideas in R: We have also figured out which k matches which color by trying this out a bit, but here we add this to our plot code. 
 
@@ -2172,17 +3271,13 @@ ancestry_long %>%
 
 </details>
 
-:::{.column-margin}
-Use the output from Data Analysis section instead now.
-:::
-
 <details>
 
 <summary>We took this a step further to add the majority cluster column for the geographical regions that was shown in the original figure. Click here to learn how we did this. </summary>
 
-One more thing that the original plot has that our plot doesn't have is a bar on the far side for each population. This bar is showing which cluster represents the greatest amount of ancestry for that population group of individuals in the sample. We can use our results from the Data Analysis section of the case study to add this.
+One more thing that the original plot has that our plot doesn't have is a bar on the far side for each population. This bar is showing which cluster represents the greatest amount of ancestry for that population group of individuals in the sample. 
 
-To do this we need to figure out what the top k cluster is for each population and region.
+To do this we need our results from the [Data Analysis section](https://www.opencasestudies.org/ocs-ripples-ancestry/#data-analysis) of the case study where we found what the top k cluster is for each population and region: storing that in the `max_k_for_pop` column of the `avg_props` variable / data frame. 
 
 - [ ] Now let's implement these ideas in R: First let's save our original plot to an object so we can refer to it and add our new plot to it. Let's call it `plot1`. 
 
@@ -2210,9 +3305,9 @@ plot1 <- ancestry_long %>%
 plot1
 ```
 
-We already found the top k for each population earlier in the Data Analysis section, storing that in the `avg_props` variable / data frame and the `max_k_for_pop` column. 
+Now, let's work on the side color bar for each population. 
 
-Now, let's plot this, specifically we just want to have a color bar for each population, but to make sure we're sizing it properly, we should join the `avg_props` data frame to the `ancestry_long` data frame. Otherwise the facet panel sizes won't align well. However, we don't need all of the columns from `avg_props`. We really just want the `max_k_for_pop` and `pop` columns.
+To make sure we're sizing it properly, we should join the `avg_props` data frame to the `ancestry_long` data frame. Otherwise the facet panel sizes won't align well. (Because in `avg_props` each population has one value / line associated with it, but in `ancestry_long` each population has many lines associated with it.) However, we don't need to keep all of the columns from `avg_props`. We really just want the `max_k_for_pop` and `pop` columns.
 
 
 - [ ] Now let's implement these ideas in R: 
@@ -2253,7 +3348,7 @@ plot2 <- to_plot2 %>%
 ```
 
 
-- [ ] Now let's put our plots together. We can do so using the `patchwork` package. This allows us to combine plots with the plus sign. We can also specify how much width each should take up with the `plot_layout()` function. 
+- [ ] Now let's put our plots together. We can do so using the `patchwork` package. This allows us to combine plots with the plus sign. We can also specify how much width each should take up with the `plot_layout` function. 
 
 ```{r fig.width = 5.5, fig.height = 12}
 plot1 + plot2 +
@@ -2262,6 +3357,9 @@ plot1 + plot2 +
 plot1 
 ```
 </details>
+
+::::
+:::
 
 ***
 
@@ -2325,12 +3423,11 @@ glossary_table("glossary.yml")
   * ["How does Ancestry Testing work? Exploring Admixture Testing" Lesson plan from Personal Genetics Education & Dialogue](https://pged.org/resources/how-does-ancestry-testing-work-exploring-admixture-testing/)
   * ["What Genetic Ancestry Tests Mean (and What They Don't)" Video from Personal Genetics Education & Dialogue](https://pged.org/resources/what-genetic-ancestry-tests-mean-and-what-they-dont/)
 
+## **Session Info**
 
 ***
 
-## Session Info
-
-This section is to help others identify what version of R we used, what packages and the versions of those packages. The helps others in case they have any challenges reproducing our work. Here we use the `session_info()` function of the `sessioninfo` package to display this information. We specify a width for the output so it fits nicely.
+This section is to help others identify what version of R we used, what packages and the versions of those packages. The helps others in case they have any challenges reproducing our work. Here we use the `session_info` function of the `sessioninfo` package to display this information. We specify a width for the output so it fits nicely.
 
 :::{.panel-tabset}
 
@@ -2340,4 +3437,35 @@ This section is to help others identify what version of R we used, what packages
 options(width = 120)
 sessioninfo::session_info()
 ```
+:::
+
+## **Acknowledgments**
+
+***
+
+We would like to acknowledge [Joshua Bauman], [Rajiv McCoy], [Margaret Starostik], [Stephanie Yan], and [Matthew Chan] for their expert review of this case study.
+
+Icons are from [iconpacks](https://www.iconpacks.net/).
+
+<!--
+Avatars are from [avataaars](https://getavataaars.com/).
+-->
+
+<!--Author information-->
+
+[Joshua Bauman]: https://www.linkedin.com/in/joshua-bauman-903887234/
+[Rajiv McCoy]: https://mccoy-lab.org/
+[Margaret Starostik]: https://starostikm.github.io/
+[Stephanie Yan]: https://www.linkedin.com/in/stephaniemyan/
+[Matthew Chan]: https://www.linkedin.com/in/matthew-c-chan-0/
+
+### AI Attribution Statement
+
+This work was primarily human-created. AI was used to make stylistic edits, such as changes to structure, wording, and clarity. AI was prompted for its contributions, or AI assistance was enabled. AI-generated content was reviewed and approved. The following model(s) or application(s) were used: Google Gemini.
+
+<a href="https://aiattribution.github.io/statements/AIA-Ph-Se-Hin-R-?model=Google%20Gemini%2C%20-v1.0">
+    <img src="img/full_statement.svg" alt="AI Attribution statement" style="height: 25px; display: block;">
+</a>
+
+More information about this AI attribution can be found [here](https://aiattribution.github.io/).
 
