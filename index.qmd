@@ -796,7 +796,7 @@ We've already discussed that different people will likely group the same set of 
 
 <details><summary>Different clustering algorithms</summary>
 
-There are several types of clustering algorithms. One overarching type is hierarchical clustering. In hierarchical clustering, you can start with all of the data together and split it into smaller groups. This is also termed "divisive" or "top down" clustering. Alternatively, you can start with all of the data separated (one data point per group) and join it together into larger groups. This is also termed "agglomerative" or "bottom up" clustering. 
+There are several types of clustering algorithms. One overarching type is hierarchical clustering. In hierarchical clustering, you can start with all of the data together and split it into smaller groups. This is also termed "divisive" or "top down" clustering. Alternatively, you can start with all of the data separated (one data point per group) and join it together into larger groups. This kind of hierarchical clustering is also termed "agglomerative" or "bottom up" clustering. 
 
 Other algorithms use a predetermined number of clusters and partition similar data into those clusters based on their similarities/distances from the "center" of the cluster. K-means clustering is an example of this.
 
