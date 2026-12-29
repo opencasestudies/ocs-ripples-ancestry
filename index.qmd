@@ -3001,10 +3001,10 @@ We can see that indeed the sections appear to be more evenly sized for the 26 in
 
 Here are some suggested tasks or thought prompts for independent learners or students in a class to consider for continued learning. For students in a class, these could be homework assignments or in-class discussions or activities:
 
-- Coding practice: Learners could attempt to find the exact number of samples from each population in the commentary data. This could be done in Google Sheets or R.
-- Coding concepts: Think of another case where using code/programming instead of software like Excel or Google Sheets could be helpful in reducing monotonous, manual tasks? How could this help allow others to see what was done with the data? 
-- Statistical concepts: Think about some other cases in our world where something is unevenly sampled.
-- Biological concepts: How might uneven sampling impact research intended to examine disease and environmental exposures? Could there be situations where a specific population should be focused on?
+- **Coding practice**: Learners could attempt to find the exact number of samples from each population in the commentary data. This could be done in Google Sheets or R.
+- **Coding concepts**: Think of another case where using code/programming instead of software like Excel or Google Sheets could be helpful in reducing monotonous, manual tasks? How could this help allow others to see what was done with the data? 
+- **Statistical concepts**: Think about some other cases in our world where something is unevenly sampled.
+- **Biological concepts**: How might uneven sampling impact research intended to examine disease and environmental exposures? Could there be situations where a specific population should be focused on?
 
 
 
