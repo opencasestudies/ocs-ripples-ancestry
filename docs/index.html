@@ -93,8 +93,6 @@ div.csl-indent {
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="site_libs/bootstrap/bootstrap.min.css" rel="stylesheet" id="quarto-bootstrap" data-mode="light">
-<script src="site_libs/quarto-contrib/videojs/video.min.js"></script>
-<link href="site_libs/quarto-contrib/videojs/video-js.css" rel="stylesheet">
 <link href="site_libs/quarto-contrib/glossary/glossary.css" rel="stylesheet">
 <script src="site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
 <link href="site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
@@ -1300,13 +1298,15 @@ avocado List candy in the bag?
 </section>
 <section id="machine-learning-application" class="level2">
 <h2 class="anchored" data-anchor-id="machine-learning-application">Machine Learning application</h2>
-<p>Clustering is a machine learning task where unlabeled data is grouped based on similarities. Often, high dimensional data with a lot of characteristics or features is clustered with machine learning algorithms to find hidden patterns in the data. Sometimes dimensionality reduction will be used prior to or after this task so the data is less complex or easier to visualize. A common example dataset to show clustering with machine learning is the <a href="https://en.wikipedia.org/wiki/MNIST_database">handwritten digits dataset: “MNIST”</a> (this dataset does include labels, but they’re not used in training an algorithm).</p>
-<p>Classification is another machine learning task that shares similarities with clustering, however it uses labeled data to first learn the patterns and then classifies new data into the groups based off of what it learned. A common example dataset to show classification with machine learning is the <a href="https://en.wikipedia.org/wiki/Fashion-MNIST">fashion-MNIST dataset</a> with different images of clothing.</p>
+<p>Clustering is a machine learning task where data is grouped based on similarities. Often, data with a lot of characteristics or features is clustered with machine learning algorithms to find hidden patterns in the data. A common example dataset to show clustering with machine learning is the <a href="(https://en.wikipedia.org/wiki/MNIST_database)">handwritten digits dataset: “MNIST”</a>. The dataset is a collection of images where each image is one handwritten digit. Algorithms use this dataset to “learn” what these handwritten digits represent.</p>
+<p>Classification is another machine learning task that shares similarities with clustering, however it uses labeled data to first learn the patterns and then classifies new data into the groups based off of what it learned. Labeled data includes a tag or label, specifying classifications or groups. For example, each MNIST dataset image includes a tag or label specifying which numerical digit is depicted. A common example dataset to show classification with machine learning is the <a href="https://en.wikipedia.org/wiki/Fashion-MNIST">fashion-MNIST dataset</a> with different images of clothing. Each of these images includes a label specifying the piece of clothing that is pictured.</p>
 <details>
 <summary>
-Video showing the use of MNIST for clustering
+Additional MNIST resources
 </summary>
-<div class="quarto-video"><video id="video_shortcode_videojs_video1" class="video-js vjs-default-skin vjs-fluid" controls="" preload="auto" data-setup="{}" title=""><source src="https://archive.ics.uci.edu/dataset/683/mnist+database+of+handwritten+digits"></video></div>
+<p>Dataset description: <a href="https://archive.ics.uci.edu/dataset/683/mnist+database+of+handwritten+digits">https://archive.ics.uci.edu/dataset/683/mnist+database+of+handwritten+digits</a></p>
+<p>Video showing the use of MNIST for clustering:</p>
+<div class="quarto-video ratio ratio-16x9"><iframe data-external="1" src="https://www.youtube.com/embed/SrT6QkQUH4Q" title="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen=""></iframe></div>
 </details>
 <hr>
 </section>
@@ -5690,8 +5690,7 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
     </div>
   </div>
 </footer>
-<script>videojs(video_shortcode_videojs_video1);</script>
-<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","openEffect":"zoom","selector":".lightbox","loop":false,"descPosition":"bottom"});
+<script>var lightboxQuarto = GLightbox({"loop":false,"descPosition":"bottom","selector":".lightbox","openEffect":"zoom","closeEffect":"zoom"});
 (function() {
   let previousOnload = window.onload;
   window.onload = () => {
