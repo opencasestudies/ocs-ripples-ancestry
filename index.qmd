@@ -1442,7 +1442,7 @@ The dataset we are using for the Google Sheets activities doesn't have any missi
 naniar::vis_miss(ancestry_props)
 ```
 
-- [ ] Note that the legend shows that 0.2% of the whole data frame is missing data or NAs. Based on where the thin black line is in the visualization, it looks like the missing data is localized to the k1-k7 columns. It also seems like a small subset (but unknown number) of individuals have missing data.
+- [ ] Note that the legend shows that 0.2% of the whole data frame is missing data or NAs. Based on where the thin black line is in the visualization, it looks like the missing data is localized to the k1-k7 columns, near the bottom of the dataset. It also seems like a small subset (but unknown number) of individuals have missing data.
 
 - [ ] We can confirm that the missing data is localized to the k1-k7 columns by using the `gg_miss_var` function to visualize which columns of data specifically have missing data.
 
