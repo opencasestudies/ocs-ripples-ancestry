@@ -2778,6 +2778,19 @@ ancestry_props %>%
   print(n=26, width = Inf)
 ```
 
+
+- [ ] We can confirm that these averages sum to about 1 by adding the proportions in the k1-k7 columns together. We will use the `mutate` function to create a new column where we add together the values from the k1-k7 columns.
+
+```{r}
+ancestry_props %>% 
+  group_by(pop) %>% 
+  summarize(dplyr::across(starts_with("k"), mean)) %>%
+  mutate(sumProps = k1 + k2 + k3 + k4 + k5 + k6 + k7) %>%
+  print(n=26, width = Inf)
+```
+
+If we have a lot of columns we need to add together, this method that lists them explicitly isn't efficient. Alternatively, we can utilize a pattern within the dataset to more efficiently select the columns we add together:
+
 - [ ] We can confirm that these averages sum to about 1 using the `rowSums` function. This function sums all of the values from each column in a row. We can make a new column called `sumProps` using the `mutate` function and apply the `rowSums` function to the columns that start with the letter "k". In this case we need the `pick` function to tell the `rowSums` function to apply to all the columns starting with "k".  Here we can't use `across` again to do what we want, because we don't want to sum all the numbers in each column vertically, instead we want to sum the numbers across each column horizontally. We ultimately want one number per row instead of one number per column.
 
 ```{r}
