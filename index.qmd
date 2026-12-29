@@ -758,6 +758,10 @@ Because of the admixture that has been going on for multiple generations, how po
 
 Additionally, the definition of populations may also differ in scale. As mentioned earlier, ancestry can mean relationships across a couple of generations or tens of thousands of years. The 1000 Genome Project is an international research effort that previously aimed to create the most detailed reference of human genetic variation available at that time. Populations and superpopulations used by the 1000 Genomes Project that are both examples of creating population-esque categorizations. Superpopulations combine populations together, creating fewer overall categories. These categorizations don't have a single genetic or biological characteristic driving them, but rather are subjectively and arbitrarily defined groups. There are 26 ethnically or geographically defined groups in the 1000 Genomes Project. However, there are only 5 superpopulations -- each a composite grouping of the populations focusing on a broader continental definition - not based on an individual's current location, but instead their genetic ancestry. Given the mixing of populations throughout time, there may not be a single clear categorization for an individual into one of these populations or superpopulations.
 
+```{r echo = FALSE, fig.align = 'center', out.width = "100%", fig.alt = ""}
+ottrpal::include_slide("https://docs.google.com/presentation/d/1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8/edit?slide=id.h1ef38caaeab61e95_0_0#slide=id.h1ef38caaeab61e95_0_0")
+```
+
 <details><summary>Biologically continuous traits</summary>
 
 In a similar way, genetic variation of many traits is *clinal* or *biologically continuous* where both variation and the appearances of that variation occur on a spectrum with no clear points of separation into finite groups.
@@ -792,6 +796,10 @@ To group different items together, we should answer the following two questions 
 1. How do we decide what is similar? 
 1. How do we use whatever makes items similar to group them?
 
+```{r echo = FALSE, out.width = "100%", fig.align = 'center', fig.alt = ""}
+ottrpal::include_slide("https://docs.google.com/presentation/d/1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8/edit?slide=id.h6ae4be29b086e5e_0_0#slide=id.h6ae4be29b086e5e_0_0")
+```
+
 We've already discussed that different people will likely group the same set of things differently. @Dhaeseleer_2005 notes that different people answer the two previous questions differently leading to different algorithms or methods for clustering.
 
 <details><summary>Different clustering algorithms</summary>
@@ -806,7 +814,15 @@ This [IBM resource on clustering](https://www.ibm.com/think/topics/clustering) e
 
 Consider a bag of Halloween candy. There are actually many ways you could divide the candy by similar features. For example, you could consider whether the candy contains chocolate or has a fruit flavor, or you could consider the texture -- is each candy crunchy or chewy. Here we're using features (flavor or texture) to decide what is similar. Then, we would divide or split each candy out of the large bag based on the feature we chose: chocolate in one pile and fruit flavor in another. Perhaps we would subdivide the chocolate pile to put crunchy chocolate candy in a subgroup and chewy chocolate candy in another subgroup.
 
+```{r echo = FALSE, out.width = "100%", fig.align = 'center', fig.alt = ""} 
+ottrpal::include_slide("https://docs.google.com/presentation/d/1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8/edit?slide=id.h6ae4be29b086e5e_0_5#slide=id.h6ae4be29b086e5e_0_5")
+```
+
 Within the context of ancestry, we decide what is similar based on shared genetic variation, or SNPs. As discussed SNP variants may have been introduced through mutation and then may have continued to persist in a specific population or may have largely disappeared. We can try to group people by evaluating which SNP variants co-occur or seem to distinguish different groups.
+
+```{r echo = FALSE, out.width = "100%", fig.align = 'center', fig.alt = ""}
+ottrpal::include_slide("https://docs.google.com/presentation/d/1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8/edit?slide=id.h2da08ed5a7cde386_0_31#slide=id.h2da08ed5a7cde386_0_31")
+```
 
 <details><summary>What could drive genetic variation to persist?</summary>
 
@@ -821,13 +837,16 @@ Going back to our candy example, perhaps you want to divide the candy so that yo
 We can use math to help us identify a more optimal number of population groups based on our SNPs. Clustering algorithms help us to reduce the mathematical distances of individuals within our groups or in other words, find clusters that have more similar individuals, without the clusters overlapping too much. So the data that we have in this case study has been used to identify that 7 clusters generally distinguishes the individuals into groups quite well. Since humans are quite genetically similar, allowing for individuals to overlap across the clusters is helpful. Therefore, as we will see an individual could have a portion of its SNPs overlap more closely with more than one cluster. Rather than returning a single assignment for ancestry, ancestry analysis tools return estimates for proportions of different ancestries or groups **for each individual** (these proportions are related to how much genetic variation can be attributed to a source population). 
 
 <details><summary>Strict vs Soft Cluster Assignment</summary>
+
 Strict or rigid cluster assignment assigns one object or individual to one and only one cluster. 
 
 Soft cluster assignment can assign one object or individual to multiple groups. 
 
-<!--
-Avocado add figure
--->
+```{r echo = FALSE, fig.align = 'center', out.width = "100%", fig.alt = ""}
+ottrpal::include_slide("https://docs.google.com/presentation/d/1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8/edit?slide=id.h2da08ed5a7cde386_0_58#slide=id.h2da08ed5a7cde386_0_58")
+```
+
+If we were trying to group fruits and vegetables, we might not know which group to put a tomato in. It is a fruit botanically because it has seeds, but typically in cooking it is considered a vegetable. Strict or rigid clustering would make us assign it to one and only one group (either fruit or vegetable, but not both). Soft clustering allows us to assign it to both groups, reflecting that it is associated with both.
 
 </details>
 
@@ -852,7 +871,7 @@ When studying human genetic variation, two individuals who are biologically rela
 Consider that you have a bag of Halloween candy. As discussed in the [Context section](https://www.opencasestudies.org/ocs-ripples-ancestry/#clustering) of the case study, perhaps you want to figure out a way to divide that candy into groups so that you vary the kind of candy you eat until you are out of candy. Perhaps you also want to share with your aunt who only likes candy that isn't too sweet or with your cousin who really likes sour candy or a sibling that wants mostly chocolate. Split up the candy into groups considering its features or characteristics.
 
 <!--
-avocado Add figure showing candy/what is in the bag.
+avocado List candy in the bag?
 -->
 
 ## Color strips
