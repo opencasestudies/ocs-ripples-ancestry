@@ -447,7 +447,7 @@ Author information
 <h2 class="anchored" data-anchor-id="how-to-use-this-case-study">How to Use This Case Study</h2>
 <div style="border: 4px solid black; padding: 1em;">
 <p>The purpose of this collection of case studies is to provide experiential guides that demonstrate the process and decision-making involved in working with real data (or use of a data science best practice).</p>
-<p><strong>Estimated Reading Time: </strong> 146 minutes (Allow additional time to follow along and perform the activities.)</p>
+<p><strong>Estimated Reading Time: </strong> 147 minutes (Allow additional time to follow along and perform the activities.)</p>
 <details>
 <summary>
 <strong>How is this calculated?</strong>
@@ -1750,16 +1750,33 @@ Typical Q-matrix files
 <summary>
 How to build a formula for Google Sheets
 </summary>
-<!--
-avocado Add some basic tips about writing Google Sheets Formulas
--->
 <ul>
 <li>Uses functions</li>
 <li>Starts with <code>=</code></li>
-<li>Can be all uppercase or all lowercase</li>
-<li>Takes ‘arguments’ or ‘parameters’</li>
-<li>How to write a range</li>
-<li>How to reference a range in a different sheet</li>
+<li>Function name can be all uppercase or all lowercase</li>
+<li>Takes ‘arguments’ or ‘parameters’
+<ul>
+<li>These control what the function does and where it does it</li>
+<li>Provided within parentheses</li>
+<li>Separated by commas (<code>,</code>)</li>
+<li>Often an argument or parameter is used because we need to specify a data <strong>range</strong> (rows and columns): where should the function look or get data from?</li>
+<li>Other common parameters include:
+<ul>
+<li>TRUE or FALSE</li>
+<li>0 or 1</li>
+<li>A specific word (in quotes) that you’re looking for</li>
+</ul></li>
+</ul></li>
+<li>To write a range in a function you specify a column and a row number (where to start), use a colon (<code>:</code>) in between, and then specify a column and a row number
+<ul>
+<li><code>A:A</code> would look at the whole A column.</li>
+<li><code>B2:B126</code> would look at rows 2 through (and including) 126 in the B column.</li>
+<li><code>A1:C2</code> would look at 6 values: A1, A2, B1, B2, C1, and C2.</li>
+</ul></li>
+<li>If you are referencing a range in a different sheet (within the same overall Google Sheet file), you put the name of the sheet and an exclamation point (<code>!</code>) before each column and row number
+<ul>
+<li><code>Sheet1!A1:Sheet1!A26</code> would refer to rows 1-26 in column A of Sheet 1.</li>
+</ul></li>
 </ul>
 <div class="cell">
 <div class="cell-output-display">
@@ -5990,7 +6007,7 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
     </div>
   </div>
 </footer>
-<script>var lightboxQuarto = GLightbox({"loop":false,"openEffect":"zoom","descPosition":"bottom","closeEffect":"zoom","selector":".lightbox"});
+<script>var lightboxQuarto = GLightbox({"descPosition":"bottom","selector":".lightbox","loop":false,"openEffect":"zoom","closeEffect":"zoom"});
 (function() {
   let previousOnload = window.onload;
   window.onload = () => {
