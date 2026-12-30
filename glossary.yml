@@ -21,7 +21,7 @@ dotplot: |
 Duplication: |
   A type of mutation where a section of DNA is copied and added to the genome. This can happen during replication.
 Formulas: |
-  Filler.
+  An expression starting with `=` in Google Sheets or programs like Excel that tells how to calculate a value for a table cell using numbers and or information in a range of cells.
 Frameshift: |
   A type of mutation where the reading frame (3-base-pair segments called codons that are used to read DNA) is altered and the message can no longer be correctly read. [Types of mutations](https://evolution.berkeley.edu/dna-and-mutations/types-of-mutations/) 
 functional: |
