@@ -57,7 +57,7 @@ Population: |
 protein: |
   Proteins are essential for all living organisms, performing important tasks in the cell. They are important for immune responses, structural support, information transmission, and powering movement. Proteins are complex molecules comprised of a chain of amino acids. The sequence and identity of amino acids impact how a protein folds into its 3D structure and there many different possible structures. Proteins are the result of translation (DNA --> RNA --> Protein).
 reference genome: |
-  Filler.
+  A composite genome from multiple individuals used to map where in the genome sequences from sequencing come from
 replication: |
   When a cell divides, it first copies all of its DNA. This process is called replication. [NGRHI definition of Replication](https://www.genome.gov/genetics-glossary/DNA-Replication)
 Reproducibility: |
