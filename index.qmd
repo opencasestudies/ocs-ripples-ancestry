@@ -697,7 +697,11 @@ Genetic variation is considered necessary for survival. Scientists hypothesize t
 
 ### Summary
 
+An individual's DNA helps to determine who they are. While an individual's DNA is unique to that individual because of genetic variation and the mutations or variants that they have, everyone shares similar DNA. More than 99% of DNA is identical when comparing DNA across individuals. Certain genetic variants may be more common for certain populations or in certain areas of the world because it was passed down through families there, but such variation is not observed for everyone in that population.
+
 {{< video https://www.youtube.com/watch?v=-LK5lZnpC-4 >}}
+
+The application of genetic data and variation to ancestry will be discussed in the next section.
 
 ## Applications of genomic data to ancestry
 
