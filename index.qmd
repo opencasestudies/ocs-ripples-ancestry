@@ -287,13 +287,11 @@ Additional guidance to check or validate the AI response will be provided here.
 
 ::::
 
-</details>
+
 
 While these case studies follow similar formats and include the same sections and components, they each have some unique elements. 
 
-<!--
-Describe what is unique about this case study, or remove this paragraph!*
--->
+This case study demonstrates how to do the same work in Google Sheets and R. The goal of this is to demonstrate the benefits of programming languages for data analysis. 
 
 :::
 
