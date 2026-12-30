@@ -2052,7 +2052,7 @@ Yes, this matches the expected order for populations so far. We'd have to contin
 
 </details>
 
-<details><summary>Yoruba -> Mandinka</summary>
+<details><summary>Yoruba -> Mandinka</summary> 
 
 - [ ] Scroll to row 469.
 - [ ] Notice that the samples from the Yoruba population end on row 468 while the samples from the Mandinka population begin on row 469.
@@ -2926,7 +2926,23 @@ avg_props %>%
 
 ------------------------------------------------------------------------
 
-Synopsis of what we've done
+In this case study, we have learned about how defining ancestry groups using clustering can be tricky. We've learned that making such groups can be greatly impacted by the number of groups we decide to define and by the representativeness of our samples. We saw this in action through activities and through the motivating articles for this case study. These showed that if a small amount of samples are taken from Africa, genetically it appears to be a distinct and unified population. However, when a larger amount of samples are taken from the continent, we see that there are many different ancestral populations just within Africa. We also see that the genetic information overlaps with other populations around the world. This is important as self-reported ancestry is often used to help define populations for various reasons including identifying individuals for potential disease risk.  We can see that self-reported ancestry could result in obscuring very important information about an individual's genetic background that may not otherwise be captured. Furthermore, as we read earlier, physical traits such as skin tone are also not very informative for identifying an individual's genetic background. For example, although many people with dark skin tones may be good candidates for screening for sickle cell, there may be other people from other parts of the world with lighter skin tones who are also more likely to have sickle cell or sickle cell trait. If we simply screened only for individuals with dark skin tones, we would miss diagnosing people who need assistance [@Gebremeskel2026]. Conversely for diseases like cystic fibrosis which was thought to mainly affect people of European backgrounds and light skin tone, we now know that there are individuals from all over the world including those with dark skin tones who may be at risk and thus require screening at birth to avoid delayed diagnosis [@Wikipedia-cystic-fibrosis2026]. 
+
+We also learned about the process of working with genetic data. We learned that although we can manually modify data in programs like Excel or Google Sheets, this can be error prone and doesn't allow us to show others how the data has changed overtime. Alternatively, functions can help us to make changes in a more automatic way that reduces accidental errors and we can more easily show what was done to the data. This is especially true when using options like R where we can write out each step of what we did. This can help others to reproduce and verify our work. This helps build trust in the scientific process. 
+
+This table helps to describe the differences between using software like Google Sheets instead of coding our data analyses using languages such as R:
+
+|                             | Google Sheets                        | R                                                              |
+|-----------------------------|--------------------------------------|----------------------------------------------------------------|
+| Has functions               | Yes                                  | Yes                                                            |
+| Has its own specific syntax | Yes                                  | Yes                                                            |
+| Reviewable                  | Yes (but harder)                     | Yes                                                            |
+| Reproducible                | Much harder                          | Yes                                                            |
+| Speed                       | ▪ Quicker to start <br> ▪ Slower for complex tasks <br> ▪ Slower updates | ▪ Slower to start <br> ▪ Faster for complex tasks <br> ▪ Faster updates |
+| Amount of data              | Medium                               | High                                                           |
+
+
+
 
 ***
 
@@ -2934,7 +2950,51 @@ Synopsis of what we've done
 
 ------------------------------------------------------------------------
 
-Repeat Main Image
+Here is an image that summarizes the case study. We see that in the original article only 13.5% of the samples were from Africa, and in the following commentary 85% of the samples were from Africa. We saw that both articles divided the genetic data into 7 groups. However, because of the change in sampling, we can see that these 7 groups were partitioned differently across the globe. In the original paper with low sampling from Africa, we see that people from Africa had genetic information that appeared to be distinct from the other locations and only one ancestral group was found in Africa. In contrast, when there was high sampling from individuals from Africa, we saw that many of the ancestral 7 groups were found in Africa alone. We also see that some of these ancestral groups are found in other locations such as India or Mexico. Overall this shows that defining ancestral groups is very challenging and depends greatly on who gets sampled to be included in the study. As one [article](https://link.springer.com/article/10.1186/s12874-026-02917-x) puts it, "Genetic ancestry is, however, a continuum and making categories out of this continuum is like “slicing soup;” no matter where you cut, the soup stays mixed" [@Gebremeskel2026]. The commentary authors note that, "In an ideal world, all populations would be represented equally. Until that happens, we geneticists should think more carefully about what data we select for our analysis" [@Carlson_Henn_Al-Hindi_Ramachandran_2022].
+
+
+
+```{r, fig.alt="image shows that sampling 13.5% vs 85% from Africa yeilds very different clustering results for 7 populations, with 13.5% Africa appears as a distinct single population, with 85%, Africa appears richly diverse with overlap with many other populations like europe, America, and parts of India.", echo = FALSE, fig.align = "center"}
+ottrpal::include_slide("https://docs.google.com/presentation/d/18W_gsu21yp4Fl2BV9_EPrpJ-3kUuYeVXG6I6QHp23DE/edit?slide=id.h4da30fa6b6982c5_0_0#slide=id.h4da30fa6b6982c5_0_0")
+```
+
+<details><summary> Check out this paper that has more even sampling globally </summary>
+
+In this [paper samples were taken more evenly](https://www.nature.com/articles/s41586-024-07708-2) across the globe, you can see that [their plot in 1D](https://www.nature.com/articles/s41586-024-07708-2/figures/1) (which is basically the same as our plot but rotated) shows something in between the two plots we discussed (for the original paper figure and the commentary figure. We still see more than one population in Africa.
+
+For comparison, the original paper had 938 samples, the commentary had 1918 (before removing 5 samples that didn't work out), and this paper has 731 samples with 27–30 individuals per population (out of 26 populations). It would be really interesting to look at how many samples there were for each population in the previous studies. We can get a sense based on the relative heights of the populations included in the plots below.
+
+::: {.panel-tabset .white}
+
+#### Original Article Figure
+
+Here is the image from the original paper with 13.5 % of samples from Africa. You can see based on the height many samples were from East Asia:
+
+```{r, fig.alt="image shows the clustering results from the original paper with sampling of 13.5% and a large amount of sampels from East Asia and the Middle East, the height of the sections from each region gives an indication of how many samples there were from each region, Africa appears as a distinct single population.", echo = FALSE, fig.align = "center"}
+ottrpal::include_slide("https://docs.google.com/presentation/d/1OYlZHwDiMN3RzrjIenmY0dd6a0UWb3N9p_rNK5NNBaE/edit?slide=id.p#slide=id.p")
+```
+
+#### Commentary Figure
+
+Here is the image from the commentary with 85.5 % of samples from Africa. You can see from the heights of the sections that indeed most samples are from Africa:
+
+```{r, fig.alt="image shows the results with 85% of samples from Africa, Africa appears richly diverse with multiple population cluster colors that overlap with samples from europe, America, and parts of India.", echo = FALSE, fig.align = "center"}
+ottrpal::include_slide("https://docs.google.com/presentation/d/1OYlZHwDiMN3RzrjIenmY0dd6a0UWb3N9p_rNK5NNBaE/edit?slide=id.h1afc75b14facb263_0_1#slide=id.h1afc75b14facb263_0_1")
+```
+
+#### More Even Sampling Study Figure
+
+Here is the image with more even sampling and ~ 3-4% of samples from Africa (the figure has been rotated to match the others):
+
+```{r, fig.alt="image shows the rotated plot from the study with more even sampling. We can see that Africa individuals have a few different colors, more than the single color of the original study and less than the commentary study", echo = FALSE, fig.align = "center"}
+ottrpal::include_slide("https://docs.google.com/presentation/d/1OYlZHwDiMN3RzrjIenmY0dd6a0UWb3N9p_rNK5NNBaE/edit?slide=id.h1afc75b14facb263_0_7#slide=id.h1afc75b14facb263_0_7")
+```
+
+We can see that indeed the sections appear to be more evenly sized for the 26 individual populations for the final image. 
+
+</details>
+
+
 
 ***
 
@@ -2942,6 +3002,17 @@ Repeat Main Image
 # **Continued Learning**
 
 ------------------------------------------------------------------------
+
+Here are some suggested tasks or thought prompts for independent learners or students in a class to consider for continued learning. For students in a class, these could be homework assignments or in-class discussions or activities:
+
+- **Coding practice**: Learners could attempt to find the exact number of samples from each population in the commentary data. This could be done in Google Sheets or R.
+- **Coding concepts**: Think of another case where using code/programming instead of software like Excel or Google Sheets could be helpful in reducing monotonous, manual tasks? How could this help allow others to see what was done with the data? 
+- **Statistical concepts**: Think about some other cases in our world where something is unevenly sampled.
+- **Biological concepts**: How might uneven sampling impact research intended to examine disease and environmental exposures? Could there be situations where a specific population should be focused on?
+
+
+
+
 
 ## **Reinforcement Exercise**
 

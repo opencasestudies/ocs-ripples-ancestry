@@ -258,21 +258,6 @@ gtag('config', 'GTM-WPPFXSPS', { 'anonymize_ip': true});
   <li><a href="#synopsis" id="toc-synopsis" class="nav-link" data-scroll-target="#synopsis"><strong>Synopsis</strong></a></li>
   <li><a href="#summary-plot" id="toc-summary-plot" class="nav-link" data-scroll-target="#summary-plot"><strong>Summary Plot</strong></a></li>
   </ul></li>
-  <li><a href="#continued-learning" id="toc-continued-learning" class="nav-link" data-scroll-target="#continued-learning"><strong>Continued Learning</strong></a>
-  <ul class="collapse">
-  <li><a href="#reinforcement-exercise" id="toc-reinforcement-exercise" class="nav-link" data-scroll-target="#reinforcement-exercise"><strong>Reinforcement Exercise</strong></a></li>
-  </ul></li>
-  <li><a href="#additional-information" id="toc-additional-information" class="nav-link" data-scroll-target="#additional-information"><strong>Additional Information</strong></a>
-  <ul class="collapse">
-  <li><a href="#glossary" id="toc-glossary" class="nav-link" data-scroll-target="#glossary"><strong>Glossary</strong></a></li>
-  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references"><strong>References</strong></a></li>
-  <li><a href="#helpful-links" id="toc-helpful-links" class="nav-link" data-scroll-target="#helpful-links"><strong>Helpful Links</strong></a></li>
-  <li><a href="#session-info" id="toc-session-info" class="nav-link" data-scroll-target="#session-info"><strong>Session Info</strong></a></li>
-  <li><a href="#acknowledgments" id="toc-acknowledgments" class="nav-link" data-scroll-target="#acknowledgments"><strong>Acknowledgments</strong></a>
-  <ul class="collapse">
-  <li><a href="#ai-attribution-statement" id="toc-ai-attribution-statement" class="nav-link" data-scroll-target="#ai-attribution-statement">AI Attribution Statement</a></li>
-  </ul></li>
-  </ul></li>
   </ul>
 </nav>
 </nav>
@@ -462,7 +447,7 @@ Author information
 <h2 class="anchored" data-anchor-id="how-to-use-this-case-study">How to Use This Case Study</h2>
 <div style="border: 4px solid black; padding: 1em;">
 <p>The purpose of this collection of case studies is to provide experiential guides that demonstrate the process and decision-making involved in working with real data (or use of a data science best practice).</p>
-<p><strong>Estimated Reading Time: </strong> 131 minutes (Allow additional time to follow along and perform the activities.)</p>
+<p><strong>Estimated Reading Time: </strong> 139 minutes (Allow additional time to follow along and perform the activities.)</p>
 <details>
 <summary>
 <strong>How is this calculated?</strong>
@@ -4383,19 +4368,127 @@ See another way of doing this without pivoting the data
 <section id="synopsis" class="level2">
 <h2 class="anchored" data-anchor-id="synopsis"><strong>Synopsis</strong></h2>
 <hr>
-<p>Synopsis of what we’ve done</p>
+<p>In this case study, we have learned about how defining ancestry groups using clustering can be tricky. We’ve learned that making such groups can be greatly impacted by the number of groups we decide to define and by the representativeness of our samples. We saw this in action through activities and through the motivating articles for this case study. These showed that if a small amount of samples are taken from Africa, genetically it appears to be a distinct and unified population. However, when a larger amount of samples are taken from the continent, we see that there are many different ancestral populations just within Africa. We also see that the genetic information overlaps with other populations around the world. This is important as self-reported ancestry is often used to help define populations for various reasons including identifying individuals for potential disease risk. We can see that self-reported ancestry could result in obscuring very important information about an individual’s genetic background that may not otherwise be captured. Furthermore, as we read earlier, physical traits such as skin tone are also not very informative for identifying an individual’s genetic background. For example, although many people with dark skin tones may be good candidates for screening for sickle cell, there may be other people from other parts of the world with lighter skin tones who are also more likely to have sickle cell or sickle cell trait. If we simply screened only for individuals with dark skin tones, we would miss diagnosing people who need assistance <span class="citation" data-cites="Gebremeskel2026">(<a href="#ref-Gebremeskel2026" role="doc-biblioref">Gebremeskel et al. 2026</a>)</span>. Conversely for diseases like cystic fibrosis which was thought to mainly affect people of European backgrounds and light skin tone, we now know that there are individuals from all over the world including those with dark skin tones who may be at risk and thus require screening at birth to avoid delayed diagnosis <span class="citation" data-cites="Wikipedia-cystic-fibrosis2026">(<a href="#ref-Wikipedia-cystic-fibrosis2026" role="doc-biblioref">Wikipedia contributors 2026</a>)</span>.</p>
+<p>We also learned about the process of working with genetic data. We learned that although we can manually modify data in programs like Excel or Google Sheets, this can be error prone and doesn’t allow us to show others how the data has changed overtime. Alternatively, functions can help us to make changes in a more automatic way that reduces accidental errors and we can more easily show what was done to the data. This is especially true when using options like R where we can write out each step of what we did. This can help others to reproduce and verify our work. This helps build trust in the scientific process.</p>
+<p>This table helps to describe the differences between using software like Google Sheets instead of coding our data analyses using languages such as R:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 22%">
+<col style="width: 29%">
+<col style="width: 48%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>&nbsp;</th>
+<th>Google Sheets</th>
+<th>R</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Has functions</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>Has its own specific syntax</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>Reviewable</td>
+<td>Yes (but harder)</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>Reproducible</td>
+<td>Much harder</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>Speed</td>
+<td>▪ Quicker to start <br> ▪ Slower for complex tasks <br> ▪ Slower updates</td>
+<td>▪ Slower to start <br> ▪ Faster for complex tasks <br> ▪ Faster updates</td>
+</tr>
+<tr class="even">
+<td>Amount of data</td>
+<td>Medium</td>
+<td>High</td>
+</tr>
+</tbody>
+</table>
 <hr>
 </section>
 <section id="summary-plot" class="level2">
 <h2 class="anchored" data-anchor-id="summary-plot"><strong>Summary Plot</strong></h2>
 <hr>
-<p>Repeat Main Image</p>
+<p>Here is an image that summarizes the case study. We see that in the original article only 13.5% of the samples were from Africa, and in the following commentary 85% of the samples were from Africa. We saw that both articles divided the genetic data into 7 groups. However, because of the change in sampling, we can see that these 7 groups were partitioned differently across the globe. In the original paper with low sampling from Africa, we see that people from Africa had genetic information that appeared to be distinct from the other locations and only one ancestral group was found in Africa. In contrast, when there was high sampling from individuals from Africa, we saw that many of the ancestral 7 groups were found in Africa alone. We also see that some of these ancestral groups are found in other locations such as India or Mexico. Overall this shows that defining ancestral groups is very challenging and depends greatly on who gets sampled to be included in the study. As one <a href="https://link.springer.com/article/10.1186/s12874-026-02917-x">article</a> puts it, “Genetic ancestry is, however, a continuum and making categories out of this continuum is like “slicing soup;” no matter where you cut, the soup stays mixed” <span class="citation" data-cites="Gebremeskel2026">(<a href="#ref-Gebremeskel2026" role="doc-biblioref">Gebremeskel et al. 2026</a>)</span>. The commentary authors note that, “In an ideal world, all populations would be represented equally. Until that happens, we geneticists should think more carefully about what data we select for our analysis” <span class="citation" data-cites="Carlson_Henn_Al-Hindi_Ramachandran_2022">(<a href="#ref-Carlson_Henn_Al-Hindi_Ramachandran_2022" role="doc-biblioref">Carlson et al. 2022</a>)</span>.</p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="index_files/figure-html//18W_gsu21yp4Fl2BV9_EPrpJ-3kUuYeVXG6I6QHp23DE_h4da30fa6b6982c5_0_0.png" class="lightbox" data-gallery="quarto-lightbox-gallery-44"><img src="index_files/figure-html//18W_gsu21yp4Fl2BV9_EPrpJ-3kUuYeVXG6I6QHp23DE_h4da30fa6b6982c5_0_0.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="image shows that sampling 13.5% vs 85% from Africa yeilds very different clustering results for 7 populations, with 13.5% Africa appears as a distinct single population, with 85%, Africa appears richly diverse with overlap with many other populations like europe, America, and parts of India." width="480"></a></p>
+</figure>
+</div>
+</div>
+</div>
+<details>
+<summary>
+Check out this paper that has more even sampling globally
+</summary>
+<p>In this <a href="https://www.nature.com/articles/s41586-024-07708-2">paper samples were taken more evenly</a> across the globe, you can see that <a href="https://www.nature.com/articles/s41586-024-07708-2/figures/1">their plot in 1D</a> (which is basically the same as our plot but rotated) shows something in between the two plots we discussed (for the original paper figure and the commentary figure. We still see more than one population in Africa.</p>
+<p>For comparison, the original paper had 938 samples, the commentary had 1918 (before removing 5 samples that didn’t work out), and this paper has 731 samples with 27–30 individuals per population (out of 26 populations). It would be really interesting to look at how many samples there were for each population in the previous studies. We can get a sense based on the relative heights of the populations included in the plots below.</p>
+<div class="tabset-margin-container"></div><div class="panel-tabset white">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-23-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-23-1" role="tab" aria-controls="tabset-23-1" aria-selected="true">Original Article Figure</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-23-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-23-2" role="tab" aria-controls="tabset-23-2" aria-selected="false">Commentary Figure</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-23-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-23-3" role="tab" aria-controls="tabset-23-3" aria-selected="false">More Even Sampling Study Figure</a></li></ul>
+<div class="tab-content white">
+<div id="tabset-23-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-23-1-tab">
+<p>Here is the image from the original paper with 13.5 % of samples from Africa. You can see based on the height many samples were from East Asia:</p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="index_files/figure-html//1OYlZHwDiMN3RzrjIenmY0dd6a0UWb3N9p_rNK5NNBaE_p.png" class="lightbox" data-gallery="quarto-lightbox-gallery-45"><img src="index_files/figure-html//1OYlZHwDiMN3RzrjIenmY0dd6a0UWb3N9p_rNK5NNBaE_p.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="image shows the clustering results from the original paper with sampling of 13.5% and a large amount of sampels from East Asia and the Middle East, the height of the sections from each region gives an indication of how many samples there were from each region, Africa appears as a distinct single population." width="480"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<div id="tabset-23-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-23-2-tab">
+<p>Here is the image from the commentary with 85.5 % of samples from Africa. You can see from the heights of the sections that indeed most samples are from Africa:</p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="index_files/figure-html//1OYlZHwDiMN3RzrjIenmY0dd6a0UWb3N9p_rNK5NNBaE_h1afc75b14facb263_0_1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-46"><img src="index_files/figure-html//1OYlZHwDiMN3RzrjIenmY0dd6a0UWb3N9p_rNK5NNBaE_h1afc75b14facb263_0_1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="image shows the results with 85% of samples from Africa, Africa appears richly diverse with multiple population cluster colors that overlap with samples from europe, America, and parts of India." width="480"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<div id="tabset-23-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-23-3-tab">
+<p>Here is the image with more even sampling and ~ 3-4% of samples from Africa (the figure has been rotated to match the others):</p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="index_files/figure-html//1OYlZHwDiMN3RzrjIenmY0dd6a0UWb3N9p_rNK5NNBaE_h1afc75b14facb263_0_7.png" class="lightbox" data-gallery="quarto-lightbox-gallery-47"><img src="index_files/figure-html//1OYlZHwDiMN3RzrjIenmY0dd6a0UWb3N9p_rNK5NNBaE_h1afc75b14facb263_0_7.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="image shows the rotated plot from the study with more even sampling. We can see that Africa individuals have a few different colors, more than the single color of the original study and less than the commentary study" width="480"></a></p>
+</figure>
+</div>
+</div>
+</div>
+<p>We can see that indeed the sections appear to be more evenly sized for the 26 individual populations for the final image.</p>
+</div></div></div></details>
 <hr>
-</section>
-</section>
 <section id="continued-learning" class="level1">
 <h1><strong>Continued Learning</strong></h1>
 <hr>
+<p>Here are some suggested tasks or thought prompts for independent learners or students in a class to consider for continued learning. For students in a class, these could be homework assignments or in-class discussions or activities:</p>
+<ul>
+<li><strong>Coding practice</strong>: Learners could attempt to find the exact number of samples from each population in the commentary data. This could be done in Google Sheets or R.</li>
+<li><strong>Coding concepts</strong>: Think of another case where using code/programming instead of software like Excel or Google Sheets could be helpful in reducing monotonous, manual tasks? How could this help allow others to see what was done with the data?</li>
+<li><strong>Statistical concepts</strong>: Think about some other cases in our world where something is unevenly sampled.</li>
+<li><strong>Biological concepts</strong>: How might uneven sampling impact research intended to examine disease and environmental exposures? Could there be situations where a specific population should be focused on?</li>
+</ul>
 <section id="reinforcement-exercise" class="level2">
 <h2 class="anchored" data-anchor-id="reinforcement-exercise"><strong>Reinforcement Exercise</strong></h2>
 <hr>
@@ -4432,7 +4525,7 @@ Steps for solution
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><a href="index_files/figure-html/unnamed-chunk-85-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-44"><img src="index_files/figure-html/unnamed-chunk-85-1.png" class="img-fluid figure-img" width="672"></a></p>
+<p><a href="index_files/figure-html/unnamed-chunk-89-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-48"><img src="index_files/figure-html/unnamed-chunk-89-1.png" class="img-fluid figure-img" width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -4456,7 +4549,7 @@ Steps for solution
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><a href="index_files/figure-html/unnamed-chunk-86-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-45"><img src="index_files/figure-html/unnamed-chunk-86-1.png" class="img-fluid figure-img" width="672"></a></p>
+<p><a href="index_files/figure-html/unnamed-chunk-90-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-49"><img src="index_files/figure-html/unnamed-chunk-90-1.png" class="img-fluid figure-img" width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -4473,7 +4566,7 @@ Steps for solution
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><a href="index_files/figure-html/unnamed-chunk-87-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-46"><img src="index_files/figure-html/unnamed-chunk-87-1.png" class="img-fluid figure-img" width="672"></a></p>
+<p><a href="index_files/figure-html/unnamed-chunk-91-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-50"><img src="index_files/figure-html/unnamed-chunk-91-1.png" class="img-fluid figure-img" width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -4492,7 +4585,7 @@ Steps for solution
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><a href="index_files/figure-html/unnamed-chunk-88-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-47"><img src="index_files/figure-html/unnamed-chunk-88-1.png" class="img-fluid figure-img" width="672"></a></p>
+<p><a href="index_files/figure-html/unnamed-chunk-92-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-51"><img src="index_files/figure-html/unnamed-chunk-92-1.png" class="img-fluid figure-img" width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -4513,7 +4606,7 @@ Steps for solution
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><a href="index_files/figure-html/unnamed-chunk-89-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-48"><img src="index_files/figure-html/unnamed-chunk-89-1.png" class="img-fluid figure-img" width="672"></a></p>
+<p><a href="index_files/figure-html/unnamed-chunk-93-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-52"><img src="index_files/figure-html/unnamed-chunk-93-1.png" class="img-fluid figure-img" width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -4534,7 +4627,7 @@ Steps for solution
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><a href="index_files/figure-html/unnamed-chunk-90-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-49"><img src="index_files/figure-html/unnamed-chunk-90-1.png" class="img-fluid figure-img" width="672"></a></p>
+<p><a href="index_files/figure-html/unnamed-chunk-94-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-53"><img src="index_files/figure-html/unnamed-chunk-94-1.png" class="img-fluid figure-img" width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -4556,7 +4649,7 @@ Steps for solution
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><a href="index_files/figure-html/unnamed-chunk-91-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-50"><img src="index_files/figure-html/unnamed-chunk-91-1.png" class="img-fluid figure-img" width="672"></a></p>
+<p><a href="index_files/figure-html/unnamed-chunk-95-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-54"><img src="index_files/figure-html/unnamed-chunk-95-1.png" class="img-fluid figure-img" width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -4580,7 +4673,7 @@ Steps for solution
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><a href="index_files/figure-html/unnamed-chunk-92-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-51"><img src="index_files/figure-html/unnamed-chunk-92-1.png" class="img-fluid figure-img" width="672"></a></p>
+<p><a href="index_files/figure-html/unnamed-chunk-96-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-55"><img src="index_files/figure-html/unnamed-chunk-96-1.png" class="img-fluid figure-img" width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -4606,7 +4699,7 @@ Steps for solution
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><a href="index_files/figure-html/unnamed-chunk-93-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-52"><img src="index_files/figure-html/unnamed-chunk-93-1.png" class="img-fluid figure-img" width="672"></a></p>
+<p><a href="index_files/figure-html/unnamed-chunk-97-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-56"><img src="index_files/figure-html/unnamed-chunk-97-1.png" class="img-fluid figure-img" width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -4632,7 +4725,7 @@ Steps for solution
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><a href="index_files/figure-html/unnamed-chunk-94-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-53"><img src="index_files/figure-html/unnamed-chunk-94-1.png" class="img-fluid figure-img" width="480"></a></p>
+<p><a href="index_files/figure-html/unnamed-chunk-98-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-57"><img src="index_files/figure-html/unnamed-chunk-98-1.png" class="img-fluid figure-img" width="480"></a></p>
 </figure>
 </div>
 </div>
@@ -4660,7 +4753,7 @@ Steps for solution
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><a href="index_files/figure-html/unnamed-chunk-95-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-54"><img src="index_files/figure-html/unnamed-chunk-95-1.png" class="img-fluid figure-img" width="480"></a></p>
+<p><a href="index_files/figure-html/unnamed-chunk-99-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-58"><img src="index_files/figure-html/unnamed-chunk-99-1.png" class="img-fluid figure-img" width="480"></a></p>
 </figure>
 </div>
 </div>
@@ -4693,7 +4786,7 @@ Steps for solution
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><a href="index_files/figure-html/unnamed-chunk-96-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-55"><img src="index_files/figure-html/unnamed-chunk-96-1.png" class="img-fluid figure-img" width="480"></a></p>
+<p><a href="index_files/figure-html/unnamed-chunk-100-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-59"><img src="index_files/figure-html/unnamed-chunk-100-1.png" class="img-fluid figure-img" width="480"></a></p>
 </figure>
 </div>
 </div>
@@ -4730,7 +4823,7 @@ Solution
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><a href="index_files/figure-html/unnamed-chunk-97-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-56"><img src="index_files/figure-html/unnamed-chunk-97-1.png" class="img-fluid figure-img" width="480"></a></p>
+<p><a href="index_files/figure-html/unnamed-chunk-101-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-60"><img src="index_files/figure-html/unnamed-chunk-101-1.png" class="img-fluid figure-img" width="480"></a></p>
 </figure>
 </div>
 </div>
@@ -4770,7 +4863,7 @@ We took this a step further to add the majority cluster column for the geographi
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><a href="index_files/figure-html/unnamed-chunk-98-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-57"><img src="index_files/figure-html/unnamed-chunk-98-1.png" class="img-fluid figure-img" width="672"></a></p>
+<p><a href="index_files/figure-html/unnamed-chunk-102-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-61"><img src="index_files/figure-html/unnamed-chunk-102-1.png" class="img-fluid figure-img" width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -4822,7 +4915,7 @@ We took this a step further to add the majority cluster column for the geographi
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><a href="index_files/figure-html/unnamed-chunk-101-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-58"><img src="index_files/figure-html/unnamed-chunk-101-1.png" class="img-fluid figure-img" width="528"></a></p>
+<p><a href="index_files/figure-html/unnamed-chunk-105-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-62"><img src="index_files/figure-html/unnamed-chunk-105-1.png" class="img-fluid figure-img" width="528"></a></p>
 </figure>
 </div>
 </div>
@@ -4830,7 +4923,7 @@ We took this a step further to add the majority cluster column for the geographi
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><a href="index_files/figure-html/unnamed-chunk-101-2.png" class="lightbox" data-gallery="quarto-lightbox-gallery-59"><img src="index_files/figure-html/unnamed-chunk-101-2.png" class="img-fluid figure-img" width="528"></a></p>
+<p><a href="index_files/figure-html/unnamed-chunk-105-2.png" class="lightbox" data-gallery="quarto-lightbox-gallery-63"><img src="index_files/figure-html/unnamed-chunk-105-2.png" class="img-fluid figure-img" width="528"></a></p>
 </figure>
 </div>
 </div>
@@ -5045,6 +5138,9 @@ Carlson, Jedidiah, Brenna M. Henn, Dana R. Al-Hindi, and Sohini Ramachandran. 20
 <div id="ref-Colombatti_Hegemann_Medici_Birkegård_2023" class="csl-entry" role="listitem">
 Colombatti, Raffaella, Inga Hegemann, Morten Medici, and Camilla Birkegård. 2023. <span>“Systematic Literature Review Shows Gaps in Data on Global Prevalence and Birth Prevalence of Sickle Cell Disease and Sickle Cell Trait: Call for Action to Scale up and Harmonize Data Collection.”</span> <em>Journal of Clinical Medicine</em> 12 (17): 5538. <a href="https://doi.org/10.3390/jcm12175538">https://doi.org/10.3390/jcm12175538</a>.
 </div>
+<div id="ref-Gebremeskel2026" class="csl-entry" role="listitem">
+Gebremeskel, A S Kidane, K A C Meeks, M H Cnossen, A M’charek, and A W Rijneveld. 2026. <span>“The Dilemma of Using Racial and Ethnic Categories in Biomedical Research.”</span> <em>BMC Med. Res. Methodol.</em> 26 (1): 153.
+</div>
 <div id="ref-GenomicVariationNIH" class="csl-entry" role="listitem">
 <span>“Genetics Glossary: Genomic Variation.”</span> n.d. <a href="https://www.genome.gov/genetics-glossary/Genomic-Variation">https://www.genome.gov/genetics-glossary/Genomic-Variation</a>.
 </div>
@@ -5095,6 +5191,9 @@ Tang, Hua, Jie Peng, Pei Wang, and Neil J. Risch. 2005. <span>“Estimation of I
 </div>
 <div id="ref-Taylor_Chhetri_Tassia_Biddanda_Yan_Wojcik_Battle_McCoy_2024" class="csl-entry" role="listitem">
 Taylor, Dylan J., Surya B. Chhetri, Michael G. Tassia, Arjun Biddanda, Stephanie M. Yan, Genevieve L. Wojcik, Alexis Battle, and Rajiv C. McCoy. 2024. <span>“Sources of Gene Expression Variation in a Globally Diverse Human Cohort.”</span> <em>Nature</em> 632 (8023): 122–30. <a href="https://doi.org/10.1038/s41586-024-07708-2">https://doi.org/10.1038/s41586-024-07708-2</a>.
+</div>
+<div id="ref-Wikipedia-cystic-fibrosis2026" class="csl-entry" role="listitem">
+Wikipedia contributors. 2026. <span>“Cystic Fibrosis and Race.”</span> <a href="https://en.wikipedia.org/wiki/Cystic_fibrosis_and_race" class="uri">https://en.wikipedia.org/wiki/Cystic_fibrosis_and_race</a>; Wikimedia Foundation, Inc.
 </div>
 <div id="ref-Yudell2016" class="csl-entry" role="listitem">
 Yudell, Michael, Dorothy Roberts, Rob DeSalle, and Sarah Tishkoff. 2016. <span>“Taking Race Out of Human Genetics.”</span> <em>Science</em> 351 (6273): 564–65. <a href="https://doi.org/10.1126/science.aac4951">https://doi.org/10.1126/science.aac4951</a>.
@@ -5251,8 +5350,13 @@ Avatars are from [avataaars](https://getavataaars.com/).
 </section>
 </section>
 </section>
+</section></section><div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" id="quarto-reuse"><h2 class="anchored quarto-appendix-heading">Reuse</h2><div class="quarto-appendix-contents"><div><a rel="license" href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a></div></div></section></div></main></div>
 
-<div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" id="quarto-reuse"><h2 class="anchored quarto-appendix-heading">Reuse</h2><div class="quarto-appendix-contents"><div><a rel="license" href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a></div></div></section></div></main> <!-- /main -->
+
+
+
+
+ <!-- /main -->
 <script>
 document.addEventListener("DOMContentLoaded", function() {
     document.querySelectorAll("img[alt]").forEach(function(img) {
@@ -5682,7 +5786,7 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
   }
 });
 </script>
-</div> <!-- /content -->
+ <!-- /content -->
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
@@ -5703,7 +5807,7 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
     </div>
   </div>
 </footer>
-<script>var lightboxQuarto = GLightbox({"openEffect":"zoom","selector":".lightbox","closeEffect":"zoom","descPosition":"bottom","loop":false});
+<script>var lightboxQuarto = GLightbox({"loop":false,"selector":".lightbox","descPosition":"bottom","openEffect":"zoom","closeEffect":"zoom"});
 (function() {
   let previousOnload = window.onload;
   window.onload = () => {
