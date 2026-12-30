@@ -2419,10 +2419,8 @@ We want to save both of the datasets that we've wrangled so far: the wide data (
 - [ ] Now let's save our clean, wide data using the `write.table` function. 
 
 ```{r}
-write.table(ancestry_props, file = here("data/wrangled/ADMIXTURE_ancestry_props.Q"),
-            row.names = FALSE,
-            quote = FALSE,
-            sep = "\t")
+readr::write_csv(ancestry_props, 
+                 file = here("data/wrangled/ADMIXTURE_ancestry_props.csv"))
 ```
 
 #### Long data: `ancestry_long`
@@ -2430,10 +2428,8 @@ write.table(ancestry_props, file = here("data/wrangled/ADMIXTURE_ancestry_props.
 - [ ] Next, let's save our clean, long data using the `write.table` function. We'll change both which variable we are saving and the file name for where we're saving it.
 
 ```{r}
-write.table(ancestry_long, file = here("data/wrangled/ADMIXTURE_ancestry_props_long.Q"),
-            row.names = FALSE,
-            quote = FALSE,
-            sep = "\t")
+write_csv(ancestry_long, 
+          file = here("data/wrangled/ADMIXTURE_ancestry_props_long.csv"))
 ```
 
 :::
@@ -2580,7 +2576,7 @@ If you repeated this process for all 26 populations, you could combine the plots
 If you have been following along but stopped, we could load our wrangled data like so:
 
 ```{r, eval = FALSE}
-load(here::here("data", "wrangled", "ADMIXTURE_ancestry_props.Q"))
+ancestry_props <- readr::read_csv(here("data", "wrangled", "ADMIXTURE_ancestry_props.csv"))
 ```
 To visualize our data, we can use an R package called `xadmix` that is meant specifically for plotting these admixture bar graphs. We will use the `admix_barplot` function to create the graph. To do so, we will need to specify: 
 
