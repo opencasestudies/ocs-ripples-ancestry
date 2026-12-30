@@ -1,6 +1,9 @@
 project:
   type: website
   output-dir: docs
+  resources:
+    - "data/raw/ancestry_props.Q"
+    - "data/wrangled/ADMIXTURE_ancestry_props.txt"
 
 website:
   title: "Open Case Studies in the Classroom: The Biology of Ancestry"

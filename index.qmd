@@ -1160,7 +1160,30 @@ Estimated ancestry proportions from programs like ADMIXTURE are stored in a Q-ma
 
 - [ ] Download the data file with estimated ancestry proportions for each sample with this link: <a href="data/raw/ancestry_props.Q" download="ancestry_props.Q">Download data file</a>
 
+  * Note that this file is named `ancestry_props.Q`.
+  - [ ] Note where this file downloaded on your computer. (Is it in your `Downloads` folder?)
+
 - [ ] Move this data file into the `data/raw` folder of your project folder created earlier in the [Packages and Setup section](https://www.opencasestudies.org/ocs-ripples-ancestry/#packages-and-setup) of the case study.
+
+<details><summary>Navigating to Downloads and moving files</summary>
+
+:::{.panel-tabset}
+
+### PC
+
+Video for PC users who want to see how to move files around (especially from the Downloads folder):
+
+{{< video https://www.youtube.com/watch?v=we6vwB7DsNU >}}
+
+### Mac
+
+Video for Mac users who want to see how to move files around (especially from the Downloads folder):
+
+{{< video https://www.youtube.com/watch?v=Ao9e0cDzMrE >}}
+
+:::
+
+</details>
 
 - [ ] We can read in these estimated ancestry proportions using the `read_table` function from the `readr` package using the following code in our Quarto Document:
 
