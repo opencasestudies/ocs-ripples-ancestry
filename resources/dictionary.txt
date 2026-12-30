@@ -119,6 +119,7 @@ repo
 representativeness
 reproducibility
 Reproducibility
+Reviewable
 Rmd
 RStudio
 Rwandese
@@ -128,6 +129,7 @@ sessioninfo
 Starostik
 stochasticity
 subdir
+subpanels
 subpopulation
 subselect
 superpopulations
