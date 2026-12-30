@@ -2948,6 +2948,8 @@ avg_props %>%
 :::{.tech}
 Both R and Google Sheets have many functions for analyzing data, especially when looking at statistical summaries like averages or maxes. Both allow you to select specific ranges or columns of data to work with, using specific functions and syntax. 
 
+R offers a vaster amount of data analysis tools and methods for specific fields and applications. This is because R packages are largely developed by R users themselves, including biostatisticians, researchers, and really anyone using R who wants to contribute. In fact, you could become an R developer! So although there are a greater number of tools in R,  they're also more dynamic as package versions are updated. If a package that you are using is updated, it may impact your analysis.
+
 Like we've seen previously though, it is more difficult to record the steps that were taken using Google Sheets and it will more difficult for others to review or follow along with those steps.
 :::
 
