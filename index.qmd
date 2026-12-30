@@ -2416,12 +2416,13 @@ This plot appears to be a stacked bar graph.
 
 <details><summary>More about interpreting this plot</summary>
 
-* As described by the label, this plot has subpanels or facets for each population. 
+* As described by the label, this plot has subpanels or facets for each population.
+* Each color represents an ancestral component or cluster (k1-k7).
 * Each individual horizontal line represents one individual.
 * Each individual can have multiple colored bars / Each individual horizontal line has multiple bars within the line because the bars are stacked.
   * Multiple colors indicates that an individual has genetic data representative of multiple ancestral clusters.
-* Each color represents an ancestral component (k1-k7).
 * The length of each colored bar represents the estimated proportion of ancestry for that individual from that ancestral component/cluster (k1-k7).
+  * The lengths of the bars for an individual will sum to 1. 
 * Some populations only have one ancestral component (color) represented while other populations have multiple ancestral components (colors).
  
 </details>
