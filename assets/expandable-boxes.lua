@@ -17,9 +17,9 @@ local box_info = {
     title = "AI use considerations"
   },
 
-  ["reproducibility"] = {
-    icon = "assets/box_images/reproducibility.png",
-    title = "Reproducibility considerations"
+  ["tech"] = {
+    icon = "assets/box_images/laptop.png",
+    title = "Google Sheets vs R"
   },
 
 }

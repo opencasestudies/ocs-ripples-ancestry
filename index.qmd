@@ -251,14 +251,8 @@ Some questions will have answers that can be clicked-to-expand to evaluate your 
 :::::
 ::::
 
-::::{.reproducibility}
-Reproducibility boxes will highlight specific reproducibility guidelines or best practices as they come up within the case study.
-::::
-
-::::{.decision-point}
-
-Decision point boxes can be expanded to describe considerations around a decision that must be made in a specific step of the case study. The full set of decision points will be summarized in the [decision point map](https://www.opencasestudies.org/ocs-ripples-ancestry/#decision-point-map).
-
+::::{.tech}
+Tech boxes will highlight general concepts comparing Google Sheets and R or specific differences between using the two tools within the case study.
 ::::
 
 ::::{.troubleshooting}
@@ -1117,6 +1111,10 @@ The first time we use a function, we will use the `::` to indicate which package
 
 :::
 
+:::{.tech}
+Setting up a new project in Google Sheets can be faster and simpler than setting up a new project when working with R, especially if you've never installed R or RStudio before or you need to install several packages. However, as you work with R more over time, there is less setup required beyond creating a new file and loading packages.
+:::
+
 ***
 
 # **Data Import**
@@ -1212,6 +1210,13 @@ ancestry_props <-
 This code specifies that the column names should be "pop" for column 1, "id" for column 2, and "k1", "k2", "k3", "k4", ..., "k7" for the remaining columns.
 
 </details>
+
+:::
+
+:::{.tech}
+Comparing the data import steps for R vs Google Sheets, we see that we have an exact record of the code we used to read in the data file. As long as someone else has the data file and R downloaded with the `readr` package, they can do what we did. However, for Google Sheets we have a list of descriptions of steps. The list of steps is much more difficult for us to record/write and more difficult for others to follow along with confidently.
+
+Typically, R can work with larger datasets than Google Sheets can. For this case study, the dataset is small enough that Google Sheets can be used without issue. See this [resource for more information on Google Sheets data size limits](https://support.google.com/drive/answer/37603?hl=en).
 
 :::
 
@@ -1541,11 +1546,19 @@ Using `naniar`, we see that the missing data is the ancestry proportions for 5 i
 
 :::
 
+:::{.tech}
+We can comprehensively explore and better understand our imported data with both R and Google Sheets, considering many aspects of the data. R has a greater versatility of ways to explore the data due to packages like `naniar` that help to visualize trends. R also allows for you to explore data without creating many new files or variables. With Google Sheets, it is useful to use a new sheet or tab so future formulas aren't accidentally grabbing "data" that isn't meant as data but instead was used to explore or better understand the data. 
+
+Similar to what we observed with Data Import, we would have to record instructions or steps so others could explore the data in Google Sheets the same way that we did, while with R, we can provide a list of packages and the exact code we used.
+:::
+
+***
+
 # **Data Wrangling**
 
 ------------------------------------------------------------------------
 
-:::{.emphasis_block}
+:::{.tech}
 
 The **wrangling steps that are being performed in the R version of this case study have already been done for the dataset that was imported into Google Sheets**. However, we will discuss the options you have for performing those sorts of wrangling steps in Google Sheets and provide a way to practice them. 
 
@@ -2446,6 +2459,10 @@ Yes, often the order of wrangling steps matters. In this specific case, we set s
 ::::
 :::
 
+:::{.tech}
+While wrangling our data, we can see that both R and Google Sheets provide many useful functions for working with and even restructuring the data. Both have their own specific syntax and can be complex or confusing. While Google Sheets allows for more manual editing of data, such steps are tedious and error prone or hard to record/describe.
+:::
+
 ***
 
 # **Data Visualization**
@@ -2799,6 +2816,12 @@ admix_barplot(ancestry_props,
 
 :::
 
+:::{.tech}
+R offers greater versatility in what data visualizations can be made and control over the aesthetics of a data visualization. This is due to the many data visualization packages that are available in R. Both packages like `xadmix` that provide plotting capabilities for a specific kind of graph (e.g., stacked bar plot / ancestry plot) and `ggplot` which provides basic and complex visualization functionality (which will be explored more in the Continued Learning section of the case study). In contrast, Google Sheets offers visualization functionality, but the visualizations may appear more informal or less polished than visualizations created with R.
+
+Again, when creating visualizations with Google Sheets, we have to record what steps we took (e.g., which menu tools and options we selected) and these are harder to compile, share, and follow than the list of packages and exact code used with R.
+:::
+
 ***
 
 # **Data Analysis**
@@ -2964,6 +2987,14 @@ avg_props %>%
   print(n=nrow(avg_props), width = Inf)
 ```
  </details>
+:::
+
+:::{.tech}
+Both R and Google Sheets have many functions for analyzing data, especially when looking at statistical summaries like averages or maxes. Both allow you to select specific ranges or columns of data to work with, using specific functions and syntax. 
+
+R offers a vaster amount of data analysis tools and methods for specific fields and applications. This is because R packages are largely developed by R users themselves, including biostatisticians, researchers, and really anyone using R who wants to contribute. In fact, you could become an R developer! So although there are a greater number of tools in R,  they're also more dynamic as package versions are updated. If a package that you are using is updated, it may impact your analysis.
+
+Like we've seen previously though, it is more difficult to record the steps that were taken using Google Sheets and it will more difficult for others to review or follow along with those steps.
 :::
 
 ***
