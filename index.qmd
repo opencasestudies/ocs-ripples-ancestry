@@ -2934,7 +2934,7 @@ This table helps to describe the differences between using software like Google 
 | Has its own specific syntax | Yes                                  | Yes                                                            |
 | Reviewable                  | Yes (but harder)                     | Yes                                                            |
 | Reproducible                | Much harder                          | Yes                                                            |
-| Speed                       | More time to start, faster for complex tasks or updates | Quicker to start, slower for more complex tasks or updates |
+| Speed                       | ▪ Slower to start <br> ▪ Faster for complex tasks <br> ▪ Faster updates | ▪ Quicker to start <br> ▪ Slower for complex tasks <br> ▪ Slower updates |
 | Amount of data              | Medium                               | High                                                           |
 
 
