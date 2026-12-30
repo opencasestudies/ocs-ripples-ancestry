@@ -129,6 +129,7 @@ sessioninfo
 Starostik
 stochasticity
 subdir
+subpanels
 subpopulation
 subselect
 superpopulations
