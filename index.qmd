@@ -2386,7 +2386,7 @@ The column names were not brought over. If you wanted to add them:
 
 <details><summary>How to bring over column names</summary>
 
-This sheet only has 4 columns instead of the usual 9 because we've made the data longer instead of wider. Therefore there aren't really column names for us to reference or copy from somehwere else and bring them over. We'll have to type or enter the column names.
+This sheet only has 4 columns instead of the usual 9 because we've made the data longer instead of wider. Therefore there aren't really column names for us to reference or copy from somewhere else and bring them over. We'll have to type or enter the column names.
 
 :::{.think_question}
 ::::{.think_question_header}
@@ -2398,7 +2398,7 @@ What do these columns represent? What names should you use?
 <details><summary>Hint</summary>
 This longer format of data has 7 rows for each individual instead of the 1 row for each individual that we saw earlier.
 
-The first and second columns are longer forms of pre-existing columns. 
+The first and second columns are longer forms of preexisting columns. 
 
 The third column is a new column that stores the names of previous columns.
 
