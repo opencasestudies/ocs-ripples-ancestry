@@ -335,7 +335,7 @@ A [commentary published in the journal Nature](https://www.nature.com/articles/d
 
 We will use this [commentary article](https://www.nature.com/articles/d41586-022-03252-z) to motivate the case study. We will show how to reproduce a major figure shown below from this article and learners/instructors have the option of using either Google Sheets or R to perform the analysis and data visualization. 
 
-```{r, fig.alt=" Figure from the Nature paper that we will recreate https://doi.org/10.1038/d41586-022-03252-z. The plot shows different individuals as horizontal colored lines. The length of the colors in the indvidual's line represents the proportion of their ancestry that overlaps with the 7 genetic clusters. Some individiuals have multiple colors showing that their ancestry can be represented by multiple clusters. Individuals from Africa appear richly diverse with multiple population cluster colors that overlap with samples from europe, America, and parts of India.", echo = FALSE, fig.align = "center"}
+```{r echo = FALSE, fig.align = 'center', out.width = "100%", fig.alt = "Figure from the Nature paper that we will recreate. The plot shows different individuals as horizontal colored lines. The length of the colors in the indvidual's line represents the proportion of their ancestry that overlaps with the 7 genetic clusters. Some individiuals have multiple colors showing that their ancestry can be represented by multiple clusters. Individuals from Africa appear richly diverse with multiple population cluster colors that overlap with samples from europe, America, and parts of India"}
 ottrpal::include_slide("https://docs.google.com/presentation/d/1OYlZHwDiMN3RzrjIenmY0dd6a0UWb3N9p_rNK5NNBaE/edit?slide=id.h1afc75b14facb263_0_1#slide=id.h1afc75b14facb263_0_1")
 ```
 
@@ -1183,7 +1183,7 @@ Often Data Exploration steps help researchers understand their data and plan out
 
 As a reminder our goal is to recreate the following figure:
 
-```{r, fig.alt=" Figure from the Nature paper that we will recreate https://doi.org/10.1038/d41586-022-03252-z. The plot shows different individuals as horizontal colored lines. The length of the colors in the indvidual's line represents the proportion of their ancestry that overlaps with the 7 genetic clusters. Some individiuals have multiple colors showing that their ancestry can be represented by multiple clusters. Individuals from Africa appear richly diverse with multiple population cluster colors that overlap with samples from europe, America, and parts of India.", echo = FALSE, fig.align = "center"}
+```{r echo = FALSE, fig.align = 'center', out.width = "100%", fig.alt = "Figure from the Nature paper that we will recreate. The plot shows different individuals as horizontal colored lines. The length of the colors in the indvidual's line represents the proportion of their ancestry that overlaps with the 7 genetic clusters. Some individiuals have multiple colors showing that their ancestry can be represented by multiple clusters. Individuals from Africa appear richly diverse with multiple population cluster colors that overlap with samples from europe, America, and parts of India"}
 ottrpal::include_slide("https://docs.google.com/presentation/d/1OYlZHwDiMN3RzrjIenmY0dd6a0UWb3N9p_rNK5NNBaE/edit?slide=id.h1afc75b14facb263_0_1#slide=id.h1afc75b14facb263_0_1")
 ```
 
@@ -2414,7 +2414,7 @@ Yes, often the order of wrangling steps matters. In this specific case, we set s
 
 As a reminder our goal is to recreate the following figure:
 
-```{r, fig.alt=" Figure from the Nature paper that we will recreate https://doi.org/10.1038/d41586-022-03252-z. The plot shows different individuals as horizontal colored lines. The length of the colors in the indvidual's line represents the proportion of their ancestry that overlaps with the 7 genetic clusters. Some individiuals have multiple colors showing that their ancestry can be represented by multiple clusters. Individuals from Africa appear richly diverse with multiple population cluster colors that overlap with samples from europe, America, and parts of India.", echo = FALSE, fig.align = "center"}
+```{r echo = FALSE, fig.align = 'center', out.width = "100%", fig.alt = "Figure from the Nature paper that we will recreate. The plot shows different individuals as horizontal colored lines. The length of the colors in the indvidual's line represents the proportion of their ancestry that overlaps with the 7 genetic clusters. Some individiuals have multiple colors showing that their ancestry can be represented by multiple clusters. Individuals from Africa appear richly diverse with multiple population cluster colors that overlap with samples from europe, America, and parts of India"}
 ottrpal::include_slide("https://docs.google.com/presentation/d/1OYlZHwDiMN3RzrjIenmY0dd6a0UWb3N9p_rNK5NNBaE/edit?slide=id.h1afc75b14facb263_0_1#slide=id.h1afc75b14facb263_0_1")
 ```
 
@@ -3246,7 +3246,7 @@ ancestry_long %>%
 ```
 Now let's take a look at the figure we are trying to replicate again.
 
-```{r, fig.alt=" Figure from the Nature paper that we will recreate https://doi.org/10.1038/d41586-022-03252-z. The plot shows different individuals as horizontal colored lines. The length of the colors in the indvidual's line represents the proportion of their ancestry that overlaps with the 7 genetic clusters. Some individiuals have multiple colors showing that their ancestry can be represented by multiple clusters. Individuals from Africa appear richly diverse with multiple population cluster colors that overlap with samples from europe, America, and parts of India.", echo = FALSE, fig.align = "center"}
+```{r echo = FALSE, fig.align = 'center', out.width = "100%", fig.alt = "Figure from the Nature paper that we will recreate. The plot shows different individuals as horizontal colored lines. The length of the colors in the indvidual's line represents the proportion of their ancestry that overlaps with the 7 genetic clusters. Some individiuals have multiple colors showing that their ancestry can be represented by multiple clusters. Individuals from Africa appear richly diverse with multiple population cluster colors that overlap with samples from europe, America, and parts of India"}
 ottrpal::include_slide("https://docs.google.com/presentation/d/1OYlZHwDiMN3RzrjIenmY0dd6a0UWb3N9p_rNK5NNBaE/edit?slide=id.h1afc75b14facb263_0_1#slide=id.h1afc75b14facb263_0_1")
 ```
 
