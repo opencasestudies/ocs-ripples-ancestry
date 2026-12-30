@@ -1144,7 +1144,7 @@ Import the data file that you've just downloaded to Google Sheets.
   - [ ] In the `Import file` window that pops open, select the `Upload` tab.
   - [ ] Click the blue "Browse" button.
   - [ ] Find the `ADMIXTURE_ancestry_props.txt` file that you downloaded in the previous step, and select that to upload.
-  - [ ] Leave the "Import location" as the "Replace spreadsheet" option.
+  - [ ] Ensure the "Import location" is the "Replace spreadsheet" option.
   - [ ] Switch the "Separator type" from "Detect automatically" to **"Tab"**.
   - [ ] Ensure that the "Convert text to numbers, dates, and formulas" option is checked.
   - [ ] Click the green "Import data" button on the bottom right of the window.
@@ -1973,6 +1973,33 @@ If you wanted to add the column names:
 - [ ] Select "+ Insert 1 row above".
 - [ ] Enter column header names in the new row.
 
+<details><summary>How to bring over column names</summary>
+
+:::{.panel-tabset}
+
+#### Option 1
+
+- [ ] Copy the column names from row 1 in the `ADMIXTURE_ancestry_props` sheet.
+- [ ] Paste the column names starting at A1 in the `Testing Sort 1` sheet.
+
+#### Option 2
+
+- [ ] Insert the following formula at A1 in the `Testing Sort 1` sheet.
+
+```{.default}
+=ADMIXTURE_ancestry_props!A1
+```
+
+- [ ] Grab the bottom right corner of the cell with your cursor and drag to the right through cell K1 so that the formula updates for each column.
+
+#### Option 3
+
+Type the column names yourselves, but this could be error prone.
+
+:::
+
+</details>
+
 ::: {.think_question}
 :::: {.think_question_header}
 Question Opportunity
@@ -2270,7 +2297,11 @@ You will need to bring the column names over for the data.
 =ADMIXTURE_ancestry_props!A1
 ```
 
-- [ ] Grab the bottom right corner of the cell with your cursor and drag to the right through cell K1 so that formula updates for each column.
+- [ ] Grab the bottom right corner of the cell with your cursor and drag to the right through cell K1 so that the formula updates for each column.
+
+#### Option 3
+
+Type the column names yourselves, but this could be error prone.
 
 :::
 
@@ -2352,6 +2383,40 @@ The column names were not brought over. If you wanted to add them:
 - [ ] Right click the "1" for row 1.
 - [ ] Select "+ Insert 1 row above".
 - [ ] Enter column header names in the new row.
+
+<details><summary>How to bring over column names</summary>
+
+This sheet only has 4 columns instead of the usual 9 because we've made the data longer instead of wider. Therefore there aren't really column names for us to reference or copy from somehwere else and bring them over. We'll have to type or enter the column names.
+
+:::{.think_question}
+::::{.think_question_header}
+Question Opportunity
+::::
+::::{.inner_block}
+What do these columns represent? What names should you use?
+
+<details><summary>Hint</summary>
+This longer format of data has 7 rows for each individual instead of the 1 row for each individual that we saw earlier.
+
+The first and second columns are longer forms of pre-existing columns. 
+
+The third column is a new column that stores the names of previous columns.
+
+The fourth column stores the values from previous columns.
+</details>
+
+<details><summary>Answer</summary>
+
+* Column 1: `pop` or `population` -- the population for the individual
+* Column 2: `ID` or `individual` -- an ID for the individual
+* Column 3: `which_k` or `cluster` -- which k or ancestry component or cluster that the fourth column value is from
+* Column 4: `prop` or `proportion` -- the estimated proportion of ancestry for that cluster and individual
+
+</details>
+::::
+:::
+
+</details>
 
 </details>
 
