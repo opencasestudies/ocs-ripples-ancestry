@@ -59,7 +59,7 @@ protein: |
 reference genome: |
   Filler.
 replication: |
-  Filler.
+  When a cell divides, it first copies all of its DNA. This process is called replication. [NGRHI definition of Replication](https://www.genome.gov/genetics-glossary/DNA-Replication)
 Reproducibility: |
   The concept that research can be redone by someone else. If the same researcher can repeat their own work, it is called repeatability. If another researcher can repeat someone elses work it is reproducibility. If another researcher gets the same finding with different data or samples it is called replicability. 
 RNA: |
@@ -67,7 +67,7 @@ RNA: |
 robust: |
   Filler.
 sequencing: |
-  Filler.
+  The process of identifying the nuceotides within DNA or RNA. [NHGRI definition of DNA Sequencing](https://www.genome.gov/genetics-glossary/DNA-Sequencing) [Khan Academy Description of DNA Sequencing](https://www.khanacademy.org/science/ap-biology/gene-expression-and-regulation/biotechnology/a/dna-sequencing)
 silent mutation: |
   A type of mutation that does not cause a change in the encoded amino acid. These mutations do not have an impact on the cell. 
 soft assignment: |
