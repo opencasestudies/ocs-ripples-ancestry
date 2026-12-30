@@ -335,7 +335,9 @@ A [commentary published in the journal Nature](https://www.nature.com/articles/d
 
 We will use this [commentary article](https://www.nature.com/articles/d41586-022-03252-z) to motivate the case study. We will show how to reproduce a major figure shown below from this article and learners/instructors have the option of using either Google Sheets or R to perform the analysis and data visualization. 
 
-<img src="resources/images/nat_com_fig.png" alt="Nat Comm image to replicate">
+```{r, fig.alt=" figure from the nature communcation paper that we will recreate. The plot shows different individuals as horizontal colored lines. The length of the colors in the indvidual's line represents the proportion of their ancestry that overlaps with the 7 genetic clusters. Some individiuals have multiple colors showing that their ancestry can be represented by multiple clusters. Individuals from Africa appear richly diverse with multiple population cluster colors that overlap with samples from europe, America, and parts of India.", echo = FALSE, fig.align = "center"}
+ottrpal::include_slide("https://docs.google.com/presentation/d/1OYlZHwDiMN3RzrjIenmY0dd6a0UWb3N9p_rNK5NNBaE/edit?slide=id.h1afc75b14facb263_0_1#slide=id.h1afc75b14facb263_0_1")
+```
 
 To explore the topics of human genetic variation and ancestry within the scope of this commentary article, we'll first ask questions such as "What is the human genome?", "What is genomic variation?", and "Why should we care about human genomic variation?". Data representing genomic variation and ancestry will be introduced, methods to group or "cluster" this data will be discussed [@Dhaeseleer_2005], and ways to represent or visualize this data will be highlighted. In addition, ways to work with data will be compared and contrasted, examining the pros and cons of techniques that either utilize more manual approaches or more automated processing through computational work. Since the specific data we will be working with is not large, we can use either of these techniques in any case.
 
@@ -1181,7 +1183,9 @@ Often Data Exploration steps help researchers understand their data and plan out
 
 As a reminder our goal is to recreate the following figure:
 
-<img src="resources/images/nat_com_fig.png" alt="Nat Comm image to replicate">
+```{r, fig.alt=" figure from the nature communcation paper that we will recreate. The plot shows different individuals as horizontal colored lines. The length of the colors in the indvidual's line represents the proportion of their ancestry that overlaps with the 7 genetic clusters. Some individiuals have multiple colors showing that their ancestry can be represented by multiple clusters. Individuals from Africa appear richly diverse with multiple population cluster colors that overlap with samples from europe, America, and parts of India.", echo = FALSE, fig.align = "center"}
+ottrpal::include_slide("https://docs.google.com/presentation/d/1OYlZHwDiMN3RzrjIenmY0dd6a0UWb3N9p_rNK5NNBaE/edit?slide=id.h1afc75b14facb263_0_1#slide=id.h1afc75b14facb263_0_1")
+```
 
 We therefore, need to see if the data matches what we need to make this figure.
 
@@ -2410,7 +2414,9 @@ Yes, often the order of wrangling steps matters. In this specific case, we set s
 
 As a reminder our goal is to recreate the following figure:
 
-<img src="resources/images/nat_com_fig.png" alt="Nat Comm image to replicate">
+```{r, fig.alt=" figure from the nature communcation paper that we will recreate. The plot shows different individuals as horizontal colored lines. The length of the colors in the indvidual's line represents the proportion of their ancestry that overlaps with the 7 genetic clusters. Some individiuals have multiple colors showing that their ancestry can be represented by multiple clusters. Individuals from Africa appear richly diverse with multiple population cluster colors that overlap with samples from europe, America, and parts of India.", echo = FALSE, fig.align = "center"}
+ottrpal::include_slide("https://docs.google.com/presentation/d/1OYlZHwDiMN3RzrjIenmY0dd6a0UWb3N9p_rNK5NNBaE/edit?slide=id.h1afc75b14facb263_0_1#slide=id.h1afc75b14facb263_0_1")
+```
 
 This plot appears to be a stacked bar graph.
 
@@ -3240,7 +3246,9 @@ ancestry_long %>%
 ```
 Now let's take a look at the figure we are trying to replicate again.
 
-<img src="resources/images/nat_com_fig.png" alt="Nat Comm image to replicate">
+```{r, fig.alt=" figure from the nature communcation paper that we will recreate. The plot shows different individuals as horizontal colored lines. The length of the colors in the indvidual's line represents the proportion of their ancestry that overlaps with the 7 genetic clusters. Some individiuals have multiple colors showing that their ancestry can be represented by multiple clusters. Individuals from Africa appear richly diverse with multiple population cluster colors that overlap with samples from europe, America, and parts of India.", echo = FALSE, fig.align = "center"}
+ottrpal::include_slide("https://docs.google.com/presentation/d/1OYlZHwDiMN3RzrjIenmY0dd6a0UWb3N9p_rNK5NNBaE/edit?slide=id.h1afc75b14facb263_0_1#slide=id.h1afc75b14facb263_0_1")
+```
 
 Looks like the major thing left now is the color. We can adjust it and make it match by using something called hex codes. These are very specific codes for colors. We can use the `scale_fill_manual` function to color each of our clusters with the colors used in the original plot. We already figured out what these were, but you can check them using websites like https://imagecolorpicker.com/ to identify the original color hex codes. 
 
