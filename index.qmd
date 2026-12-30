@@ -1294,17 +1294,24 @@ Using Google Sheets, to work with data instead of just visually inspecting it re
 
 <details><summary>How to build a formula for Google Sheets</summary>
 
-<!--
-avocado Add some basic tips about writing Google Sheets Formulas
--->
-
-
 * Uses functions
 * Starts with `=`
-* Can be all uppercase or all lowercase
+* Function name can be all uppercase or all lowercase
 * Takes 'arguments' or 'parameters'
-* How to write a range
-* How to reference a range in a different sheet
+  * These control what the function does and where it does it
+  * Provided within parentheses
+  * Separated by commas (`,`)
+  * Often an argument or parameter is used because we need to specify a data **range** (rows and columns): where should the function look or get data from?
+  * Other common parameters include:
+    * TRUE or FALSE
+    * 0 or 1
+    * A specific word (in quotes) that you're looking for
+* To write a range in a function you specify a column and a row number (where to start), use a colon (`:`) in between, and then specify a column and a row number
+  * `A:A` would look at the whole A column.
+  * `B2:B126` would look at rows 2 through (and including) 126 in the B column.
+  * `A1:C2` would look at 6 values: A1, A2, B1, B2, C1, and C2.
+* If you are referencing a range in a different sheet (within the same overall Google Sheet file), you put the name of the sheet and an exclamation point (`!`) before each column and row number
+  * `Sheet1!A1:Sheet1!A26` would refer to rows 1-26 in column A of Sheet 1.
 
 ```{r echo = FALSE}
 ottrpal::include_slide("https://docs.google.com/presentation/d/1fmPgoGk8KCZvRQx9ljjti8Nn44JdA2G2yGm1BwmL7V8/edit?slide=id.g3fa5dc926b3_0_50#slide=id.g3fa5dc926b3_0_50")
