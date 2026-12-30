@@ -201,7 +201,7 @@ See [here](https://daseh.org/docs/module_details/day0.html) for installation inf
 
 ::: {style="border: 4px solid black; padding: 1em;"}
 
-The purpose of this collection of case studies is to provide experiential guides that demonstrate the process and decision-making involved in working with real data (or use of a data science best practice).  Case Studies in the Classroom are intended to help highschool-level learners expore data science topics. They are mainly intended to be used by instructors to assit with teaching, however, independent learners can also benefit from these resources.
+The purpose of this collection of case studies is to provide experiential guides that demonstrate the process and decision-making involved in working with real data (or use of a data science best practice).  Case Studies in the Classroom are intended to help learners in high school explore data science topics. They are mainly intended to be used by instructors to assist with teaching, however, independent learners can also benefit from these resources.
 
 
 **Estimated Reading Time: ** {{< time-estimate >}} minutes (Allow additional time to follow along and perform the activities.) We estimate that the case study could be taught at a more superficial level across 2 class periods or more in depth for 4-5 class periods if the course is focused on teaching programming or data science skills. 
