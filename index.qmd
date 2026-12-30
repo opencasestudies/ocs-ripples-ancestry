@@ -251,14 +251,8 @@ Some questions will have answers that can be clicked-to-expand to evaluate your 
 :::::
 ::::
 
-::::{.reproducibility}
-Reproducibility boxes will highlight specific reproducibility guidelines or best practices as they come up within the case study.
-::::
-
-::::{.decision-point}
-
-Decision point boxes can be expanded to describe considerations around a decision that must be made in a specific step of the case study. The full set of decision points will be summarized in the [decision point map](https://www.opencasestudies.org/ocs-ripples-ancestry/#decision-point-map).
-
+::::{.tech}
+Tech boxes will highlight general concepts comparing Google Sheets and R or specific differences between using the two tools within the case study.
 ::::
 
 ::::{.troubleshooting}
