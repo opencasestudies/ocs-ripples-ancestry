@@ -65,7 +65,7 @@ Reproducibility: |
 RNA: |
   Single stranded copy of DNA that contains a different type of sugar (Ribose instead of Dioxyribose) and has Uracil (U) instead of Thymine (T) in terms of nuceotides. RNA is the result of transcription (DNA --> RNA). mRNA encodes protein through translation. Other types of RNA have other functions including regulating the expression of genes.
 robust: |
-  Filler.
+  In science, a finding is considered robust if it remains after making additional attempts that make adjustments in how the finding is tested. 
 sequencing: |
   The process of identifying the nuceotides within DNA or RNA. [NHGRI definition of DNA Sequencing](https://www.genome.gov/genetics-glossary/DNA-Sequencing) [Khan Academy Description of DNA Sequencing](https://www.khanacademy.org/science/ap-biology/gene-expression-and-regulation/biotechnology/a/dna-sequencing)
 silent mutation: |
@@ -77,7 +77,7 @@ somatic: |
 Substitution: |
   A type of mutation in which one nucleotide (base pair) is replaced with a different nucleotide. Ex: A replaced with C.
 Superpopulation: |
-  Filler.
+  A group of two or more populations comined together based on a similar location or shared historical ancestry typically done in population genetics to simplify the number of populations to evaluate. 
 synonymous mutation: |
   A type of mutation that does not cause a change in the encoded amino acid but has an impact on the cell, such as changes in RNA stability or splicing. [Types of mutations](https://evolution.berkeley.edu/dna-and-mutations/types-of-mutations/) 
 Term 1: |
