@@ -3497,10 +3497,8 @@ Why the long form?
 <li><label><input type="checkbox">Now let’s save our clean, wide data using the <code>write.table</code> function.</label></li>
 </ul>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb56"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb56-1"><a href="#cb56-1" aria-hidden="true" tabindex="-1"></a><span class="fu">write.table</span>(ancestry_props, <span class="at">file =</span> <span class="fu">here</span>(<span class="st">"data/wrangled/ADMIXTURE_ancestry_props.Q"</span>),</span>
-<span id="cb56-2"><a href="#cb56-2" aria-hidden="true" tabindex="-1"></a>            <span class="at">row.names =</span> <span class="cn">FALSE</span>,</span>
-<span id="cb56-3"><a href="#cb56-3" aria-hidden="true" tabindex="-1"></a>            <span class="at">quote =</span> <span class="cn">FALSE</span>,</span>
-<span id="cb56-4"><a href="#cb56-4" aria-hidden="true" tabindex="-1"></a>            <span class="at">sep =</span> <span class="st">"</span><span class="sc">\t</span><span class="st">"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb56"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb56-1"><a href="#cb56-1" aria-hidden="true" tabindex="-1"></a>readr<span class="sc">::</span><span class="fu">write_csv</span>(ancestry_props, </span>
+<span id="cb56-2"><a href="#cb56-2" aria-hidden="true" tabindex="-1"></a>                 <span class="at">file =</span> <span class="fu">here</span>(<span class="st">"data/wrangled/ADMIXTURE_ancestry_props.csv"</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 </section>
 <section id="long-data-ancestry_long" class="level4">
@@ -3509,10 +3507,8 @@ Why the long form?
 <li><label><input type="checkbox">Next, let’s save our clean, long data using the <code>write.table</code> function. We’ll change both which variable we are saving and the file name for where we’re saving it.</label></li>
 </ul>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb57"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb57-1"><a href="#cb57-1" aria-hidden="true" tabindex="-1"></a><span class="fu">write.table</span>(ancestry_long, <span class="at">file =</span> <span class="fu">here</span>(<span class="st">"data/wrangled/ADMIXTURE_ancestry_props_long.Q"</span>),</span>
-<span id="cb57-2"><a href="#cb57-2" aria-hidden="true" tabindex="-1"></a>            <span class="at">row.names =</span> <span class="cn">FALSE</span>,</span>
-<span id="cb57-3"><a href="#cb57-3" aria-hidden="true" tabindex="-1"></a>            <span class="at">quote =</span> <span class="cn">FALSE</span>,</span>
-<span id="cb57-4"><a href="#cb57-4" aria-hidden="true" tabindex="-1"></a>            <span class="at">sep =</span> <span class="st">"</span><span class="sc">\t</span><span class="st">"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb57"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb57-1"><a href="#cb57-1" aria-hidden="true" tabindex="-1"></a><span class="fu">write_csv</span>(ancestry_long, </span>
+<span id="cb57-2"><a href="#cb57-2" aria-hidden="true" tabindex="-1"></a>          <span class="at">file =</span> <span class="fu">here</span>(<span class="st">"data/wrangled/ADMIXTURE_ancestry_props_long.csv"</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 </section>
 </div>
@@ -3699,7 +3695,7 @@ More about interpreting this plot
 <div id="tabset-21-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-21-2-tab">
 <p>If you have been following along but stopped, we could load our wrangled data like so:</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb58"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb58-1"><a href="#cb58-1" aria-hidden="true" tabindex="-1"></a><span class="fu">load</span>(here<span class="sc">::</span><span class="fu">here</span>(<span class="st">"data"</span>, <span class="st">"wrangled"</span>, <span class="st">"ADMIXTURE_ancestry_props.Q"</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb58"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb58-1"><a href="#cb58-1" aria-hidden="true" tabindex="-1"></a>ancestry_props <span class="ot">&lt;-</span> readr<span class="sc">::</span><span class="fu">read_csv</span>(<span class="fu">here</span>(<span class="st">"data"</span>, <span class="st">"wrangled"</span>, <span class="st">"ADMIXTURE_ancestry_props.csv"</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <p>To visualize our data, we can use an R package called <code>xadmix</code> that is meant specifically for plotting these admixture bar graphs. We will use the <code>admix_barplot</code> function to create the graph. To do so, we will need to specify:</p>
 <ul>
@@ -5425,6 +5421,8 @@ Yudell, Michael, Dorothy Roberts, Rob DeSalle, and Sarah Tishkoff. 2016. <span>�
 ─ Packages ───────────────────────────────────────────────────────────────────────────────────────────────────────────
  package      * version date (UTC) lib source
  askpass        1.2.0   2023-09-03 [1] RSPM (R 4.3.0)
+ bit            4.0.5   2022-11-15 [1] RSPM (R 4.3.0)
+ bit64          4.0.5   2020-08-30 [1] RSPM (R 4.3.0)
  chromote       0.3.1   2024-08-30 [1] CRAN (R 4.3.2)
  cli            3.6.2   2023-12-11 [1] RSPM (R 4.3.0)
  crayon         1.5.2   2022-09-29 [1] RSPM (R 4.3.0)
@@ -5495,6 +5493,7 @@ Yudell, Michael, Dorothy Roberts, Rob DeSalle, and Sarah Tishkoff. 2016. <span>�
  viridis        0.6.5   2024-01-29 [1] CRAN (R 4.3.2)
  viridisLite    0.4.2   2023-05-02 [1] RSPM (R 4.3.0)
  visdat         0.6.1   2026-09-25 [1] CRAN (R 4.3.2)
+ vroom          1.6.5   2023-12-05 [1] RSPM (R 4.3.0)
  webshot2       0.1.1   2023-08-11 [1] CRAN (R 4.3.2)
  websocket      1.4.2   2024-07-22 [1] CRAN (R 4.3.2)
  withr          3.0.0   2024-01-16 [1] RSPM (R 4.3.0)
@@ -5989,7 +5988,7 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
     </div>
   </div>
 </footer>
-<script>var lightboxQuarto = GLightbox({"loop":false,"closeEffect":"zoom","selector":".lightbox","openEffect":"zoom","descPosition":"bottom"});
+<script>var lightboxQuarto = GLightbox({"descPosition":"bottom","closeEffect":"zoom","loop":false,"openEffect":"zoom","selector":".lightbox"});
 (function() {
   let previousOnload = window.onload;
   window.onload = () => {
