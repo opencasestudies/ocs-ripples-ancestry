@@ -1,2 +1,4 @@
 https://username.github.io/repository_name/
 https://aiattribution.github.io/statements/AIA-Ph-Se-Hin-R-?model=Google%20Gemini%2C%20-v1.0
+data/wrangled/ADMIXTURE_ancestry_props.txt
+data/raw/ancestry_props.Q
