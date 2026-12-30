@@ -71,7 +71,7 @@ sequencing: |
 silent mutation: |
   A type of mutation that does not cause a change in the encoded amino acid. These mutations do not have an impact on the cell. 
 soft assignment: |
-  Filler.
+  For clustering, an individual can be assigned to more than one group.
 somatic: |
   The cells that do not pass down genetic information to the next generation; cells that make up the body that do not become gametes.
 Substitution: |
@@ -87,4 +87,4 @@ transcription: |
 translation: |
   The process by which protein is produced from RNA.
 variants: |
-  Filler
+  Nucleotide difference or other larger difference in the genome at a particular location that vary from person to person. 
