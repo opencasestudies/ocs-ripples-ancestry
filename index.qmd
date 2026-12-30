@@ -2058,7 +2058,7 @@ Yes, this matches the expected order for populations so far. We'd have to contin
 
 </details>
 
-<details><summary>Yoruba -> Mandinka</summary>
+<details><summary>Yoruba -> Mandinka</summary> 
 
 - [ ] Scroll to row 469.
 - [ ] Notice that the samples from the Yoruba population end on row 468 while the samples from the Mandinka population begin on row 469.
@@ -2944,7 +2944,7 @@ This table helps to describe the differences between using software like Google 
 | Has its own specific syntax | Yes                                  | Yes                                                            |
 | Reviewable                  | Yes (but harder)                     | Yes                                                            |
 | Reproducible                | Much harder                          | Yes                                                            |
-| Speed                       | ▪ Slower to start <br> ▪ Faster for complex tasks <br> ▪ Faster updates | ▪ Quicker to start <br> ▪ Slower for complex tasks <br> ▪ Slower updates |
+| Speed                       | ▪ Quicker to start <br> ▪ Slower for complex tasks <br> ▪ Slower updates | ▪ Slower to start <br> ▪ Faster for complex tasks <br> ▪ Faster updates |
 | Amount of data              | Medium                               | High                                                           |
 
 
