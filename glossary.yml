@@ -1,7 +1,7 @@
 admixture: |
   Filler
 advantageous: |
-  Filler
+  Mutations that provide some benefit such as enhanced survival or reproduction.
 ancestry: |
   An individual's personal understanding of their genomic heritage, genealogy, or family history. Often self-reported.
 cell: |
@@ -15,25 +15,25 @@ codon: |
 Deletion: |
   A type of mutation where a section of DNA is lost.  [Types of mutations](https://evolution.berkeley.edu/dna-and-mutations/types-of-mutations/) 
 DNA: |
-  Double stranded helix ...
+  Deoxyribonucleic acid. The instruction material within cells for the building and functioning of cells and organisims. [NHGRI Definition](https://www.genome.gov/genetics-glossary/Deoxyribonucleic-Acid-DNA)
 dotplot: |
   Filler
 Duplication: |
-  Filler.
+  A type of mutation where a section of DNA is copied and added to the genome. This can happen during replication.
 Formulas: |
   Filler.
 Frameshift: |
   A type of mutation where the reading frame (3-base-pair segments called codons that are used to read DNA) is altered and the message can no longer be correctly read. [Types of mutations](https://evolution.berkeley.edu/dna-and-mutations/types-of-mutations/) 
 functional: |
-  filler.
+  Mutations that cause a change in the expression or activity of a gene. These can be harmful or beneficial changes.
 genes: |
-  Elements of DNA that are transcribed into RNA. They ...
+  Elements of DNA that are transcribed into RNA. They are functional units that create either active RNA molecues or RNA molecues that are transcribed into protein. 
 genome: |
-  All of an individual's DNA
+  All of an individual's DNA.
 genomic variation: |
   Differences in DNA sequences or the genomes when comparing individuals either within a population or across different populations.
 germline: |
-  The cells that pass on genetic information to the next generation; these form gametes 
+  The cells that pass on genetic information to the next generation; these form gametes. 
 heritable: |
   Traits that can be passed down from generation to generation. 
 indel: |
@@ -61,9 +61,9 @@ reference genome: |
 replication: |
   Filler.
 Reproducibility: |
-  Filler.
+  The concept that research can be redone by someone else. If the same researcher can repeat their own work, it is called repeatability. If another researcher can repeat someone elses work it is reproducibility. If another researcher gets the same finding with different data or samples it is called replicability. 
 RNA: |
-  Single stranded ... RNA is the result of transcription (DNA --> RNA)
+  Single stranded copy of DNA that contains a different type of sugar (Ribose instead of Dioxyribose) and has Uracil (U) instead of Thymine (T) in terms of nuceotides. RNA is the result of transcription (DNA --> RNA). mRNA encodes protein through translation. Other types of RNA have other functions including regulating the expression of genes.
 robust: |
   Filler.
 sequencing: |
