@@ -870,9 +870,6 @@ When studying human genetic variation, two individuals who are biologically rela
 
 Consider that you have a bag of Halloween candy. As discussed in the [Context section](https://www.opencasestudies.org/ocs-ripples-ancestry/#clustering) of the case study, perhaps you want to figure out a way to divide that candy into groups so that you vary the kind of candy you eat until you are out of candy. Perhaps you also want to share with your aunt who only likes candy that isn't too sweet or with your cousin who really likes sour candy or a sibling that wants mostly chocolate. Split up the candy into groups considering its features or characteristics.
 
-<!--
-avocado List candy in the bag?
--->
 
 ## Color strips
 
@@ -888,13 +885,17 @@ This activity uses a greater variety of objects that share some commonalities, b
 
 ## Machine Learning application
 
-Clustering is a machine learning task where unlabeled data is grouped based on similarities. Often, high dimensional data with a lot of characteristics or features is clustered with machine learning algorithms to find hidden patterns in the data. Sometimes dimensionality reduction will be used prior to or after this task so the data is less complex or easier to visualize. A common example dataset to show clustering with machine learning is the [handwritten digits dataset: "MNIST"](https://en.wikipedia.org/wiki/MNIST_database) (this dataset does include labels, but they're not used in training an algorithm).
+Clustering is a machine learning task where data is grouped based on similarities. Often, data with a lot of characteristics or features is clustered with machine learning algorithms to find hidden patterns in the data. A common example dataset to show clustering with machine learning is the [handwritten digits dataset: "MNIST"]((https://en.wikipedia.org/wiki/MNIST_database)). The dataset is a collection of images where each image is one handwritten digit. Algorithms use this dataset to "learn" what these handwritten digits represent. 
   
-Classification is another machine learning task that shares similarities with clustering, however it uses labeled data to first learn the patterns and then classifies new data into the groups based off of what it learned. A common example dataset to show classification with machine learning is the [fashion-MNIST dataset](https://en.wikipedia.org/wiki/Fashion-MNIST) with different images of clothing.
+Classification is another machine learning task that shares similarities with clustering, however it uses labeled data to first learn the patterns and then classifies new data into the groups based off of what it learned. Labeled data includes a tag or label, specifying classifications or groups. For example, each MNIST dataset image includes a tag or label specifying which numerical digit is depicted. A common example dataset to show classification with machine learning is the [fashion-MNIST dataset](https://en.wikipedia.org/wiki/Fashion-MNIST) with different images of clothing. Each of these images includes a label specifying the piece of clothing that is pictured. 
 
-<details><summary>Video showing the use of MNIST for clustering</summary>
+<details><summary> Additional MNIST resources</summary>
 
-{{< video https://archive.ics.uci.edu/dataset/683/mnist+database+of+handwritten+digits >}}
+Dataset description: [https://archive.ics.uci.edu/dataset/683/mnist+database+of+handwritten+digits](https://archive.ics.uci.edu/dataset/683/mnist+database+of+handwritten+digits)
+
+Video showing the use of MNIST for clustering: 
+
+{{< video https://www.youtube.com/watch?v=SrT6QkQUH4Q >}}
 
 </details>
 
@@ -2413,9 +2414,18 @@ As a reminder our goal is to recreate the following figure:
 
 This plot appears to be a stacked bar graph.
 
-<!--
-avocado Explain more about the plot
--->
+<details><summary>More about interpreting this plot</summary>
+
+* As described by the label, this plot has subpanels or facets for each population.
+* Each color represents an ancestral component or cluster (k1-k7).
+* Each individual horizontal line represents one individual.
+* Each individual can have multiple colored bars / Each individual horizontal line has multiple bars within the line because the bars are stacked.
+  * Multiple colors indicates that an individual has genetic data representative of multiple ancestral clusters.
+* The length of each colored bar represents the estimated proportion of ancestry for that individual from that ancestral component/cluster (k1-k7).
+  * The lengths of the bars for an individual will sum to 1. 
+* Some populations only have one ancestral component (color) represented while other populations have multiple ancestral components (colors).
+ 
+</details>
 
 :::{.panel-tabset}
 
