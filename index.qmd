@@ -163,6 +163,8 @@ It may be helpful to check out other resources about basic R skills, such as:
 * Free [online book](https://jhudatascience.org/tidyversecourse/)from Johns Hopkins (also on Coursera as a course)
 * Course materials from the [DaSEH program](https://daseh.org/materials_schedule.html) and accompanying [videos](https://youtube.com/playlist?list=PLwRw8A-xn6QzQYdxVHHBE0CXxwMWcwqAs&si=wVVh_eodzP_ISVhf)  
 
+We are also working on an introductory guide for working in Google Sheets. 
+
 
 Throughout the case study, a tab structure will be used. By default instructions for using Google Sheets will be shown. Click the "R" tabs if you would prefer to use R. Installation instructions are provided using this tab structure as well.
 
