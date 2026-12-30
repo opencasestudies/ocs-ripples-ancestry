@@ -1,11 +1,11 @@
 admixture: |
-  Filler
+  The interbreeding between two or more previously isolated populations, resulting in the mixing of their genetic ancestries. This is also the name of tool for clustering genetic data.
 advantageous: |
-  Filler
+  Mutations that provide some benefit such as enhanced survival or reproduction.
 ancestry: |
   An individual's personal understanding of their genomic heritage, genealogy, or family history. Often self-reported.
 cell: |
-  filler.
+  In biology, the smallest unit that can live on its own and that makes up all living organisms and the tissues of the body. The human body has more than 30 trillion cells. [Definition of cell - NCI Dictionary of Cancer Terms](https://www.cancer.gov/publications/dictionaries/cancer-terms/def/cell) 
 chromosome: |
   DNA that is compactly stored by being wound around histone proteins. Found in the nucleus of the cell. Humans have 23 pairs of chromosomes.
 Clustering: |
@@ -13,73 +13,73 @@ Clustering: |
 codon: |
   Stretch of 3 nucleotides in RNA that is "read" during translation -- each codon corresponding to a specific amino acid in the protein product
 Deletion: |
-  Filler
+  A type of mutation where a section of DNA is lost.  [Types of mutations](https://evolution.berkeley.edu/dna-and-mutations/types-of-mutations/) 
 DNA: |
-  Double stranded helix ...
+  Deoxyribonucleic acid. The instruction material within cells for the building and functioning of cells and organisims. [NHGRI Definition](https://www.genome.gov/genetics-glossary/Deoxyribonucleic-Acid-DNA)
 dotplot: |
-  Filler
+ A plot that shows the differences between two genomes or a genome and a reference genome.
 Duplication: |
-  Filler.
+  A type of mutation where a section of DNA is copied and added to the genome. This can happen during replication.
 Formulas: |
-  Filler.
+  An expression starting with `=` in Google Sheets or programs like Excel that tells how to calculate a value for a table cell using numbers and or information in a range of cells.
 Frameshift: |
-  Filler.
+  A type of mutation where the reading frame (3-base-pair segments called codons that are used to read DNA) is altered and the message can no longer be correctly read. [Types of mutations](https://evolution.berkeley.edu/dna-and-mutations/types-of-mutations/) 
 functional: |
-  filler.
+  Mutations that cause a change in the expression or activity of a gene. These can be harmful or beneficial changes.
 genes: |
-  Elements of DNA that are transcribed into RNA. They ...
+  Elements of DNA that are transcribed into RNA. They are functional units that create either active RNA molecues or RNA molecues that are transcribed into protein. 
 genome: |
-  All of an individual's DNA
+  All of an individual's DNA.
 genomic variation: |
   Differences in DNA sequences or the genomes when comparing individuals either within a population or across different populations.
 germline: |
-  Filler
+  The cells that pass on genetic information to the next generation; these form gametes. 
 heritable: |
-  Filler.
+  Traits that can be passed down from generation to generation. 
 indel: |
-  Filler.
+  A type of mutation where extra base pairs are inserted/added or deleted/lost. [Types of mutations](https://evolution.berkeley.edu/dna-and-mutations/types-of-mutations/) 
 Insertion: |
-  Filler.  
+  A type of mutation where additional base pairs are added into the DNA. [Types of mutations](https://evolution.berkeley.edu/dna-and-mutations/types-of-mutations/)  
 meiotic recombination: |
-  Filler
+  The process in which genetic material of homologous chromosomes is exchanged to make new combinations of alleles during meiosis. [Meiotic Recombination - an overview | ScienceDirect Topics](https://www.sciencedirect.com/topics/medicine-and-dentistry/meiotic-recombination) 
 missense mutation: |
-  Filler
+  A type of mutation that results in different amino acids being encoded at a particular position. Some missense mutations can alter the function of the resulting protein.  [Missense mutations](https://www.genome.gov/genetics-glossary/Missense-Mutation) Conservative missense mutations change the amino acid to one with similar biochemical properties. Non-conservative missense mutations switch an amino acid to one with dissimilar biochemical properties; they are likely to have a bigger impact on the protein. 
 mutagens: |
-  Filler
+  Agents or things that increase the frequency of mutations occuring. 
 mutation: |
   Changes in the DNA (typically the sequence) that occur due to replication errors and exposure to mutagens (things or substances that cause mutations, such as UV sunlight)
 nonsense mutation: |
-  Filler.
+  A type of mutation that inserts a stop codon where there was not one before. This early stop codon can result in the production of a shortened protein. [Nonesense mutations](https://www.genome.gov/genetics-glossary/Nonsense-Mutation)
 nucleotides: |
   The basic building blocks of DNA with 3 components: a nitrogen containing base - Adenine (A), Cytosine (C), Guanine (G), or Thymine (T) + a five-carbon sugar + and a phosphate group
 Population: |
-  Filler.
+   A group of individuals that may reproduce with one another in a particular location (for a human population). 
 protein: |
   Proteins are essential for all living organisms, performing important tasks in the cell. They are important for immune responses, structural support, information transmission, and powering movement. Proteins are complex molecules comprised of a chain of amino acids. The sequence and identity of amino acids impact how a protein folds into its 3D structure and there many different possible structures. Proteins are the result of translation (DNA --> RNA --> Protein).
 reference genome: |
-  Filler.
+  A composite genome from multiple individuals used to map where in the genome sequences from sequencing come from
 replication: |
-  Filler.
+  When a cell divides, it first copies all of its DNA. This process is called replication. [NGRHI definition of Replication](https://www.genome.gov/genetics-glossary/DNA-Replication)
 Reproducibility: |
-  Filler.
+  The concept that research can be redone by someone else. If the same researcher can repeat their own work, it is called repeatability. If another researcher can repeat someone elses work it is reproducibility. If another researcher gets the same finding with different data or samples it is called replicability. 
 RNA: |
-  Single stranded ... RNA is the result of transcription (DNA --> RNA)
+  Single stranded copy of DNA that contains a different type of sugar (Ribose instead of Dioxyribose) and has Uracil (U) instead of Thymine (T) in terms of nuceotides. RNA is the result of transcription (DNA --> RNA). mRNA encodes protein through translation. Other types of RNA have other functions including regulating the expression of genes.
 robust: |
-  Filler.
+  In science, a finding is considered robust if it remains after making additional attempts that make adjustments in how the finding is tested. 
 sequencing: |
-  Filler.
+  The process of identifying the nuceotides within DNA or RNA. [NHGRI definition of DNA Sequencing](https://www.genome.gov/genetics-glossary/DNA-Sequencing) [Khan Academy Description of DNA Sequencing](https://www.khanacademy.org/science/ap-biology/gene-expression-and-regulation/biotechnology/a/dna-sequencing)
 silent mutation: |
-  filler.
+  A type of mutation that does not cause a change in the encoded amino acid. These mutations do not have an impact on the cell. 
 soft assignment: |
-  Filler.
+  For clustering, an individual can be assigned to more than one group.
 somatic: |
-  Filler
+  The cells that do not pass down genetic information to the next generation; cells that make up the body that do not become gametes.
 Substitution: |
-  Filler.
+  A type of mutation in which one nucleotide (base pair) is replaced with a different nucleotide. Ex: A replaced with C.
 Superpopulation: |
-  Filler.
+  A group of two or more populations comined together based on a similar location or shared historical ancestry typically done in population genetics to simplify the number of populations to evaluate. 
 synonymous mutation: |
-  Filler.
+  A type of mutation that does not cause a change in the encoded amino acid but has an impact on the cell, such as changes in RNA stability or splicing. [Types of mutations](https://evolution.berkeley.edu/dna-and-mutations/types-of-mutations/) 
 Term 1: |
   Definition of Term 1.
 transcription: |
@@ -87,4 +87,4 @@ transcription: |
 translation: |
   The process by which protein is produced from RNA.
 variants: |
-  Filler
+  Nucleotide difference or other larger difference in the genome at a particular location that vary from person to person. 
