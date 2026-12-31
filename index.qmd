@@ -1026,6 +1026,21 @@ Navigate to [your Google Drive home](https://drive.google.com/drive/u/0/home) an
 
 Formulas and menu options are the primary way that you work with data in Google Sheets. (Formulas will be explained more later.) We do not need to install any adds-on or extensions. We will only be using formulas or menu options that are automatically available in Google Sheets.
 
+::::{.ai-considerations .no-disclaimer}
+
+<u>Context:</u>
+Many people use AI to help them come up with formulas for Google Sheets. Please be aware that you should always check that the suggested formula works correctly. When asking AI tools for help with data analyses, also be sure to check that no private data is pasted into prompts for tools or directly accessed by agents. We suggest that you ask for help for specific tasks at a time. This is better for learning and also helps you to stay in the loop on what is happening in the analysis. The more knowledge you have about writing formulas in Google Sheets, the better you can prompt AI for what you might like to do. 
+
+<u>Suggested Prompt:</u>
+
+```{ .default .code-overflow-wrap }
+Can you help me write a formula that takes values in columns A through G and sums all the numbers together and then divides them by 100. 
+```
+
+<u>Validation:</u>
+Check a few rows manually to ensure that the formula is working correctly. For example check the first row by adding the values in columns A through G using a calculator or AI and then dividing the sum by 100. 
+::::
+
 ## R
 
 When working with R it can be very helpful to work with what are called [scientific notebooks](https://hutchdatascience.org/Tools_for_Reproducible_Workflows_in_R/setting-up-your-project.html#scientific-notebooks-rmd-or-qmd) to help you see the output of your code as you write it. Check out [this course](https://hutchdatascience.org/Tools_for_Reproducible_Workflows_in_R/setting-up-your-project.html#scientific-notebooks-rmd-or-qmd) for more information on how these are used to help make data analyses transparent. We will have you do your work in one type of notebook called [Quarto](https://quarto.org/). 
@@ -1049,6 +1064,24 @@ The [`here` package](https://here.r-lib.org/) is used throughout this case study
 - [ ] Review how to work with [code blocks in a Quarto document](https://quarto.org/docs/computations/r.html#code-blocks)
 
 Functions are the primary way that you work with data in R. A group of related functions are packaged together into "packages". While R provides many core packages that are automatically available when using R (including R in RStudio), additional helpful packages are often needed or preferred by R users. These packages need to be installed (once per installation of R) and loaded (every new R session). The `library` function is used to load a specific package. For example, we would load the package `ggplot2` for plotting using `library(ggplot2)`.
+
+::::{.ai-considerations .no-disclaimer}
+
+<u>Context:</u>
+Many people use AI to help them come up with code for data analyses. Please be aware that you should always check that the code works correctly. When asking AI tools for help with data analyses, also be sure to check that no private data is pasted into prompts for tools or directly accessed by agents. We suggest that you ask for help for specific tasks at a time. This is better for learning and also helps you to stay in the loop on what is happening in the analysis. The more knowledge you have about writing code in R, the better you can prompt AI for what you might like to do. 
+
+<u>Suggested Prompt:</u>
+
+```{ .default .code-overflow-wrap }
+Can you help me write some R code that takes the values in columns A through G of a data table and sums all the numbers together and then divides them by 100. Save the value in a new column called "value".
+```
+
+<u>Validation:</u>
+Check a few rows manually to ensure that the formula is working correctly. For example check the first row by adding the values in columns A through G using a calculator or AI and then dividing the sum by 100. 
+::::
+
+::::
+
 
  - [ ] Place this code in your quarto document as a code chunk and run it to install and load the additional packages that we will need:
 
