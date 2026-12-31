@@ -1029,12 +1029,12 @@ Formulas and menu options are the primary way that you work with data in Google 
 ::::{.ai-considerations .no-disclaimer}
 
 <u>Context:</u>
-Many people use AI to help them come up with formulas for Google Sheets. Please be aware that you should always check that the suggested formula works correctly. When asking AI tools for help with data analyses, also be sure to check that no private data is pasted into prompts for tools or directly accessed by agents. We suggest that you ask for help for specific tasks at a time. This is better for learning and also helps you to stay in the loop on what is happening in the analysis. 
+Many people use AI to help them come up with formulas for Google Sheets. Please be aware that you should always check that the suggested formula works correctly. When asking AI tools for help with data analyses, also be sure to check that no private data is pasted into prompts for tools or directly accessed by agents. We suggest that you ask for help for specific tasks at a time. This is better for learning and also helps you to stay in the loop on what is happening in the analysis. The more knowledge you have about writing formulas in Google Sheets, the better you can prompt AI for what you might like to do. 
 
 <u>Suggested Prompt:</u>
 
 ```{ .default .code-overflow-wrap }
-Can you help me write a formula that takes a columns A through G and sums all the numbers together and then divides them by 100. 
+Can you help me write a formula that takes values in columns A through G and sums all the numbers together and then divides them by 100. 
 ```
 
 <u>Validation:</u>
@@ -1068,12 +1068,12 @@ Functions are the primary way that you work with data in R. A group of related f
 ::::{.ai-considerations .no-disclaimer}
 
 <u>Context:</u>
-Many people use AI to help them come up with code for data analyses. Please be aware that you should always check that the code works correctly. When asking AI tools for help with data analyses, also be sure to check that no private data is pasted into prompts for tools or directly accessed by agents. We suggest that you ask for help for specific tasks at a time. This is better for learning and also helps you to stay in the loop on what is happening in the analysis. 
+Many people use AI to help them come up with code for data analyses. Please be aware that you should always check that the code works correctly. When asking AI tools for help with data analyses, also be sure to check that no private data is pasted into prompts for tools or directly accessed by agents. We suggest that you ask for help for specific tasks at a time. This is better for learning and also helps you to stay in the loop on what is happening in the analysis. The more knowledge you have about writing code in R, the better you can prompt AI for what you might like to do. 
 
 <u>Suggested Prompt:</u>
 
 ```{ .default .code-overflow-wrap }
-Can you help me write some R code that takes a columns A through G of a data table and sums all the numbers together and then divides them by 100. Save the value in a new column called "value".
+Can you help me write some R code that takes the values in columns A through G of a data table and sums all the numbers together and then divides them by 100. Save the value in a new column called "value".
 ```
 
 <u>Validation:</u>
